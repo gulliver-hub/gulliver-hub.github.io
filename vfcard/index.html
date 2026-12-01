@@ -124,18 +124,20 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 ・ひげ・もみあげ・眉の太い部分は、毛を描かずに、顔から少し盛り上がった数枚のポリゴンの面（単色または暗い色の塊）として形作る。
 ・鼻・あご・頬骨は面の折れ目で立体を出し、口や目のまわりに細かい陰影は描き込まない。
 ・服や肌は基本的に単色の面。シワや模様は、細かく描き込まず、粗いテクスチャか面の色分けで表す。
-・ライティングは画面左上からの平行光源1つ。面ごとに明暗がはっきり分かれるフラットシェーディング（またはごく弱いグーローシェーディング）。リアルな影、反射、肌の透明感は付けない。
+・ライティングは明るく。正面やや左上からの強い光で、顔全体をしっかり照らす。面ごとの明暗はフラットシェーディング（またはごく弱いグーローシェーディング）で出すが、暗い側の面も黒くつぶさず、色が分かる明るさを保つ。リアルな影、反射、肌の透明感は付けない。
+・人物の輪郭（髪・肩・頬の縁）に、明るいリムライト（縁を照らす光）を入れて、背景からくっきり浮き立たせる。
 ・モデルの輪郭線は直線的でシャープ。画像全体はくっきりとした高解像度で出力し、粗さはポリゴンの形と面の数で表現する（画素を粗くしない）。
-・色は鮮やかで、色数は少なめ。
+・色は鮮やかで明るく、色数は少なめ。SNSのタイムラインで小さく表示されても目を引く、明るくコントラストのはっきりした仕上がりにする。
 
 【構図】
 ・胸から上のバストアップ。体はやや斜め（右向き15〜20度）、顔はほぼ正面で、カメラに目線。
 ・格闘家らしい自信のある表情。軽く構えた肩のライン。
 ・人物を画面の中央に大きく配置し、頭の上に少し余白を残す。
-・背景は暗めの青のグラデーションの単色。床やステージ、他のキャラは入れない。
+・背景は明るく鮮やかな単色グラデーション（明るい青〜水色、または服の色を引き立てる鮮やかな色）。中央を明るく、外側に向かって少しだけ濃くする。床やステージ、他のキャラは入れない。
 ・正方形（1:1、1024×1024ピクセル）で出力。
 
 【入れないもの】
+・全体が暗い画面、夜のような照明、黒くつぶれた影、くすんだ色
 ・現代的なリアル3DCG、なめらかな曲面、細かい髪の毛、写真のような肌の質感、被写界深度やボケ、レンズフレア
 ・アニメ調やセル画調のイラスト、水彩や油絵のタッチ
 ・ドット絵（2Dスプライト）、モザイク処理、ピクセル化、ブロックノイズ、JPEGのような荒れ、PS1風の歪んだテクスチャ・ディザ模様
@@ -150,19 +152,22 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 ・アニメっぽい → 「イラストではなく、1995年ごろのゲーム基板がリアルタイムで描いた3Dモデルの画面写真にしてください。」
 ・目・口・ひげがモザイクやドットのようになる → 「顔のパーツをピクセル化しないでください。目・眉・口はなめらかな手描きテクスチャとしてくっきり描き、ひげは毛ではなく数枚の盛り上がったポリゴンの面で表現してください。画像全体は高解像度で、粗さはポリゴンの形だけで出してください。」
 ・ほくろ・しみ・細かい肌の模様が描かれる → 「ほくろ、しみ、そばかす、しわなど肌の細かい特徴はすべて消して、肌は均一な色の面にしてください。写真の影やノイズを模様として描かないでください。」
+・全体が暗い・地味 → 「全体をもっと明るく、色を鮮やかにしてください。顔は正面からしっかり照らし、影は黒くつぶさないでください。背景は明るい単色にして、人物の縁に明るいリムライトを入れて目立たせてください。」
 ・粗すぎて顔が分からない → 「顔のテクスチャだけ少し細かくして、目と口がはっきり分かるようにしてください。」</textarea><button class="btn" type="button" id="copyFix" style="margin-top:6px">追加指示をコピー</button></details>
         </div>
         <div class="poly">
           <canvas id="polyPrev" width="240" height="240"></canvas>
           <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
             <label class="drop" for="photo">画像を選ぶ<br><small>AIで作った画像・写真・イラスト</small><input type="file" id="photo" accept="image/*"></label>
-            <p class="hint">下のスライダーで寄り具合と位置を合わせます。画像はこのブラウザの中だけで使われ、どこにも送信されません。</p>
+            <p class="hint">下のスライダーで寄り具合・位置・明るさ・鮮やかさを調整できます。画像はこのブラウザの中だけで使われ、どこにも送信されません。</p>
           </div>
         </div>
 
         <div class="sl"><span>引き</span><input type="range" id="zoom" min="100" max="300" value="100"><span>寄り</span></div>
         <div class="sl"><span>左</span><input type="range" id="px" min="0" max="100" value="50"><span>右</span></div>
         <div class="sl"><span>上</span><input type="range" id="py" min="0" max="100" value="40"><span>下</span></div>
+        <div class="sl"><span>暗く</span><input type="range" id="br" min="70" max="160" value="100" aria-label="明るさ"><span>明るく</span></div>
+        <div class="sl"><span>地味</span><input type="range" id="sat" min="60" max="180" value="100" aria-label="鮮やかさ"><span>鮮やか</span></div>
       </fieldset>
 
       <fieldset>
@@ -368,7 +373,7 @@ function chips(id,list,name,max){
 chips('subs',CHARS,'sub',3); chips('plat',PLATS,'plat'); chips('time',TIMES,'time'); chips('want',WANTS,'want');
 $('themes').innerHTML=THEMES.map(t=>`<label title="${t.id}" id="sw-${t.id}"${t.id==='custom'?' hidden':''}><input type="radio" name="theme" value="${t.id}" id="th-${t.id}"><i style="background:${t.pat?`url(${patSwatch(t.pat)}) center/cover`:t.id==='custom'?'var(--panel2)':t.globe?`url(vf-card-files/${t.img}.jpg) center/cover`:`linear-gradient(135deg,${t.bg} 0 55%,${t.acc} 55% 100%)`}"></i></label>`).join('');
 
-const TEXT=['name','xid','rank','region','mainFree','sinceFree','move','fav','comment'], RANGE=['s1','s2','s3','zoom','px','py'];
+const TEXT=['name','xid','rank','region','mainFree','sinceFree','move','fav','comment'], RANGE=['s1','s2','s3','zoom','px','py','br','sat'];
 function readForm(){
   const s={}; TEXT.forEach(k=>s[k]=$(k).value.trim()); RANGE.forEach(k=>s[k]=+$(k).value);
   s.main=$('main').value; s.since=$('since').value;
@@ -395,7 +400,7 @@ function sourceCanvas(s,th){
   if(photo){
     const iw=photo.naturalWidth, ih=photo.naturalHeight, base=Math.min(iw,ih), side=base/(s.zoom/100);
     const sx=(iw-side)*(s.px/100), sy=(ih-side)*(s.py/100);
-    x.imageSmoothingQuality='high'; x.drawImage(photo,sx,sy,side,side,0,0,N,N);
+    x.imageSmoothingQuality='high'; x.filter=`brightness(${s.br||100}%) saturate(${s.sat||100}%)`; x.drawImage(photo,sx,sy,side,side,0,0,N,N); x.filter='none';
   } else {
     // 画像がないときの見本：人影シルエット
     const g=x.createLinearGradient(0,0,0,N); g.addColorStop(0,th.bg2); g.addColorStop(1,th.bg); x.fillStyle=g; x.fillRect(0,0,N,N);
@@ -406,7 +411,7 @@ function sourceCanvas(s,th){
   return c;
 }
 function buildPoly(s,th){
-  const key=[photo?photo.src.length:0,photo?photo.src.slice(-40):'none',th.id,s.zoom,s.px,s.py].join('|');
+  const key=[photo?photo.src.length:0,photo?photo.src.slice(-40):'none',th.id,s.zoom,s.px,s.py,s.br,s.sat].join('|');
   if(key===polyKey&&srcCanvas) return; polyKey=key; srcCanvas=sourceCanvas(s,th);
 }
 
