@@ -90,6 +90,14 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .aibox textarea{font:inherit;font-size:12px;background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px;width:100%;resize:vertical}
 .poly{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center}
 .poly canvas{width:120px;height:120px;border-radius:8px;background:var(--panel2);display:block}
+#postDlg{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--fg);padding:20px;max-width:min(520px,calc(100vw - 32px));width:100%}
+#postDlg::backdrop{background:rgba(0,0,0,.55)}
+#postDlg h3{font-family:var(--f-display);font-weight:400;font-size:20px;margin:0 0 10px}
+#postDlg img{display:block;width:100%;height:auto;border-radius:6px;margin-bottom:12px;outline:3px solid var(--acc2)}
+#postDlg .pd-step{margin:0;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--acc2)}
+#postDlg .pd-big{font-size:16px;line-height:1.7;margin:0 0 6px}
+#postDlg .hint{margin:0 0 14px}
+#postDlg kbd{font:700 14px var(--f-body);border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:0 6px;background:var(--panel2)}
 .sample{font-size:11px;border:1px solid var(--acc2);color:var(--acc2);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:middle}
 </style>
 
@@ -306,6 +314,19 @@ Before generating, list only the person's major features (hairstyle, hair color,
         <a class="btn x" id="post" href="https://x.com/intent/post" target="_blank" rel="noopener" data-en="Post to X">Xに投稿する</a>
         <button class="btn" type="button" id="reset" data-en="Reset to sample">見本に戻す</button>
       </div>
+      <dialog id="postDlg" aria-labelledby="postDlgT">
+        <p class="pd-step" data-en="One more step">あと1ステップ</p>
+        <h3 id="postDlgT" data-en="Your card image is copied">カード画像をコピーしました</h3>
+        <img id="postDlgImg" alt="" width="1200" height="675">
+        <p class="pd-big" id="postDlgMsg" data-en="When the X post screen opens, click the text box and press <kbd>Ctrl</kbd>+<kbd>V</kbd> (Mac: <kbd>⌘</kbd>+<kbd>V</kbd>) to <b>paste the card</b>.">Xの投稿画面が開いたら、文章のところをクリックして <kbd>Ctrl</kbd>+<kbd>V</kbd>（Macは <kbd>⌘</kbd>+<kbd>V</kbd>）で<b>カードを貼り付け</b>てください。</p>
+        <p class="pd-big" id="postDlgFail" hidden data-en="The image couldn't be copied automatically. <b>Save the card first</b>, then attach it with the image button on the X post screen.">画像を自動でコピーできませんでした。<b>先にカードを保存</b>して、Xの投稿画面の画像ボタンから添付してください。</p>
+        <p class="hint" data-en="Without the image, only the text and link get posted.">貼り付けないと、文章とURLだけの投稿になります。</p>
+        <div class="actions">
+          <a class="btn main" id="postGo" href="https://x.com/intent/post" target="_blank" rel="noopener" data-en="Open X and paste">Xを開いて貼り付ける</a>
+          <button class="btn" type="button" id="postSave" hidden data-en="Save card">カードを保存</button>
+          <button class="btn" type="button" id="postCancel" data-en="Cancel">やめる</button>
+        </div>
+      </dialog>
       <p class="toast" id="toast">見本の内容が入っています。フォームを書き換えると、カードがその場で変わります。</p>
       <p class="hint" data-en="&quot;Post to X&quot; copies your card image and opens a post with text, hashtags and the link. Press <b>Ctrl+V</b> (⌘+V on Mac) in the post box to paste the image. On phones, &quot;Post to X&quot; opens the share menu; choose X to post with the card image.">「Xに投稿する」を押すと、カード画像が自動でコピーされ、文章・ハッシュタグ・URL入りの投稿画面が開きます。投稿欄で <b>Ctrl+V</b>（Macは ⌘+V）を押すと画像が貼り付きます。スマホでは「Xに投稿する」で共有メニューが開き、Xを選ぶとカード画像つきで投稿できます。</p>
     </aside>
@@ -745,7 +766,7 @@ function render(s){
   // 共有URL：自前サイトならそのページ、claude.ai 上なら公開リンク
   const shareUrl=(!window.claude&&/^https?:$/.test(location.protocol))?location.origin+location.pathname:'https://claude.ai/artifact/N8mWHFapwsfMAtv7rwE4Y1';
   $('post').href='https://x.com/intent/post?text='+encodeURIComponent(txt+here+shareUrl);
-  shareText=txt+here+shareUrl;
+  shareText=txt+here+shareUrl; $('postGo').href=$('post').href;
 }
 let url=null;
 let cardFile=null;
@@ -801,12 +822,23 @@ $('post').addEventListener('click',e=>{
     return;
   }
 },true);
-$('post').addEventListener('click',()=>{
+// PCでは、すぐにXを開かず「貼り付けてね」の確認をはさむ（画像の貼り忘れ対策）
+const postDlg=$('postDlg');
+function showPostDlg(ok){
+  $('postDlgImg').src=$('out').src; $('postDlgMsg').hidden=!ok; $('postDlgFail').hidden=ok; $('postSave').hidden=ok;
+  $('postDlgT').textContent=ok?(uiEn()?'Your card image is copied':'カード画像をコピーしました'):(uiEn()?'Attach your card image':'カード画像を添付してください');
+  $('postGo').textContent=ok?(uiEn()?'Open X and paste':'Xを開いて貼り付ける'):(uiEn()?'Open X':'Xを開く');
+  if(postDlg.showModal){if(!postDlg.open)postDlg.showModal()}else{window.open($('postGo').href,'_blank','noopener')}
+}
+$('post').addEventListener('click',e=>{
+  e.preventDefault();
   try{const item=new ClipboardItem({'image/png':blobOf($('cv'))});
-    navigator.clipboard.write([item]).then(()=>toast('カード画像をコピーしました。Xの投稿欄で Ctrl+V（Macは ⌘+V）を押して貼り付けてください。'),
-      ()=>toast('画像を自動コピーできませんでした。「プレイヤーカードを保存」してから、投稿画面で画像を添付してください。'))}
-  catch(e){toast('画像を自動コピーできませんでした。「プレイヤーカードを保存」してから、投稿画面で画像を添付してください。')}
+    navigator.clipboard.write([item]).then(()=>showPostDlg(true),()=>showPostDlg(false))}
+  catch(err){showPostDlg(false)}
 });
+$('postGo').addEventListener('click',()=>{postDlg.close();$('toast').textContent=uiEn()?'Press Ctrl+V (⌘+V on Mac) in the X post box to paste your card.':'投稿画面の文章欄で Ctrl+V（Macは ⌘+V）を押すと、カード画像が貼り付きます。'});
+$('postCancel').onclick=()=>postDlg.close();
+$('postSave').onclick=()=>$('save').click();
 $('shareImg').onclick=async()=>{
   try{const file=cardFile||new File([await blobOf($('cv'))],'vf-player-card.png',{type:'image/png'});
     await navigator.share({files:[file],text:shareText});toast('共有メニューを開きました。Xを選ぶと画像つきで投稿できます。')}
