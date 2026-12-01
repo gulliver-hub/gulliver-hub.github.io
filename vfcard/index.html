@@ -603,13 +603,14 @@ function buildPoly(s,th){
 }
 
 // ---------- card renderer ----------
-const W=1200,H=675, DISP='"Dela Gothic One","Hiragino Sans","Yu Gothic",sans-serif', BODY='"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif';
+const W=1200,H=675, DISP='"Dela Gothic One","Hiragino Sans","Yu Gothic",sans-serif', BASE_BODY='"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif';
+let BODY=BASE_BODY;
 function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
 function fit(x,text,font,size,maxW){let s=size;do{x.font=font.replace('%',s);if(x.measureText(text).width<=maxW)break;s-=2}while(s>12);return s}
 function wrap(x,text,maxW,maxLines){const out=[];let line='';for(const ch of text){if(x.measureText(line+ch).width>maxW){out.push(line);line=ch;if(out.length===maxLines)break}else line+=ch}
   if(out.length<maxLines&&line)out.push(line); if(out.length===maxLines&&(out.join('').length<[...text].length)){let l=out[maxLines-1];while(l&&x.measureText(l+'…').width>maxW)l=l.slice(0,-1);out[maxLines-1]=l+'…'}return out}
 // 金・銀のグラデーション（R.E.V.O. 系の配色へのオマージュ）
-const LAT='"Saira Condensed","Noto Sans JP",sans-serif';
+const BASE_LAT='"Saira Condensed","Noto Sans JP",sans-serif'; let LAT=BASE_LAT;
 let curTheme=null;
 function gold(x,x0,y0,x1,y1){const g=x.createLinearGradient(x0,y0,x1,y1);if(curTheme&&curTheme.grad){const q=curTheme.grad;g.addColorStop(0,q[0]);g.addColorStop(.35,q[1]);g.addColorStop(.6,q[2]);g.addColorStop(1,q[3]);return g}g.addColorStop(0,'#8c6a28');g.addColorStop(.3,'#ead08a');g.addColorStop(.55,'#b88f3e');g.addColorStop(.8,'#f4e3a9');g.addColorStop(1,'#9a7430');return g}
 function silver(x,y0,y1){const g=x.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'#ffffff');g.addColorStop(.45,'#dfe5ee');g.addColorStop(.55,'#9aa5b6');g.addColorStop(1,'#eef2f7');return g}
@@ -660,6 +661,8 @@ const EN={
 };
 function render(s){
   curTheme=THEMES.find(t=>t.id===s.theme)||THEMES[0];
+  // テンプレートにフォントがあれば、カード内の文字すべてをそのフォントにする
+  BODY=curTheme.font?`${curTheme.font},${BASE_BODY}`:BASE_BODY; LAT=curTheme.font?`${curTheme.font},${BASE_LAT}`:BASE_LAT;
   const en=s.lang==='en', T=(ja,e)=>en?e:ja, tr=(m,v)=>en&&EN[m][v]?EN[m][v]:v;
   const th=THEMES.find(t=>t.id===s.theme)||THEMES[0];
   buildPoly(s,th);
