@@ -542,10 +542,10 @@ function patCanvas(id){
 function patSwatch(id){const s=document.createElement('canvas');s.width=s.height=80;s.getContext('2d').drawImage(patCanvas(id),560,40,560,560,0,0,80,80);return s.toDataURL()}
 
 const THEMES=[
-  {id:'silver', grp:'vf', ja:'銀（VF2風）', en:'Silver (VF2)', bg:'#c9ced4', bg2:'#2b313a', fg:'#14171c', mut:'#3d444d', pfg:'#f4f7fb', acc:'#d9b765', line:'#8a929c', revo:true, light:true, pat:'silver'},
-  {id:'flame', grp:'vf', ja:'炎（VF4風）', en:'Flame (VF4)', bg:'#0c0203', bg2:'#2a0805', fg:'#fff6ee', mut:'#e0b8a6', acc:'#d9b765', line:'#5a1a10', revo:true, pat:'flame'},
-  {id:'hex', grp:'vf', ja:'赤い計器（5R風）', en:'Red gauge (5R)', bg:'#04122a', bg2:'#0b2a55', fg:'#f4f9ff', mut:'#b6d4ee', acc:'#d9b765', line:'#1c4a80', revo:true, pat:'hex'},
-  {id:'redblack', grp:'vf', ja:'金の紋章（FS風）', en:'Gold crest (FS)', bg:'#07070a', bg2:'#1a0a0e', fg:'#f7f4f4', mut:'#d0b4b6', acc:'#d9b765', line:'#4a1418', revo:true, pat:'redblack'},
+  {id:'silver', grp:'vf', ja:'銀', en:'Silver', bg:'#c9ced4', bg2:'#2b313a', fg:'#14171c', mut:'#3d444d', pfg:'#f4f7fb', acc:'#d9b765', line:'#8a929c', revo:true, light:true, pat:'silver'},
+  {id:'flame', grp:'vf', ja:'炎', en:'Flame', bg:'#0c0203', bg2:'#2a0805', fg:'#fff6ee', mut:'#e0b8a6', acc:'#d9b765', line:'#5a1a10', revo:true, pat:'flame'},
+  {id:'hex', grp:'vf', ja:'赤い計器', en:'Red gauge', bg:'#04122a', bg2:'#0b2a55', fg:'#f4f9ff', mut:'#b6d4ee', acc:'#d9b765', line:'#1c4a80', revo:true, pat:'hex'},
+  {id:'redblack', grp:'vf', ja:'金の紋章', en:'Gold crest', bg:'#07070a', bg2:'#1a0a0e', fg:'#f7f4f4', mut:'#d0b4b6', acc:'#d9b765', line:'#4a1418', revo:true, pat:'redblack'},
   {id:'arena', grp:'cool', ja:'闘技場', en:'Arena', bg:'#061127', bg2:'#0b1d3c', fg:'#f4f7fb', mut:'#b4c1d3', acc:'#d9b765', line:'#24395e', revo:true, pat:'arena'},
   {id:'crimson', font:'"Reggae One"', grp:'cool', ja:'紅蓮', en:'Crimson', bg:'#061127', bg2:'#0b1d3c', fg:'#f4f7fb', mut:'#b4c1d3', acc:'#d9b765', line:'#24395e', revo:true, pat:'crimson'},
   {id:'ink', font:'"Yuji Syuku"', grp:'cool', ja:'墨', en:'Ink', bg:'#061127', bg2:'#0b1d3c', fg:'#f4f7fb', mut:'#b4c1d3', acc:'#d9b765', line:'#24395e', revo:true, pat:'ink'},
