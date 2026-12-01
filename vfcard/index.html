@@ -602,7 +602,7 @@ function render(s){
   const txt=`バーチャのプレイヤーカードを作りました。\n\n#VFプレイヤーカード #バーチャファイター`;
   // 共有URL：自前サイトならそのページ、claude.ai 上なら公開リンク
   const shareUrl=(!window.claude&&/^https?:$/.test(location.protocol))?location.origin+location.pathname:'https://claude.ai/artifact/N8mWHFapwsfMAtv7rwE4Y1';
-  $('post').href='https://x.com/intent/post?text='+encodeURIComponent(txt+'\nカードはここで作れます👇')+'&url='+encodeURIComponent(shareUrl);
+  $('post').href='https://x.com/intent/post?text='+encodeURIComponent(txt+'\nカードはここで作れます👇\n'+shareUrl);
   shareText=txt+'\nカードはここで作れます👇\n'+shareUrl;
 }
 let url=null;
