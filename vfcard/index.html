@@ -363,7 +363,7 @@ const THEMES=[
   {id:'bamboo',bg:'#0f2219', bg2:'#173124', fg:'#eef6ef', mut:'#9dbfa8', acc:'#c9e265', line:'#2a4a38'},
   {id:'volt',  bg:'#181230', bg2:'#241a47', fg:'#f2eeff', mut:'#ad9fd6', acc:'#58d5ff', line:'#3b2f6b'},
 ];
-const SAMPLE={name:'サンプル太郎',xid:'sample_vf',rank:'五段',region:'東京',main:'アキラ',mainFree:'',subs:['パイ'],since:'5から',plat:['PS5','Steam'],time:['平日夜','休日夜'],s1:30,s2:45,s3:70,move:'鉄山靠',fav:'',want:['対戦募集','初心者歓迎'],comment:'ランクマ潜ってます。見かけたら対戦よろしくお願いします！',theme:'arena',zoom:100,px:50,py:40};
+const SAMPLE={name:'サンプル太郎',xid:'sample_vf',rank:'五段',region:'東京',main:'アキラ',mainFree:'',subs:[],since:'5から',plat:['PS5','Steam'],time:['平日夜','休日夜'],s1:30,s2:45,s3:70,move:'鉄山靠',fav:'',want:['対戦募集','初心者歓迎'],comment:'ランクマ潜ってます。見かけたら対戦よろしくお願いします！',theme:'arena',zoom:100,px:50,py:40};
 
 const store={get(k,d){try{const v=localStorage.getItem('vfcard:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('vfcard:'+k,JSON.stringify(v))}catch(e){}}};
 
