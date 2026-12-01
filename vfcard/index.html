@@ -675,7 +675,10 @@ function render(s){
   label(x,'PLAY STYLE',SX,Y0+4,th);
   sty.forEach((r,i)=>{const y=Y0+44+i*50; x.font=`700 19px ${BODY}`; x.fillStyle=th.fg; x.fillText(r[0],SX,y); x.textAlign='right'; x.fillText(r[1],SX+SW,y); x.textAlign='left';
     const by=y+10; x.fillStyle=th.light?'rgba(20,24,30,.25)':th.revo?'rgba(200,210,225,.28)':th.line; rr(x,SX,by,SW,8,4); x.fill();
-    const mxp=SX+SW*r[2]/100; x.fillStyle=th.revo?gold(x,mxp-9,by-7,mxp+9,by+15):th.acc; x.beginPath(); x.moveTo(mxp,by-7); x.lineTo(mxp+9,by+4); x.lineTo(mxp,by+15); x.lineTo(mxp-9,by+4); x.closePath(); x.fill()});
+    const mxp=Math.max(SX+15,Math.min(SX+SW-15,SX+SW*r[2]/100)), cy=by+4;
+    x.beginPath(); x.moveTo(mxp,cy-16); x.lineTo(mxp+15,cy); x.lineTo(mxp,cy+16); x.lineTo(mxp-15,cy); x.closePath();
+    x.save(); x.shadowColor='rgba(0,0,0,.45)'; x.shadowBlur=6; x.fillStyle=th.revo?gold(x,mxp-15,cy-16,mxp+15,cy+16):th.acc; x.fill(); x.restore();
+    x.lineWidth=2; x.strokeStyle='rgba(255,255,255,.9)'; x.stroke()});
   // 好きな技・募集
   const MX=790;
   label(x,T('好きな技','FAVORITE MOVE'),MX,Y0+4,th);
