@@ -248,7 +248,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
         <button class="btn" type="button" id="reset">見本に戻す</button>
       </div>
       <p class="toast" id="toast">見本の内容が入っています。左のフォームを書き換えると、カードがその場で変わります。</p>
-      <p class="hint">「Xに投稿する」は文章・ハッシュタグ・このページのURLを入れた投稿画面を開きます。カード画像は保存かコピーをしてから添付してください。スマホではプレビュー画像の長押しでも保存できます。</p>
+      <p class="hint">「Xに投稿する」を押すと、カード画像が自動でコピーされ、文章・ハッシュタグ・URL入りの投稿画面が開きます。投稿欄で <b>Ctrl+V</b>（Macは ⌘+V）を押すと画像が貼り付きます。スマホでは「画像つきで共有」を使うと、画像ごとXアプリに渡せます。</p>
     </aside>
   </div>
 
@@ -539,7 +539,7 @@ function render(s){
   const pc=$('polyPrev'), px2=pc.getContext('2d'); px2.clearRect(0,0,240,240); if(srcCanvas)px2.drawImage(srcCanvas,0,0,240,240);
   publishImg();
   // X 投稿リンク
-  const txt=`バーチャのプレイヤーカードを作りました。\nメイン：${main}${s.rank?'（'+s.rank+'）':''}\n#VFプレイヤーカード #バーチャファイター`;
+  const txt=`バーチャのプレイヤーカードを作りました。\n\n#VFプレイヤーカード #バーチャファイター`;
   // 共有URL：自前サイトならそのページ、claude.ai 上なら公開リンク
   const shareUrl=(!window.claude&&/^https?:$/.test(location.protocol))?location.origin+location.pathname:'https://claude.ai/artifact/N8mWHFapwsfMAtv7rwE4Y1';
   $('post').href='https://x.com/intent/post?text='+encodeURIComponent(txt+'\nカードはここで作れます👇')+'&url='+encodeURIComponent(shareUrl);
@@ -585,6 +585,13 @@ $('copyPrompt').onclick=()=>{const t=$('promptText');const done=()=>toast('AI用
 let shareText='';
 (function(){try{const f=new File([new Uint8Array([0])],'t.png',{type:'image/png'});
   if(!window.claude&&navigator.canShare&&navigator.canShare({files:[f]})) $('shareImg').hidden=false}catch(e){}})();
+// 「Xに投稿する」：投稿画面を開くのと同時にカード画像をクリップボードへ（Xは投稿画面へ画像を直接渡せないため）
+$('post').addEventListener('click',()=>{
+  try{const item=new ClipboardItem({'image/png':blobOf($('cv'))});
+    navigator.clipboard.write([item]).then(()=>toast('カード画像をコピーしました。Xの投稿欄で Ctrl+V（Macは ⌘+V）を押して貼り付けてください。'),
+      ()=>toast('画像を自動コピーできませんでした。「プレイヤーカードを保存」してから、投稿画面で画像を添付してください。'))}
+  catch(e){toast('画像を自動コピーできませんでした。「プレイヤーカードを保存」してから、投稿画面で画像を添付してください。')}
+});
 $('shareImg').onclick=async()=>{
   try{const b=await blobOf($('cv'));const file=new File([b],'vf-player-card.png',{type:'image/png'});
     await navigator.share({files:[file],text:shareText});toast('共有メニューを開きました。Xを選ぶと画像つきで投稿できます。')}
