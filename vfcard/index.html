@@ -54,9 +54,11 @@ input:focus-visible,select:focus-visible,button:focus-visible,.chip:focus-within
 .sl span:last-child{text-align:right}
 input[type=range]{width:100%;accent-color:var(--acc)}
 .sw{display:flex;gap:8px;flex-wrap:wrap}
-.sw label{position:relative;cursor:pointer}
+.sw label{position:relative;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;width:62px}
+.sw small{font-size:10px;line-height:1.2;color:var(--muted);text-align:center}
+.swg{flex-basis:100%;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin-top:4px;border-bottom:1px solid var(--line);padding-bottom:2px}
 .sw input{position:absolute;opacity:0}
-.sw i{display:block;width:38px;height:38px;border-radius:8px;border:2px solid var(--line)}
+.sw i{display:block;width:44px;height:44px;border-radius:8px;border:2px solid var(--line)}
 .sw input:checked+i{border-color:var(--fg);box-shadow:0 0 0 2px var(--bg) inset}
 .sw input:focus-visible+i{outline:2px solid var(--acc);outline-offset:2px}
 .hint{font-size:12px;color:var(--muted);margin:0}
@@ -492,25 +494,25 @@ function patCanvas(id){
 function patSwatch(id){const s=document.createElement('canvas');s.width=s.height=80;s.getContext('2d').drawImage(patCanvas(id),560,40,560,560,0,0,80,80);return s.toDataURL()}
 
 const THEMES=[
-  {id:'arena', bg:'#061127', bg2:'#0b1d3c', fg:'#f4f7fb', mut:'#b4c1d3', acc:'#d9b765', line:'#24395e', revo:true, pat:'arena'},
-  {id:'silver', bg:'#c9ced4', bg2:'#2b313a', fg:'#14171c', mut:'#3d444d', pfg:'#f4f7fb', acc:'#d9b765', line:'#8a929c', revo:true, light:true, pat:'silver'},
-  {id:'lovely', bg:'#ffd3e6', bg2:'#ffe6f0', fg:'#5a1838', mut:'#8a4a6a', pfg:'#5a1838', panel:'rgba(255,255,255,.82)', acc:'#ff5fa2', line:'#f2a7c8', revo:true, light:true, cute:true, pat:'lovely'},
-  {id:'candy', bg:'#f3e6ff', bg2:'#fff', fg:'#3e2a5e', mut:'#6f5a92', pfg:'#3e2a5e', panel:'rgba(255,255,255,.85)', acc:'#ff5fa2', line:'#d9c6f2', revo:true, light:true, cute:true, pat:'candy'},
-  {id:'popheart', bg:'#ff4f9a', bg2:'#ff7ab8', fg:'#ffffff', mut:'#ffe3f0', pfg:'#ffffff', panel:'rgba(150,10,70,.55)', acc:'#ff5fa2', line:'#ffc2dc', revo:true, cute:true, pat:'popheart'},
-  {id:'flame', bg:'#0c0203', bg2:'#2a0805', fg:'#fff6ee', mut:'#e0b8a6', acc:'#d9b765', line:'#5a1a10', revo:true, pat:'flame'},
-  {id:'hex', bg:'#04122a', bg2:'#0b2a55', fg:'#f4f9ff', mut:'#b6d4ee', acc:'#d9b765', line:'#1c4a80', revo:true, pat:'hex'},
-  {id:'redblack', bg:'#07070a', bg2:'#1a0a0e', fg:'#f7f4f4', mut:'#d0b4b6', acc:'#d9b765', line:'#4a1418', revo:true, pat:'redblack'},
-  {id:'crimson', bg:'#061127', bg2:'#0b1d3c', fg:'#f4f7fb', mut:'#b4c1d3', acc:'#d9b765', line:'#24395e', revo:true, pat:'crimson'},
-  {id:'ink', bg:'#061127', bg2:'#0b1d3c', fg:'#f4f7fb', mut:'#b4c1d3', acc:'#d9b765', line:'#24395e', revo:true, pat:'ink'},
-  {id:'neon', bg:'#061127', bg2:'#0b1d3c', fg:'#f4f7fb', mut:'#b4c1d3', acc:'#d9b765', line:'#24395e', revo:true, pat:'neon'},
-  {id:'poly', bg:'#061127', bg2:'#0b1d3c', fg:'#f4f7fb', mut:'#b4c1d3', acc:'#d9b765', line:'#24395e', revo:true, pat:'poly'},
-  {id:'navy', bg:'#061127', bg2:'#0b1d3c', fg:'#f4f7fb', mut:'#a9b9cf', acc:'#d9b765', line:'#24395e', revo:true},
-  {id:'custom', bg:'#061127', bg2:'#0b1d3c', fg:'#f4f7fb', mut:'#a9b9cf', acc:'#d9b765', line:'#24395e', globe:true, revo:true, img:'custom'},
-  {id:'ring',  bg:'#0f1b33', bg2:'#16264a', fg:'#f3f5fa', mut:'#9fb0d0', acc:'#f5c542', line:'#2b3d66'},
-  {id:'dusk',  bg:'#2a1016', bg2:'#3d1820', fg:'#fbeee8', mut:'#d6a59a', acc:'#ff8a3d', line:'#5a2a30'},
-  {id:'paper', bg:'#f2efe8', bg2:'#e4dfd3', fg:'#16161a', mut:'#6b6658', acc:'#d3262f', line:'#cfc8b8'},
-  {id:'bamboo',bg:'#0f2219', bg2:'#173124', fg:'#eef6ef', mut:'#9dbfa8', acc:'#c9e265', line:'#2a4a38'},
-  {id:'volt',  bg:'#181230', bg2:'#241a47', fg:'#f2eeff', mut:'#ad9fd6', acc:'#58d5ff', line:'#3b2f6b'},
+  {id:'silver', grp:'vf', ja:'銀（VF2風）', en:'Silver (VF2)', bg:'#c9ced4', bg2:'#2b313a', fg:'#14171c', mut:'#3d444d', pfg:'#f4f7fb', acc:'#d9b765', line:'#8a929c', revo:true, light:true, pat:'silver'},
+  {id:'flame', grp:'vf', ja:'炎（VF4風）', en:'Flame (VF4)', bg:'#0c0203', bg2:'#2a0805', fg:'#fff6ee', mut:'#e0b8a6', acc:'#d9b765', line:'#5a1a10', revo:true, pat:'flame'},
+  {id:'hex', grp:'vf', ja:'赤い計器（5R風）', en:'Red gauge (5R)', bg:'#04122a', bg2:'#0b2a55', fg:'#f4f9ff', mut:'#b6d4ee', acc:'#d9b765', line:'#1c4a80', revo:true, pat:'hex'},
+  {id:'redblack', grp:'vf', ja:'金の紋章（FS風）', en:'Gold crest (FS)', bg:'#07070a', bg2:'#1a0a0e', fg:'#f7f4f4', mut:'#d0b4b6', acc:'#d9b765', line:'#4a1418', revo:true, pat:'redblack'},
+  {id:'arena', grp:'cool', ja:'闘技場', en:'Arena', bg:'#061127', bg2:'#0b1d3c', fg:'#f4f7fb', mut:'#b4c1d3', acc:'#d9b765', line:'#24395e', revo:true, pat:'arena'},
+  {id:'crimson', grp:'cool', ja:'紅蓮', en:'Crimson', bg:'#061127', bg2:'#0b1d3c', fg:'#f4f7fb', mut:'#b4c1d3', acc:'#d9b765', line:'#24395e', revo:true, pat:'crimson'},
+  {id:'ink', grp:'cool', ja:'墨', en:'Ink', bg:'#061127', bg2:'#0b1d3c', fg:'#f4f7fb', mut:'#b4c1d3', acc:'#d9b765', line:'#24395e', revo:true, pat:'ink'},
+  {id:'neon', grp:'cool', ja:'ネオン', en:'Neon', bg:'#061127', bg2:'#0b1d3c', fg:'#f4f7fb', mut:'#b4c1d3', acc:'#d9b765', line:'#24395e', revo:true, pat:'neon'},
+  {id:'poly', grp:'cool', ja:'ポリゴン', en:'Polygon', bg:'#061127', bg2:'#0b1d3c', fg:'#f4f7fb', mut:'#b4c1d3', acc:'#d9b765', line:'#24395e', revo:true, pat:'poly'},
+  {id:'navy', grp:'cool', ja:'紺', en:'Navy', bg:'#061127', bg2:'#0b1d3c', fg:'#f4f7fb', mut:'#a9b9cf', acc:'#d9b765', line:'#24395e', revo:true},
+  {id:'lovely', grp:'cute', ja:'ラブリー', en:'Lovely', bg:'#ffd3e6', bg2:'#ffe6f0', fg:'#5a1838', mut:'#8a4a6a', pfg:'#5a1838', panel:'rgba(255,255,255,.82)', acc:'#ff5fa2', line:'#f2a7c8', revo:true, light:true, cute:true, pat:'lovely'},
+  {id:'candy', grp:'cute', ja:'キャンディ', en:'Candy', bg:'#f3e6ff', bg2:'#fff', fg:'#3e2a5e', mut:'#6f5a92', pfg:'#3e2a5e', panel:'rgba(255,255,255,.85)', acc:'#ff5fa2', line:'#d9c6f2', revo:true, light:true, cute:true, pat:'candy'},
+  {id:'popheart', grp:'cute', ja:'ポップハート', en:'Pop heart', bg:'#ff4f9a', bg2:'#ff7ab8', fg:'#ffffff', mut:'#ffe3f0', pfg:'#ffffff', panel:'rgba(150,10,70,.55)', acc:'#ff5fa2', line:'#ffc2dc', revo:true, cute:true, pat:'popheart'},
+  {id:'ring', grp:'plain', ja:'リング', en:'Ring',  bg:'#0f1b33', bg2:'#16264a', fg:'#f3f5fa', mut:'#9fb0d0', acc:'#f5c542', line:'#2b3d66'},
+  {id:'dusk', grp:'plain', ja:'夕焼け', en:'Dusk',  bg:'#2a1016', bg2:'#3d1820', fg:'#fbeee8', mut:'#d6a59a', acc:'#ff8a3d', line:'#5a2a30'},
+  {id:'paper', grp:'plain', ja:'和紙', en:'Paper', bg:'#f2efe8', bg2:'#e4dfd3', fg:'#16161a', mut:'#6b6658', acc:'#d3262f', line:'#cfc8b8'},
+  {id:'bamboo', grp:'plain', ja:'竹', en:'Bamboo',bg:'#0f2219', bg2:'#173124', fg:'#eef6ef', mut:'#9dbfa8', acc:'#c9e265', line:'#2a4a38'},
+  {id:'volt', grp:'plain', ja:'紫電', en:'Volt',  bg:'#181230', bg2:'#241a47', fg:'#f2eeff', mut:'#ad9fd6', acc:'#58d5ff', line:'#3b2f6b'},
+  {id:'custom', grp:'own', ja:'読み込んだ背景', en:'Your image', bg:'#061127', bg2:'#0b1d3c', fg:'#f4f7fb', mut:'#a9b9cf', acc:'#d9b765', line:'#24395e', globe:true, revo:true, img:'custom'},
 ];
 const SAMPLE={name:'サンプル太郎',xid:'sample_vf',rank:'五段',region:'東京',main:'アキラ',mainFree:'',subs:[],since:'5から',plat:['PS5','Steam'],time:['平日夜','休日夜'],s1:30,s2:45,s3:70,move:'鉄山靠',fav:'',want:['対戦募集','初心者歓迎'],comment:'ランクマ潜ってます。見かけたら対戦よろしくお願いします！',theme:'arena',zoom:100,px:50,py:40};
 
@@ -523,7 +525,8 @@ function chips(id,list,name,max){
   if(max) $(id).addEventListener('change',()=>{const b=[...$(id).querySelectorAll('input')];const n=b.filter(x=>x.checked).length;b.forEach(x=>x.disabled=!x.checked&&n>=max)});
 }
 chips('subs',CHARS,'sub',3); chips('plat',PLATS,'plat'); chips('time',TIMES,'time'); chips('want',WANTS,'want');
-$('themes').innerHTML=THEMES.map(t=>`<label title="${t.id}" id="sw-${t.id}"${t.id==='custom'?' hidden':''}><input type="radio" name="theme" value="${t.id}" id="th-${t.id}"><i style="background:${t.pat?`url(${patSwatch(t.pat)}) center/cover`:t.id==='custom'?'var(--panel2)':t.globe?`url(vf-card-files/${t.img}.jpg) center/cover`:`linear-gradient(135deg,${t.bg} 0 55%,${t.acc} 55% 100%)`}"></i></label>`).join('');
+const TGRP={vf:['バーチャ風','VF style'],cool:['かっこいい','Cool'],cute:['かわいい','Cute'],plain:['シンプル','Simple'],own:['自分の背景','Your background']};
+$('themes').innerHTML=THEMES.map((t,k)=>(k===0||THEMES[k-1].grp!==t.grp?`<div class="swg"${t.grp==='own'?' id="swg-own" hidden':''} data-en="${TGRP[t.grp][1]}">${TGRP[t.grp][0]}</div>`:'')+`<label title="${t.ja} / ${t.en}" id="sw-${t.id}"${t.id==='custom'?' hidden':''}><input type="radio" name="theme" value="${t.id}" id="th-${t.id}"><i style="background:${t.pat?`url(${patSwatch(t.pat)}) center/cover`:t.id==='custom'?'var(--panel2)':t.globe?`url(vf-card-files/${t.img}.jpg) center/cover`:`linear-gradient(135deg,${t.bg} 0 55%,${t.acc} 55% 100%)`}"></i><small data-en="${t.en}">${t.ja}</small></label>`).join('');
 
 const TEXT=['name','xid','rank','region','mainFree','sinceFree','move','fav','comment'], RANGE=['s1','s2','s3','zoom','px','py','br','sat'];
 function readForm(){
@@ -788,12 +791,12 @@ $('bgFile').addEventListener('change',e=>{
   const f=e.target.files&&e.target.files[0]; if(!f) return;
   const im=new Image(); if(bgUrl) URL.revokeObjectURL(bgUrl); bgUrl=URL.createObjectURL(f);
   im.onload=()=>{im._ok=true; stageImgs.custom=im; delete stageCache.custom;
-    $('sw-custom').hidden=false; $('sw-custom').querySelector('i').style.background=`url(${bgUrl}) center/cover`;
+    $('sw-custom').hidden=false; $('swg-own').hidden=false; $('sw-custom').querySelector('i').style.background=`url(${bgUrl}) center/cover`;
     $('th-custom').checked=true; $('bgClear').hidden=false; toast('背景画像を読み込みました。'); schedule()};
   im.onerror=()=>toast('この画像は読み込めませんでした。JPEG か PNG を選んでください。');
   im.src=bgUrl;
 });
-$('bgClear').onclick=()=>{delete stageImgs.custom; delete stageCache.custom; $('sw-custom').hidden=true; $('bgClear').hidden=true; $('bgFile').value='';
+$('bgClear').onclick=()=>{delete stageImgs.custom; delete stageCache.custom; $('sw-custom').hidden=true; $('swg-own').hidden=true; $('bgClear').hidden=true; $('bgFile').value='';
   if($('th-custom').checked) $('th-arena').checked=true; toast('読み込んだ背景を外しました。'); schedule()};
 
 // ---------- 画面の言語切り替え ----------
