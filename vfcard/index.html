@@ -530,8 +530,8 @@ function render(s){
 
   // ひとこと
   if(s.comment){const cy=572; rr(x,PX,cy,RMAX-PX,58,th.revo?4:10); x.fillStyle=th.revo?'rgba(8,18,40,.85)':th.bg2; x.globalAlpha=.92; x.fill(); x.globalAlpha=1;
-    if(th.revo){x.strokeStyle='rgba(217,183,101,.55)';x.lineWidth=1.5;x.stroke();plate(x,PX,cy,12,58,gold(x,PX,cy,PX+12,cy+58))} else {x.fillStyle=th.acc; x.fillRect(PX,cy,6,58);}
-    fit(x,s.comment,`700 %px ${BODY}`,24,RMAX-PX-48); x.fillStyle=th.fg; x.fillText(s.comment,PX+24,cy+38)}
+    if(th.revo){x.strokeStyle='rgba(217,183,101,.55)';x.lineWidth=1.5;x.stroke();x.save();rr(x,PX,cy,RMAX-PX,58,4);x.clip();x.beginPath();x.moveTo(PX,cy);x.lineTo(PX+30,cy);x.lineTo(PX+14,cy+58);x.lineTo(PX,cy+58);x.closePath();x.fillStyle=gold(x,PX,cy,PX+30,cy+58);x.fill();x.restore()} else {x.fillStyle=th.acc; x.fillRect(PX,cy,6,58);}
+    const tx=th.revo?PX+44:PX+24; fit(x,s.comment,`700 %px ${BODY}`,24,RMAX-tx-24); x.fillStyle=th.fg; x.fillText(s.comment,tx,cy+38)}
   x.font=`700 15px ${BODY}`; x.fillStyle=th.mut; x.textAlign='right'; x.fillText('#VFプレイヤーカード',RMAX,660); x.textAlign='left';
   x.font=`500 12px ${BODY}`;x.fillStyle=th.mut;x.fillText(th.img==='custom'?'非公式ファンメイド ／ 背景：ゲーム画面 ©SEGA':'非公式ファンメイド',PX,660);
 
