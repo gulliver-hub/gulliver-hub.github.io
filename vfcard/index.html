@@ -550,9 +550,9 @@ function gold(x,x0,y0,x1,y1){const g=x.createLinearGradient(x0,y0,x1,y1);g.addCo
 function silver(x,y0,y1){const g=x.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'#ffffff');g.addColorStop(.45,'#dfe5ee');g.addColorStop(.55,'#9aa5b6');g.addColorStop(1,'#eef2f7');return g}
 function plate(x,X,Y,w,h,fill){const k=h*.28;x.beginPath();x.moveTo(X+k,Y);x.lineTo(X+w+k,Y);x.lineTo(X+w-k,Y+h);x.lineTo(X-k,Y+h);x.closePath();x.fillStyle=fill;x.fill()}
 function label(x,t,X,Y,th){
-  if(th.revo){const latin=/^[A-Z ]+$/.test(t);x.font=latin?`800 17px ${LAT}`:`900 14px ${BODY}`;x.letterSpacing=latin?'2px':'1px';
-    const w=x.measureText(t).width+22;plate(x,X,Y-17,w,23,gold(x,X,Y-17,X+w,Y+6));x.fillStyle='#0b1428';x.fillText(t,X+11,Y+1);x.letterSpacing='0px';return}
-  x.font=`700 15px ${BODY}`;x.fillStyle=th.mut;x.letterSpacing='2px';x.fillText(t,X,Y);x.letterSpacing='0px'}
+  if(th.revo){const latin=/^[A-Z ]+$/.test(t);x.font=latin?`800 21px ${LAT}`:`900 18px ${BODY}`;x.letterSpacing=latin?'2px':'1px';
+    const w=x.measureText(t).width+26;plate(x,X,Y-21,w,29,gold(x,X,Y-21,X+w,Y+8));x.fillStyle='#0b1428';x.fillText(t,X+13,Y+2);x.letterSpacing='0px';return}
+  x.font=`700 18px ${BODY}`;x.fillStyle=th.mut;x.letterSpacing='2px';x.fillText(t,X,Y);x.letterSpacing='0px'}
 function pills(x,arr,X,Y,maxX,th,filled,sz){sz=sz||18;const ph=Math.round(sz*1.67),gp=ph+8;let cx=X,cy=Y;x.font=`700 ${sz}px ${BODY}`;
   for(const t of arr){const w=x.measureText(t).width+sz*1.45;if(cx+w>maxX){cx=X;cy+=gp}
     if(th.revo){plate(x,cx,cy,w,ph,filled?gold(x,cx,cy,cx+w,cy+ph):'rgba(8,18,40,.75)');if(!filled){x.strokeStyle=gold(x,cx,cy,cx+w,cy+ph);x.lineWidth=2;x.stroke()}x.fillStyle=filled?'#0b1428':(th.pfg||th.fg)}
@@ -629,18 +629,18 @@ function render(s){
   else {x.fillStyle=th.acc; x.fillText(main,RX,286);}
   if(s.rank){const bx=RMAX-rankW,by=194;rr(x,bx,by,rankW,104,th.revo?4:12);x.fillStyle=th.revo?'rgba(8,18,40,.8)':th.bg2;x.fill();x.strokeStyle=th.revo?gold(x,bx,by,bx+rankW,by+104):th.line;x.lineWidth=2;x.stroke();
     label(x,T('段位','RANK'),bx+18,by+30,th); fit(x,s.rank,`400 %px ${DISP}`,46,rankW-36); x.fillStyle=th.revo?gold(x,bx,by+40,bx,by+90):th.fg; x.fillText(s.rank,bx+18,by+84)}
-  if(s.subs.length){label(x,'SUB',RX,330,th); pills(x,s.subs.map(v=>tr('chars',v)),RX+(th.revo?82:50),310,RMAX,th,false)}
+  if(s.subs.length){label(x,'SUB',RX,330,th); pills(x,s.subs.map(v=>tr('chars',v)),RX+(th.revo?96:60),310,RMAX,th,false)}
 
   // 下段3列
   const Y0=392;
   const rows=[[T('バーチャ歴','Since'),s.since==='__free'?(s.sinceFree||'—'):tr('since',s.since)],[T('機種','Platform'),s.plat.map(v=>tr('plat',v)).join(' / ')||'—'],[T('時間帯','Active'),s.time.map(v=>tr('time',v)).join(' / ')||'—']]; if(s.region) rows.push([T('地域','Region'),s.region]);
   const gap=rows.length>4?36:44, lw=104;
-  rows.forEach((r,i)=>{const y=Y0+20+i*gap; x.font=`500 16px ${BODY}`; x.fillStyle=th.mut; x.fillText(r[0],PX,y);
+  rows.forEach((r,i)=>{const y=Y0+20+i*gap; x.font=`700 19px ${BODY}`; x.fillStyle=th.mut; x.fillText(r[0],PX,y);
     fit(x,r[1],`700 %px ${BODY}`,21,332-lw); x.fillStyle=th.fg; const t=wrap(x,r[1],332-lw,1)[0]||''; x.fillText(t,PX+lw,y)});
   // スタイル
   const SX=410, SW=330, sty=en?[['Offense','Defense',s.s1],['Strikes','Throws',s.s2],['Steady','Gambler',s.s3]]:[['攻め','守り',s.s1],['打撃','投げ',s.s2],['堅実','ぶっぱ',s.s3]];
   label(x,'PLAY STYLE',SX,Y0+4,th);
-  sty.forEach((r,i)=>{const y=Y0+44+i*50; x.font=`700 16px ${BODY}`; x.fillStyle=th.fg; x.fillText(r[0],SX,y); x.textAlign='right'; x.fillText(r[1],SX+SW,y); x.textAlign='left';
+  sty.forEach((r,i)=>{const y=Y0+44+i*50; x.font=`700 19px ${BODY}`; x.fillStyle=th.fg; x.fillText(r[0],SX,y); x.textAlign='right'; x.fillText(r[1],SX+SW,y); x.textAlign='left';
     const by=y+10; x.fillStyle=th.light?'rgba(20,24,30,.25)':th.revo?'rgba(200,210,225,.28)':th.line; rr(x,SX,by,SW,8,4); x.fill();
     const mxp=SX+SW*r[2]/100; x.fillStyle=th.revo?gold(x,mxp-9,by-7,mxp+9,by+15):th.acc; x.beginPath(); x.moveTo(mxp,by-7); x.lineTo(mxp+9,by+4); x.lineTo(mxp,by+15); x.lineTo(mxp-9,by+4); x.closePath(); x.fill()});
   // 好きな技・募集
@@ -660,8 +660,8 @@ function render(s){
   if(s.comment){const cy=572; rr(x,PX,cy,RMAX-PX,58,th.revo?4:10); x.fillStyle=th.revo?'rgba(8,18,40,.85)':th.bg2; x.globalAlpha=.92; x.fill(); x.globalAlpha=1;
     if(th.revo){x.strokeStyle='rgba(217,183,101,.55)';x.lineWidth=1.5;x.stroke();x.save();rr(x,PX,cy,RMAX-PX,58,4);x.clip();x.beginPath();x.moveTo(PX,cy);x.lineTo(PX+30,cy);x.lineTo(PX+14,cy+58);x.lineTo(PX,cy+58);x.closePath();x.fillStyle=gold(x,PX,cy,PX+30,cy+58);x.fill();x.restore()} else {x.fillStyle=th.acc; x.fillRect(PX,cy,6,58);}
     const tx=th.revo?PX+44:PX+24; fit(x,s.comment,`700 %px ${BODY}`,24,RMAX-tx-24); x.fillStyle=th.pfg||th.fg; x.fillText(s.comment,tx,cy+38)}
-  x.font=`700 15px ${BODY}`; x.fillStyle=th.mut; x.textAlign='right'; x.fillText(T('#VFプレイヤーカード','#VFPlayerCard'),RMAX,660); x.textAlign='left';
-  x.font=`500 12px ${BODY}`;x.fillStyle=th.mut;x.fillText(th.img==='custom'?T('非公式ファンメイド ／ 背景：ゲーム画面 ©SEGA','Unofficial fan-made / Background: game screenshot ©SEGA'):T('非公式ファンメイド','Unofficial fan-made'),PX,660);
+  x.font=`700 18px ${BODY}`; x.fillStyle=th.mut; x.textAlign='right'; x.fillText(T('#VFプレイヤーカード','#VFPlayerCard'),RMAX,660); x.textAlign='left';
+  x.font=`500 15px ${BODY}`;x.fillStyle=th.mut;x.fillText(th.img==='custom'?T('非公式ファンメイド ／ 背景：ゲーム画面 ©SEGA','Unofficial fan-made / Background: game screenshot ©SEGA'):T('非公式ファンメイド','Unofficial fan-made'),PX,660);
 
   // ポリゴン顔の単体プレビュー
   const pc=$('polyPrev'), px2=pc.getContext('2d'); px2.clearRect(0,0,240,240); if(srcCanvas)px2.drawImage(srcCanvas,0,0,240,240);
