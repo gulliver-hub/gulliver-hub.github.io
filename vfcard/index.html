@@ -93,28 +93,69 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 
 <div class="wrap">
   <header>
-    <h1>バーチャ<em>プレイヤーカード</em></h1>
-    <p class="lead">バーチャファイター勢のためのプレイヤーカードメーカー。AIでポリゴン風にした顔画像を載せて、Xに貼れる画像にします。</p>
-    <p class="lead" style="margin-top:2px">ファンが作った非公式ツールで、株式会社セガとは関係ありません。「バーチャファイター」は株式会社セガの登録商標です。</p>
+    <h1 data-en="VF <em>Player Card</em>">バーチャ<em>プレイヤーカード</em></h1>
+    <p class="lead" data-en="A player card maker for Virtua Fighter players. Add a retro-polygon portrait made with AI and get an image ready to post on X.">バーチャファイター勢のためのプレイヤーカードメーカー。AIでポリゴン風にした顔画像を載せて、Xに貼れる画像にします。</p>
+    <p class="lead" style="margin-top:2px" data-en="An unofficial fan-made tool, not affiliated with SEGA. &quot;Virtua Fighter&quot; is a registered trademark of SEGA.">ファンが作った非公式ツールで、株式会社セガとは関係ありません。「バーチャファイター」は株式会社セガの登録商標です。</p>
   </header>
 
   <div class="grid">
     <form id="f" autocomplete="off">
       <fieldset>
-        <legend>カードの言語</legend>
+        <legend data-en="Language">言語 / Language</legend>
         <div class="seg2" role="radiogroup" aria-label="カードの言語">
           <label><input type="radio" name="lang" value="ja" id="lang-ja" checked><span>日本語</span></label>
           <label><input type="radio" name="lang" value="en" id="lang-en"><span>English</span></label>
         </div>
-        <p class="hint">English にすると、カードの項目名・キャラ名・選択肢が英語になります。名前やひとことなど、自分で入力した文字はそのまま表示されます。</p>
+        <p class="hint" data-en="Switches both this page and the card to English. Text you type yourself (name, comment, etc.) is shown as entered.">English にすると、この画面とカードが英語になります。名前やひとことなど、自分で入力した文字はそのまま表示されます。</p>
       </fieldset>
       <fieldset>
-        <legend>顔画像</legend>
+        <legend data-en="Portrait">顔画像</legend>
         <div class="aibox">
-          <p class="hint" style="color:var(--fg)"><b>いちばん格ゲーっぽく仕上がるのはAI変換です</b></p>
-          <ol class="hint" style="margin:0;padding-left:1.3em"><li>下のボタンで指示文をコピー</li><li>ChatGPT や Gemini などの画像生成AIに、写真と指示文を一緒に渡す</li><li>できた画像を下の「画像を選ぶ」で読み込む</li></ol>
-          <p class="hint">写真をAIサービスに送るかどうかは、ご自身で判断してください。普通の写真やイラストをそのまま使ってもOKです。</p>
-          <button class="btn" type="button" id="copyPrompt">AI用の指示文をコピー</button>
+          <p class="hint" style="color:var(--fg)" data-en="<b>For the most fighting-game look, convert your photo with AI</b>"><b>いちばん格ゲーっぽく仕上がるのはAI変換です</b></p>
+          <ol class="hint" style="margin:0;padding-left:1.3em" data-en="<li>Copy the prompt with the button below</li><li>Give your photo and the prompt to an image AI such as ChatGPT or Gemini</li><li>Load the result with &quot;Choose image&quot; below</li>"><li>下のボタンで指示文をコピー</li><li>ChatGPT や Gemini などの画像生成AIに、写真と指示文を一緒に渡す</li><li>できた画像を下の「画像を選ぶ」で読み込む</li></ol>
+          <p class="hint" data-en="Whether to send your photo to an AI service is up to you. A regular photo or illustration works too.">写真をAIサービスに送るかどうかは、ご自身で判断してください。普通の写真やイラストをそのまま使ってもOKです。</p>
+          <button class="btn" type="button" id="copyPrompt" data-en="Copy AI prompt">AI用の指示文をコピー</button>
+          <textarea id="promptTextEn" readonly rows="8" aria-label="AI prompt" hidden>[Request]
+Recreate the person in the attached photo, wearing exactly the same clothes, as a playable character 3D model from a mid-1990s (around 1994-1996) arcade 3D fighting game, and generate one image that looks like an in-game 3D model screenshot from a character select screen. Top priority: it must look like real-time rendering on arcade 3D hardware of that era (SEGA Model 2 generation), not an illustration or painting.
+
+[Likeness (most important)]
+- Make the person recognizable. Keep the face shape, eyebrow shape, eye size and shape, nose, mouth, facial hair, glasses (if any), skin tone, apparent age, hairstyle, hair length and hair color as in the photo.
+- Do not draw moles, spots, freckles, acne, wrinkles or small skin marks; game face textures of that era did not show them. Do not turn shadows, reflections, noise or compression artifacts in the photo into skin marks. Skin is a flat, even color.
+- Keep the clothes the same type, color and pattern as the photo. Do not change them into a gi, kung-fu outfit or any costume.
+- For hooded clothes (hoodies etc.), draw the hood exactly as in the photo. If it is down, keep it down behind the neck and never put it on the head. Do not add hats, hoods, headbands or accessories that are not in the photo. Keep the hairstyle visible.
+- Do not change gender, body type or overall impression.
+
+[Polygon look (accurate to the era)]
+- Low-poly model of about 1,000-2,000 polygons per character. No rounded curves; angular, built from flat faces.
+- The head is a polyhedron of a few dozen flat faces, with clear facet breaks on cheeks, jaw, forehead and nose bridge.
+- Hair is not drawn strand by strand; it is large triangular or trapezoid polygon chunks. Spiky hair is thick, simple pyramids.
+- Eyes, eyebrows and mouth are a hand-painted texture on the face: crisp outlines, smooth color, slightly soft (bilinear filtered). Never show pixel grain or mosaic-like blocks.
+- Beards, sideburns and thick eyebrows are a few slightly raised polygon faces (solid or dark color shapes), not hair strands.
+- Nose, jaw and cheekbones get volume from facet folds; no fine shading around the eyes or mouth.
+- Clothes and skin are mostly flat-colored faces. Wrinkles and patterns are shown with a coarse texture or color blocks, not fine detail.
+- Bright lighting: a strong light from the front, slightly upper left, lighting the whole face. Shade by flat shading (or very light Gouraud), but keep the dark side bright enough to show color. No realistic shadows, reflections or subsurface skin.
+- Add a bright rim light on the edges of the hair, shoulders and cheeks so the figure pops from the background.
+- Sharp, straight model outlines. Output a crisp high-resolution image; show the low-fi feel through polygon shapes and face count only (do not pixelate).
+- Bright, vivid colors with a limited palette, high contrast, eye-catching even as a small thumbnail on social media.
+
+[Composition]
+- Bust shot from the chest up. Body turned slightly (15-20 degrees to the right), face almost frontal, looking at the camera.
+- Confident fighter expression, shoulders in a light stance.
+- Person large and centered, with a little space above the head.
+- Background: a bright, vivid single-color gradient (light blue to cyan, or a vivid color that complements the clothes), lighter in the center. No floor, stage or other characters.
+- Square output (1:1, 1024x1024 pixels).
+
+[Do not include]
+- Changing clothes into a gi, kung-fu outfit, fighting gear or costume (always keep the photo's clothes; a hoodie stays a hoodie)
+- Dark overall images, night-like lighting, crushed black shadows, dull colors
+- Modern realistic 3DCG, smooth curves, fine hair strands, photographic skin, depth of field, bokeh, lens flare
+- Anime or cel-shaded illustration, watercolor or oil painting
+- Pixel art (2D sprites), mosaic, pixelation, block noise, JPEG-like artifacts, PS1-style warped textures or dithering
+- Text, logos, game UI (health bars etc.), watermarks
+- Resemblance to any existing game character or costume
+
+[Check]
+Before generating, list only the person's major features (hairstyle, hair color, face shape, eyebrow and eye shape, glasses or facial hair, clothing colors) and keep them. Do not list or draw small skin details such as moles or spots.</textarea>
           <textarea id="promptText" readonly rows="8" aria-label="AIに渡す指示文">【依頼】
 添付した写真の人物を、写真と同じ服装のまま、1990年代中盤（1994〜1996年ごろ）のアーケード3D格闘ゲームに登場するプレイアブルキャラクター風の3Dモデルとして作り直し、キャラクター選択画面に出てくるような「ゲーム内3Dモデルのスクリーンショット」風の画像を1枚生成してください。イラストや絵画ではなく、当時の業務用3DCG基板（セガ Model 2 世代）で実際にリアルタイム描画された画面に見えることが最優先です。
 
@@ -156,7 +197,15 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 
 【確認】
 生成前に、写真の人物の大きな特徴（髪型、髪色、顔の輪郭、眉と目の形、眼鏡やひげ、服の色）だけを箇条書きで整理し、それを残したうえで描いてください。ほくろやしみなどの細かい肌の特徴は、箇条書きにも入れず、描かないでください。</textarea>
-          <details class="hint"><summary>うまくいかなかったときの追加指示</summary><textarea id="fixText" readonly rows="7" aria-label="追加指示">【うまくいかなかったときの追加指示（必要なものだけ送る）】
+          <details class="hint"><summary data-en="Follow-up prompts if the result is off">うまくいかなかったときの追加指示</summary><textarea id="fixTextEn" readonly rows="7" aria-label="Follow-up prompts" hidden>[Follow-up prompts (send only the ones you need)]
+- Too realistic / too smooth -&gt; "Cut the polygon count in half and make the facet edges more visible. Remove skin texture and shadows; make each face a flat color."
+- Doesn't look like me -&gt; "Prioritize the original photo's features more, especially the hairstyle, eyebrows, eye shape and face shape."
+- Looks like anime -&gt; "Not an illustration: make it a screenshot of a 3D model rendered in real time by mid-90s arcade hardware."
+- Eyes, mouth or beard look like mosaic or pixels -&gt; "Do not pixelate facial features. Draw eyes, eyebrows and mouth as a crisp, smooth hand-painted texture, and make the beard a few raised polygon faces instead of hair. Keep the image high resolution; show the low-fi feel only through polygon shapes."
+- Moles or skin marks appear -&gt; "Remove all moles, spots, freckles and wrinkles; make the skin a flat even color. Do not turn shadows or noise into marks."
+- Too dark / dull -&gt; "Make it brighter and more vivid. Light the face strongly from the front, no crushed shadows. Use a bright single-color background and add a bright rim light around the figure."
+- Hood or hat added / clothes changed -&gt; "Keep the clothes exactly as in the original photo. Keep the hood down behind the neck so the hair is visible, and do not add hats or accessories."
+- Too rough to see the face -&gt; "Make only the face texture a bit finer so the eyes and mouth are clearly visible."</textarea><textarea id="fixText" readonly rows="7" aria-label="追加指示">【うまくいかなかったときの追加指示（必要なものだけ送る）】
 ・リアルすぎる／なめらかすぎる → 「ポリゴン数をさらに半分にして、面の角をもっと目立たせてください。肌の質感と影を消して、面ごとの単色にしてください。」
 ・本人に似ていない → 「元の写真の顔立ちをもっと優先してください。特に髪型、眉、目の形、輪郭を写真に合わせてください。」
 ・アニメっぽい → 「イラストではなく、1995年ごろのゲーム基板がリアルタイムで描いた3Dモデルの画面写真にしてください。」
@@ -164,83 +213,83 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 ・ほくろ・しみ・細かい肌の模様が描かれる → 「ほくろ、しみ、そばかす、しわなど肌の細かい特徴はすべて消して、肌は均一な色の面にしてください。写真の影やノイズを模様として描かないでください。」
 ・全体が暗い・地味 → 「全体をもっと明るく、色を鮮やかにしてください。顔は正面からしっかり照らし、影は黒くつぶさないでください。背景は明るい単色にして、人物の縁に明るいリムライトを入れて目立たせてください。」
 ・フードや帽子をかぶってしまう／服が変わる → 「服は元の写真と同じにしてください。フードは頭にかぶせず、首の後ろに下ろした状態にして、髪型が見えるようにしてください。帽子やアクセサリーも追加しないでください。」
-・粗すぎて顔が分からない → 「顔のテクスチャだけ少し細かくして、目と口がはっきり分かるようにしてください。」</textarea><button class="btn" type="button" id="copyFix" style="margin-top:6px">追加指示をコピー</button></details>
+・粗すぎて顔が分からない → 「顔のテクスチャだけ少し細かくして、目と口がはっきり分かるようにしてください。」</textarea><button class="btn" type="button" id="copyFix" style="margin-top:6px" data-en="Copy follow-up prompts">追加指示をコピー</button></details>
         </div>
         <div class="poly">
           <canvas id="polyPrev" width="240" height="240"></canvas>
           <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
-            <label class="drop" for="photo">画像を選ぶ<br><small>AIで作った画像・写真・イラスト</small><input type="file" id="photo" accept="image/*"></label>
-            <p class="hint">下のスライダーで寄り具合・位置・明るさ・鮮やかさを調整できます。画像はこのブラウザの中だけで使われ、どこにも送信されません。</p>
+            <label class="drop" for="photo"><span data-en="Choose image<br><small>AI image, photo or illustration</small>">画像を選ぶ<br><small>AIで作った画像・写真・イラスト</small></span><input type="file" id="photo" accept="image/*"></label>
+            <p class="hint" data-en="Use the sliders to adjust zoom, position, brightness and saturation. Images stay in your browser and are never uploaded.">下のスライダーで寄り具合・位置・明るさ・鮮やかさを調整できます。画像はこのブラウザの中だけで使われ、どこにも送信されません。</p>
           </div>
         </div>
 
-        <div class="sl"><span>引き</span><input type="range" id="zoom" min="100" max="300" value="100"><span>寄り</span></div>
-        <div class="sl"><span>左</span><input type="range" id="px" min="0" max="100" value="50"><span>右</span></div>
-        <div class="sl"><span>上</span><input type="range" id="py" min="0" max="100" value="40"><span>下</span></div>
-        <div class="sl"><span>暗く</span><input type="range" id="br" min="70" max="160" value="100" aria-label="明るさ"><span>明るく</span></div>
-        <div class="sl"><span>地味</span><input type="range" id="sat" min="60" max="180" value="100" aria-label="鮮やかさ"><span>鮮やか</span></div>
+        <div class="sl"><span data-en="Wide">引き</span><input type="range" id="zoom" min="100" max="300" value="100"><span data-en="Close">寄り</span></div>
+        <div class="sl"><span data-en="Left">左</span><input type="range" id="px" min="0" max="100" value="50"><span data-en="Right">右</span></div>
+        <div class="sl"><span data-en="Up">上</span><input type="range" id="py" min="0" max="100" value="40"><span data-en="Down">下</span></div>
+        <div class="sl"><span data-en="Darker">暗く</span><input type="range" id="br" min="70" max="160" value="100" aria-label="明るさ"><span data-en="Brighter">明るく</span></div>
+        <div class="sl"><span data-en="Muted">地味</span><input type="range" id="sat" min="60" max="180" value="100" aria-label="鮮やかさ"><span data-en="Vivid">鮮やか</span></div>
       </fieldset>
 
       <fieldset>
-        <legend>プレイヤー</legend>
+        <legend data-en="Player">プレイヤー</legend>
         <div class="two">
-          <label class="f" for="name">名前<input type="text" id="name" maxlength="16"></label>
-          <label class="f" for="xid">X のID<input type="text" id="xid" maxlength="16" placeholder="@なし で入力"></label>
+          <label class="f" for="name"><span data-en="Name">名前</span><input type="text" id="name" maxlength="16"></label>
+          <label class="f" for="xid"><span data-en="X handle">X のID</span><input type="text" id="xid" maxlength="16" placeholder="@なし で入力" data-en-ph="without @"></label>
         </div>
         <div class="two">
-          <label class="f" for="rank">段位・称号<input type="text" id="rank" maxlength="10" placeholder="例：五段"></label>
-          <label class="f" for="region">地域<input type="text" id="region" maxlength="10" placeholder="空欄なら非表示"></label>
+          <label class="f" for="rank"><span data-en="Rank / title">段位・称号</span><input type="text" id="rank" maxlength="10" placeholder="例：五段" data-en-ph="e.g. 5th Dan"></label>
+          <label class="f" for="region"><span data-en="Region">地域</span><input type="text" id="region" maxlength="10" placeholder="空欄なら非表示" data-en-ph="Hidden if empty"></label>
         </div>
       </fieldset>
 
       <fieldset>
-        <legend>キャラ</legend>
+        <legend data-en="Characters">キャラ</legend>
         <div class="two">
-          <label class="f" for="main">メインキャラ<select id="main"></select></label>
-          <label class="f" for="mainFree" id="mainFreeWrap" hidden>キャラ名を入力<input type="text" id="mainFree" maxlength="10"></label>
+          <label class="f" for="main"><span data-en="Main">メインキャラ</span><select id="main"></select></label>
+          <label class="f" for="mainFree" id="mainFreeWrap" hidden><span data-en="Character name">キャラ名を入力</span><input type="text" id="mainFree" maxlength="10"></label>
         </div>
-        <div class="f" style="font-size:12px;color:var(--muted)">サブキャラ（3人まで）</div>
+        <div class="f" style="font-size:12px;color:var(--muted)" data-en="Subs (up to 3)">サブキャラ（3人まで）</div>
         <div class="chips" id="subs"></div>
       </fieldset>
 
       <fieldset>
-        <legend>プレイ環境</legend>
+        <legend data-en="Setup">プレイ環境</legend>
         <div class="two">
-          <label class="f" for="since">バーチャ歴（始めた作品）<select id="since">
+          <label class="f" for="since"><span data-en="Playing since">バーチャ歴（始めた作品）</span><select id="since">
             <option>初代（1993）から</option><option>2（1994）から</option><option>2.1から</option><option>3から</option><option>3tbから</option>
             <option>4から</option><option>4 Evolutionから</option><option>4 Final Tunedから</option>
             <option selected>5から</option><option>5Rから</option><option>5 Final Showdownから</option><option>5 Ultimate Showdownから</option><option>5 R.E.V.O.から</option>
             <option>これから始める</option><option>出戻り勢</option><option value="__free">その他（自由入力）</option>
           </select></label>
-          <label class="f" for="sinceFree" id="sinceFreeWrap" hidden>バーチャ歴を入力<input type="text" id="sinceFree" maxlength="16" placeholder="例：サターン版から"></label>
+          <label class="f" for="sinceFree" id="sinceFreeWrap" hidden><span data-en="Type your history">バーチャ歴を入力</span><input type="text" id="sinceFree" maxlength="16" placeholder="例：サターン版から" data-en-ph="e.g. Saturn era"></label>
         </div>
-        <div class="f" style="font-size:12px;color:var(--muted)">機種</div>
+        <div class="f" style="font-size:12px;color:var(--muted)" data-en="Platform">機種</div>
         <div class="chips" id="plat"></div>
-        <div class="f" style="font-size:12px;color:var(--muted)">よくいる時間帯</div>
+        <div class="f" style="font-size:12px;color:var(--muted)" data-en="When you play">よくいる時間帯</div>
         <div class="chips" id="time"></div>
       </fieldset>
 
       <fieldset>
-        <legend>プレイスタイル</legend>
-        <div class="sl"><span>攻め</span><input type="range" id="s1" min="0" max="100" value="30"><span>守り</span></div>
-        <div class="sl"><span>打撃</span><input type="range" id="s2" min="0" max="100" value="45"><span>投げ</span></div>
-        <div class="sl"><span>堅実</span><input type="range" id="s3" min="0" max="100" value="70"><span>ぶっぱ</span></div>
-        <label class="f" for="move">好きな技・好きな連携<input type="text" id="move" maxlength="24"></label>
-        <label class="f" for="fav">好きなプレイヤー<input type="text" id="fav" maxlength="20" placeholder="例：憧れの選手やライバル"></label>
+        <legend data-en="Play style">プレイスタイル</legend>
+        <div class="sl"><span data-en="Offense">攻め</span><input type="range" id="s1" min="0" max="100" value="30"><span data-en="Defense">守り</span></div>
+        <div class="sl"><span data-en="Strikes">打撃</span><input type="range" id="s2" min="0" max="100" value="45"><span data-en="Throws">投げ</span></div>
+        <div class="sl"><span data-en="Steady">堅実</span><input type="range" id="s3" min="0" max="100" value="70"><span data-en="Gambler">ぶっぱ</span></div>
+        <label class="f" for="move"><span data-en="Favorite move / combo">好きな技・好きな連携</span><input type="text" id="move" maxlength="24"></label>
+        <label class="f" for="fav"><span data-en="Favorite player">好きなプレイヤー</span><input type="text" id="fav" maxlength="20" placeholder="例：憧れの選手やライバル" data-en-ph="A pro you admire or a rival"></label>
       </fieldset>
 
       <fieldset>
-        <legend>ひとこと・募集</legend>
+        <legend data-en="Message / looking for">ひとこと・募集</legend>
         <div class="chips" id="want"></div>
-        <label class="f" for="comment">ひとこと（40文字まで）<input type="text" id="comment" maxlength="40"></label>
+        <label class="f" for="comment"><span data-en="Message (up to 40 characters)">ひとこと（40文字まで）</span><input type="text" id="comment" maxlength="40"></label>
       </fieldset>
 
       <fieldset>
-        <legend>背景・カラー</legend>
+        <legend data-en="Background">背景・カラー</legend>
         <div class="sw" id="themes"></div>
-        <label class="drop" for="bgFile">背景画像を読み込む<br><small>自分のゲーム画面のスクリーンショット（メインキャラの勝利画面など）がおすすめ</small><input type="file" id="bgFile" accept="image/*"></label>
-        <button class="btn" type="button" id="bgClear" hidden style="align-self:flex-start;font-size:13px;padding:6px 12px">読み込んだ背景を外す</button>
-        <p class="hint">読み込んだ画像はこのブラウザの中だけで使われ、どこにも送信されません。カードは金・銀のデザインで仕上がります。</p>
+        <label class="drop" for="bgFile"><span data-en="Load background image<br><small>A screenshot from your own game, like your main's win screen, works great</small>">背景画像を読み込む<br><small>自分のゲーム画面のスクリーンショット（メインキャラの勝利画面など）がおすすめ</small></span><input type="file" id="bgFile" accept="image/*"></label>
+        <button class="btn" type="button" id="bgClear" hidden style="align-self:flex-start;font-size:13px;padding:6px 12px" data-en="Remove loaded background">読み込んだ背景を外す</button>
+        <p class="hint" data-en="Loaded images stay in your browser and are never uploaded. The card keeps its gold and silver styling.">読み込んだ画像はこのブラウザの中だけで使われ、どこにも送信されません。カードは金・銀のデザインで仕上がります。</p>
       </fieldset>
     </form>
 
@@ -249,30 +298,30 @@ input[type=range]{width:100%;accent-color:var(--acc)}
         <img id="out" alt="プレイヤーカードのプレビュー" width="1200" height="675">
       </div>
       <div class="actions">
-        <button class="btn main" type="button" id="save">プレイヤーカードを保存</button>
-        <button class="btn" type="button" id="copy">画像をコピー</button>
-        <button class="btn x" type="button" id="shareImg" hidden>画像つきで共有</button>
-        <a class="btn x" id="post" href="https://x.com/intent/post" target="_blank" rel="noopener">Xに投稿する</a>
-        <button class="btn" type="button" id="reset">見本に戻す</button>
+        <button class="btn main" type="button" id="save" data-en="Save player card">プレイヤーカードを保存</button>
+        <button class="btn" type="button" id="copy" data-en="Copy image">画像をコピー</button>
+        <button class="btn x" type="button" id="shareImg" hidden data-en="Share with image">画像つきで共有</button>
+        <a class="btn x" id="post" href="https://x.com/intent/post" target="_blank" rel="noopener" data-en="Post to X">Xに投稿する</a>
+        <button class="btn" type="button" id="reset" data-en="Reset to sample">見本に戻す</button>
       </div>
       <p class="toast" id="toast">見本の内容が入っています。左のフォームを書き換えると、カードがその場で変わります。</p>
-      <p class="hint">「Xに投稿する」を押すと、カード画像が自動でコピーされ、文章・ハッシュタグ・URL入りの投稿画面が開きます。投稿欄で <b>Ctrl+V</b>（Macは ⌘+V）を押すと画像が貼り付きます。スマホでは「画像つきで共有」を使うと、画像ごとXアプリに渡せます。</p>
+      <p class="hint" data-en="&quot;Post to X&quot; copies your card image and opens a post with text, hashtags and the link. Press <b>Ctrl+V</b> (⌘+V on Mac) in the post box to paste the image. On phones, &quot;Share with image&quot; sends the image straight to the X app.">「Xに投稿する」を押すと、カード画像が自動でコピーされ、文章・ハッシュタグ・URL入りの投稿画面が開きます。投稿欄で <b>Ctrl+V</b>（Macは ⌘+V）を押すと画像が貼り付きます。スマホでは「画像つきで共有」を使うと、画像ごとXアプリに渡せます。</p>
     </aside>
   </div>
 
   <section class="about" aria-labelledby="about-h">
-    <h2 id="about-h">バーチャプレイヤーカードとは</h2>
-    <p>バーチャファイターをプレイしている人のための、プレイヤーカードを作るツールです。メインキャラ・サブキャラ、段位、バーチャ歴、機種、よく遊ぶ時間帯、プレイスタイル、好きな技、好きなプレイヤーを入力すると、X（旧Twitter）にそのまま貼れる横長のカード画像ができます。対戦相手やフレンドを探すとき、大会や対戦会で名前を覚えてもらうときに使ってください。</p>
-    <h3>作り方</h3>
+    <h2 id="about-h" data-en="About VF Player Card">バーチャプレイヤーカードとは</h2>
+    <p data-en="A tool for Virtua Fighter players to make a player card. Enter your main and sub characters, rank, history, platform, play times, play style, favorite move and favorite player, and you get a wide card image ready to post on X. Use it to find opponents and friends, or to help people remember you at tournaments and meetups.">バーチャファイターをプレイしている人のための、プレイヤーカードを作るツールです。メインキャラ・サブキャラ、段位、バーチャ歴、機種、よく遊ぶ時間帯、プレイスタイル、好きな技、好きなプレイヤーを入力すると、X（旧Twitter）にそのまま貼れる横長のカード画像ができます。対戦相手やフレンドを探すとき、大会や対戦会で名前を覚えてもらうときに使ってください。</p>
+    <h3 data-en="How to make one">作り方</h3>
     <ol>
-      <li>顔画像を選びます。写真のほか、AI用の指示文を使って90年代のポリゴン格闘ゲーム風にした画像もおすすめです。</li>
-      <li>プレイヤー名やメインキャラ、段位などを入力します。カードはその場で更新されます。</li>
-      <li>好きなカラーを選ぶか、自分のゲーム画面のスクリーンショットを背景に読み込みます。</li>
-      <li>「プレイヤーカードを保存」または「画像をコピー」でカードを取り出し、「Xに投稿する」から <b>#VFプレイヤーカード</b> を付けて投稿します。</li>
+      <li data-en="Choose a portrait. A photo works, or use the AI prompt to turn it into a 90s polygon fighting-game style image.">顔画像を選びます。写真のほか、AI用の指示文を使って90年代のポリゴン格闘ゲーム風にした画像もおすすめです。</li>
+      <li data-en="Enter your name, main character, rank and so on. The card updates as you type.">プレイヤー名やメインキャラ、段位などを入力します。カードはその場で更新されます。</li>
+      <li data-en="Pick a background, or load a screenshot from your own game.">好きなカラーを選ぶか、自分のゲーム画面のスクリーンショットを背景に読み込みます。</li>
+      <li data-en="Save or copy the card, then post it with &quot;Post to X&quot; using <b>#VFPlayerCard</b>.">「プレイヤーカードを保存」または「画像をコピー」でカードを取り出し、「Xに投稿する」から <b>#VFプレイヤーカード</b> を付けて投稿します。</li>
     </ol>
-    <h3>画像と入力内容の扱い</h3>
-    <p>読み込んだ画像や入力した内容は、お使いのブラウザの中だけで処理され、サーバーには送信されません。入力した文字は次回のためにブラウザに保存されます。</p>
-    <p class="hint">このツールはファンが作った非公式のもので、株式会社セガとは関係ありません。制作：<a href="https://gulliver2021.com/">ガリバー（gulliver2021.com）</a></p>
+    <h3 data-en="Your images and data">画像と入力内容の扱い</h3>
+    <p data-en="Images and text are processed only in your browser and are never sent to a server. What you type is saved in your browser for next time.">読み込んだ画像や入力した内容は、お使いのブラウザの中だけで処理され、サーバーには送信されません。入力した文字は次回のためにブラウザに保存されます。</p>
+    <p class="hint" data-en="This is an unofficial fan-made tool, not affiliated with SEGA. Made by <a href=&quot;https://gulliver2021.com/&quot;>Gulliver (gulliver2021.com)</a>">このツールはファンが作った非公式のもので、株式会社セガとは関係ありません。制作：<a href="https://gulliver2021.com/">ガリバー（gulliver2021.com）</a></p>
   </section>
 </div>
 
@@ -645,7 +694,9 @@ $('photo').addEventListener('change',e=>{
 });
 
 // ---------- save / copy ----------
-const toast=t=>$('toast').textContent=t;
+const TOAST_EN={"AI用の指示文をコピーしました。画像生成AIに写真と一緒に貼り付けてください。": "Prompt copied. Paste it into your image AI together with your photo.", "このブラウザは画像のコピーに対応していません。「プレイヤーカードを保存」を使ってください。": "This browser cannot copy images. Use \"Save player card\" instead.", "この画像は読み込めませんでした。JPEG か PNG を選んでください。": "Could not load this image. Please choose a JPEG or PNG.", "この画面では直接保存できません。プレビュー画像を右クリック（スマホは長押し）して保存してください。": "Cannot save directly here. Right-click (or long-press on phones) the preview to save it.", "カード画像をコピーしました。Xの投稿欄で Ctrl+V（Macは ⌘+V）を押して貼り付けてください。": "Card image copied. Press Ctrl+V (⌘+V on Mac) in the X post box to paste it.", "コピーできませんでした。「プレイヤーカードを保存」か、プレビューの右クリックで保存してください。": "Could not copy. Use \"Save player card\" or right-click the preview to save.", "保存しました。": "Saved.", "保存しました。スマホで保存できない場合は、プレビュー画像を長押ししてください。": "Saved. On phones, long-press the preview if saving did not work.", "保存をキャンセルしました。": "Save cancelled.", "共有できませんでした。「プレイヤーカードを保存」してから「Xに投稿する」を使ってください。": "Could not share. Save the card first, then use \"Post to X\".", "共有メニューを開きました。Xを選ぶと画像つきで投稿できます。": "Share menu opened. Choose X to post with the image.", "画像をコピーしました。Xの投稿画面に貼り付けられます。": "Image copied. You can paste it into an X post.", "画像を自動コピーできませんでした。「プレイヤーカードを保存」してから、投稿画面で画像を添付してください。": "Could not copy the image automatically. Save the card, then attach it in the post.", "画像を読み込みました。スライダーで寄り具合と位置を調整できます。": "Image loaded. Use the sliders to adjust zoom and position.", "背景画像を読み込みました。": "Background loaded.", "自動でコピーできなかったので、表示した文章を選択してコピーしてください。": "Could not copy automatically. Please select and copy the text.", "自動でコピーできなかったので、選択された文章をコピーしてください。": "Could not copy automatically. Please copy the selected text.", "見本の内容に戻しました。": "Reset to the sample.", "読み込んだ背景を外しました。": "Background removed.", "見本の内容が入っています。左のフォームを書き換えると、カードがその場で変わります。": "Sample content is filled in. Edit the form and the card updates instantly.", "追加指示をコピーしました。必要な行だけ残してAIに送ってください。": "Follow-up prompts copied. Keep only the lines you need and send them to the AI."};
+const uiEn=()=>{try{return document.getElementById('lang-en').checked}catch(e){return false}};
+const toast=t=>$('toast').textContent=(uiEn()&&TOAST_EN[t])||t;
 let dl=null; try{window.claude?.use?.('downloads').then(d=>{dl=d}).catch(()=>{})}catch(e){}
 function blobOf(canvas){return new Promise(r=>canvas.toBlob(r,'image/png'))}
 async function save(canvas,name){
@@ -658,8 +709,8 @@ async function save(canvas,name){
 }
 $('save').onclick=()=>save($('cv'),`vf-card-${(state&&state.name)||'card'}.png`);
 function copyText(t,msg){try{navigator.clipboard.writeText(t.value).then(()=>toast(msg),()=>{t.select();toast('自動でコピーできなかったので、選択された文章をコピーしてください。')})}catch(e){t.select();toast('自動でコピーできなかったので、選択された文章をコピーしてください。')}}
-$('copyFix').onclick=()=>copyText($('fixText'),'追加指示をコピーしました。必要な行だけ残してAIに送ってください。');
-$('copyPrompt').onclick=()=>{const t=$('promptText');const done=()=>toast('AI用の指示文をコピーしました。画像生成AIに写真と一緒に貼り付けてください。');
+$('copyFix').onclick=()=>copyText(uiEn()?$('fixTextEn'):$('fixText'),'追加指示をコピーしました。必要な行だけ残してAIに送ってください。');
+$('copyPrompt').onclick=()=>{const t=uiEn()?$('promptTextEn'):$('promptText');const done=()=>toast('AI用の指示文をコピーしました。画像生成AIに写真と一緒に貼り付けてください。');
   try{navigator.clipboard.writeText(t.value).then(done,()=>{t.hidden=false;t.select();toast('自動でコピーできなかったので、表示した文章を選択してコピーしてください。')})}catch(e){t.hidden=false;t.select();toast('自動でコピーできなかったので、表示した文章を選択してコピーしてください。')}};
 // 画像つき共有（スマホや対応ブラウザでは、共有メニューからXアプリに画像ごと渡せる）
 let shareText='';
@@ -698,8 +749,25 @@ $('bgFile').addEventListener('change',e=>{
 $('bgClear').onclick=()=>{delete stageImgs.custom; delete stageCache.custom; $('sw-custom').hidden=true; $('bgClear').hidden=true; $('bgFile').value='';
   if($('th-custom').checked) $('th-arena').checked=true; toast('読み込んだ背景を外しました。'); schedule()};
 
+// ---------- 画面の言語切り替え ----------
+function applyUiLang(){
+  const en=uiEn();
+  document.documentElement.lang=en?'en':'ja';
+  document.querySelectorAll('[data-en]').forEach(el=>{if(el.dataset.ja===undefined)el.dataset.ja=el.innerHTML;el.innerHTML=en?el.dataset.en:el.dataset.ja});
+  document.querySelectorAll('[data-en-ph]').forEach(el=>{if(el.dataset.jaPh===undefined)el.dataset.jaPh=el.placeholder;el.placeholder=en?el.dataset.enPh:el.dataset.jaPh});
+  const opt=(sel,map,free)=>[...$(sel).options].forEach(o=>{if(o.dataset.ja===undefined){o.dataset.ja=o.textContent;if(!o.hasAttribute('value'))o.value=o.textContent}o.textContent=en?(o.value==='__free'?free:(map[o.dataset.ja]||o.dataset.ja)):o.dataset.ja});
+  opt('main',EN.chars,'Other (type in)'); opt('since',Object.fromEntries(Object.entries(EN.since).map(([k,v])=>[k,/^VF/.test(v)?'Since '+v:v])),'Other (type in)');
+  const chip=(id,map)=>$(id).querySelectorAll('.chip').forEach(l=>{const sp=l.querySelector('span'),v=l.querySelector('input').value;sp.textContent=en?(map[v]||v):v});
+  chip('subs',EN.chars); chip('plat',EN.plat); chip('time',EN.time); chip('want',EN.want);
+  $('promptText').hidden=en; $('promptTextEn').hidden=!en; $('fixText').hidden=en; $('fixTextEn').hidden=!en;
+  if(window.__jaTitle===undefined) window.__jaTitle=document.title; document.title=en?'VF Player Card | Virtua Fighter player card maker (unofficial)':window.__jaTitle;
+  const t=$('toast'); if(TOAST_EN[t.textContent]&&en) t.textContent=TOAST_EN[t.textContent]; else if(!en){const k=Object.keys(TOAST_EN).find(k=>TOAST_EN[k]===t.textContent); if(k) t.textContent=k}
+}
+document.querySelectorAll('input[name="lang"]').forEach(r=>r.addEventListener('change',applyUiLang));
+
 // ---------- boot ----------
-{const f=store.get('form',SAMPLE); if(!['arena','silver','flame','hex','redblack','crimson','ink','neon','poly','navy','ring','dusk','paper','bamboo','volt'].includes(f.theme)) f.theme='arena'; writeForm(f);}
+{const saved=store.get('form',null); const f=saved||Object.assign({},SAMPLE,{lang:/^ja/i.test(navigator.language||'ja')?'ja':'en'}); if(!['arena','silver','flame','hex','redblack','crimson','ink','neon','poly','navy','ring','dusk','paper','bamboo','volt'].includes(f.theme)) f.theme='arena'; writeForm(f);}
+applyUiLang();
 schedule();
 })();
 </script>
