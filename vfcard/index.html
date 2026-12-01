@@ -243,7 +243,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
       <div class="actions">
         <button class="btn main" type="button" id="save">プレイヤーカードを保存</button>
         <button class="btn" type="button" id="copy">画像をコピー</button>
-        <a class="btn x" id="post" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Xに投稿する</a>
+        <a class="btn x" id="post" href="https://x.com/intent/post" target="_blank" rel="noopener">Xに投稿する</a>
         <button class="btn" type="button" id="reset">見本に戻す</button>
       </div>
       <p class="toast" id="toast">見本の内容が入っています。左のフォームを書き換えると、カードがその場で変わります。</p>
@@ -541,7 +541,7 @@ function render(s){
   const txt=`バーチャのプレイヤーカードを作りました。\nメイン：${main}${s.rank?'（'+s.rank+'）':''}\n#VFプレイヤーカード #バーチャファイター`;
   // 共有URL：自前サイトならそのページ、claude.ai 上なら公開リンク
   const shareUrl=(!window.claude&&/^https?:$/.test(location.protocol))?location.origin+location.pathname:'https://claude.ai/artifact/N8mWHFapwsfMAtv7rwE4Y1';
-  $('post').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(txt+'\nカードはここで作れます👇')+'&url='+encodeURIComponent(shareUrl);
+  $('post').href='https://x.com/intent/post?text='+encodeURIComponent(txt+'\nカードはここで作れます👇')+'&url='+encodeURIComponent(shareUrl);
 }
 let url=null;
 function publishImg(){ $('cv').toBlob(b=>{if(!b)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);$('out').src=url},'image/png') }
