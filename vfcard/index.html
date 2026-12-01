@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>バーチャ自己紹介カード｜バーチャファイター勢向け自己紹介カードメーカー（非公式）</title>
-<meta name="description" content="バーチャファイター勢のための非公式・自己紹介カードメーカー。メインキャラ、段位、バーチャ歴、好きな技を入れるだけで、Xに貼れるカード画像を無料で作れます。">
+<title>バーチャプレイヤーカード｜バーチャファイター勢向けプレイヤーカードメーカー（非公式）</title>
+<meta name="description" content="バーチャファイター勢のための非公式・プレイヤーカードメーカー。メインキャラ、段位、バーチャ歴、好きな技を入れるだけで、Xに貼れるカード画像を無料で作れます。">
 <link rel="canonical" href="https://gulliver2021.com/vfcard/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="gulliver2021.com">
 <meta property="og:url" content="https://gulliver2021.com/vfcard/">
-<meta property="og:title" content="バーチャ自己紹介カード">
-<meta property="og:description" content="バーチャファイター勢のための非公式・自己紹介カードメーカー。Xに貼れるカード画像を無料で作れます。">
+<meta property="og:title" content="バーチャプレイヤーカード">
+<meta property="og:description" content="バーチャファイター勢のための非公式・プレイヤーカードメーカー。Xに貼れるカード画像を無料で作れます。">
 <meta name="twitter:card" content="summary">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.5 system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -93,8 +93,8 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 
 <div class="wrap">
   <header>
-    <h1>バーチャ<em>自己紹介カード</em></h1>
-    <p class="lead">バーチャファイター勢のための自己紹介カードメーカー。AIでポリゴン風にした顔画像を載せて、Xに貼れる画像にします。</p>
+    <h1>バーチャ<em>プレイヤーカード</em></h1>
+    <p class="lead">バーチャファイター勢のためのプレイヤーカードメーカー。AIでポリゴン風にした顔画像を載せて、Xに貼れる画像にします。</p>
     <p class="lead" style="margin-top:2px">ファンが作った非公式ツールで、株式会社セガとは関係ありません。「バーチャファイター」は株式会社セガの登録商標です。</p>
   </header>
 
@@ -228,13 +228,12 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 
     <aside class="preview">
       <div class="cardbox">
-        <img id="out" alt="自己紹介カードのプレビュー" width="1200" height="675">
+        <img id="out" alt="プレイヤーカードのプレビュー" width="1200" height="675">
       </div>
       <div class="actions">
-        <button class="btn main" type="button" id="save">画像を保存</button>
+        <button class="btn main" type="button" id="save">プレイヤーカードを保存</button>
         <button class="btn" type="button" id="copy">画像をコピー</button>
         <a class="btn x" id="post" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Xに投稿する</a>
-        <button class="btn" type="button" id="icon">顔画像だけ保存</button>
         <button class="btn" type="button" id="reset">見本に戻す</button>
       </div>
       <p class="toast" id="toast">見本の内容が入っています。左のフォームを書き換えると、カードがその場で変わります。</p>
@@ -243,14 +242,14 @@ input[type=range]{width:100%;accent-color:var(--acc)}
   </div>
 
   <section class="about" aria-labelledby="about-h">
-    <h2 id="about-h">バーチャ自己紹介カードとは</h2>
-    <p>バーチャファイターをプレイしている人のための、自己紹介カードを作るツールです。メインキャラ・サブキャラ、段位、バーチャ歴、機種、よく遊ぶ時間帯、プレイスタイル、好きな技、好きなプレイヤーを入力すると、X（旧Twitter）にそのまま貼れる横長のカード画像ができます。対戦相手やフレンドを探すとき、大会や対戦会で名前を覚えてもらうときに使ってください。</p>
+    <h2 id="about-h">バーチャプレイヤーカードとは</h2>
+    <p>バーチャファイターをプレイしている人のための、プレイヤーカードを作るツールです。メインキャラ・サブキャラ、段位、バーチャ歴、機種、よく遊ぶ時間帯、プレイスタイル、好きな技、好きなプレイヤーを入力すると、X（旧Twitter）にそのまま貼れる横長のカード画像ができます。対戦相手やフレンドを探すとき、大会や対戦会で名前を覚えてもらうときに使ってください。</p>
     <h3>作り方</h3>
     <ol>
       <li>顔画像を選びます。写真のほか、AI用の指示文を使って90年代のポリゴン格闘ゲーム風にした画像もおすすめです。</li>
       <li>プレイヤー名やメインキャラ、段位などを入力します。カードはその場で更新されます。</li>
       <li>好きなカラーを選ぶか、自分のゲーム画面のスクリーンショットを背景に読み込みます。</li>
-      <li>「画像を保存」または「画像をコピー」でカードを取り出し、「Xに投稿する」から <b>#VF自己紹介カード</b> を付けて投稿します。</li>
+      <li>「プレイヤーカードを保存」または「画像をコピー」でカードを取り出し、「Xに投稿する」から <b>#VFプレイヤーカード</b> を付けて投稿します。</li>
     </ol>
     <h3>画像と入力内容の扱い</h3>
     <p>読み込んだ画像や入力した内容は、お使いのブラウザの中だけで処理され、サーバーには送信されません。入力した文字は次回のためにブラウザに保存されます。</p>
@@ -515,14 +514,14 @@ function render(s){
   if(s.comment){const cy=572; rr(x,PX,cy,RMAX-PX,58,th.revo?4:10); x.fillStyle=th.revo?'rgba(8,18,40,.85)':th.bg2; x.globalAlpha=.92; x.fill(); x.globalAlpha=1;
     if(th.revo){x.strokeStyle='rgba(217,183,101,.55)';x.lineWidth=1.5;x.stroke();plate(x,PX,cy,12,58,gold(x,PX,cy,PX+12,cy+58))} else {x.fillStyle=th.acc; x.fillRect(PX,cy,6,58);}
     fit(x,s.comment,`700 %px ${BODY}`,24,RMAX-PX-48); x.fillStyle=th.fg; x.fillText(s.comment,PX+24,cy+38)}
-  x.font=`700 15px ${BODY}`; x.fillStyle=th.mut; x.textAlign='right'; x.fillText('#VF自己紹介カード',RMAX,660); x.textAlign='left';
+  x.font=`700 15px ${BODY}`; x.fillStyle=th.mut; x.textAlign='right'; x.fillText('#VFプレイヤーカード',RMAX,660); x.textAlign='left';
   x.font=`500 12px ${BODY}`;x.fillStyle=th.mut;x.fillText(th.img==='custom'?'非公式ファンメイド ／ 背景：ゲーム画面 ©SEGA':'非公式ファンメイド',PX,660);
 
   // ポリゴン顔の単体プレビュー
   const pc=$('polyPrev'), px2=pc.getContext('2d'); px2.clearRect(0,0,240,240); if(srcCanvas)px2.drawImage(srcCanvas,0,0,240,240);
   publishImg();
   // X 投稿リンク
-  const txt=`バーチャの自己紹介カードを作りました。\nメイン：${main}${s.rank?'（'+s.rank+'）':''}\n#VF自己紹介カード #バーチャファイター`;
+  const txt=`バーチャのプレイヤーカードを作りました。\nメイン：${main}${s.rank?'（'+s.rank+'）':''}\n#VFプレイヤーカード #バーチャファイター`;
   // 共有URL：自前サイトならそのページ、claude.ai 上なら公開リンク
   const shareUrl=(!window.claude&&/^https?:$/.test(location.protocol))?location.origin+location.pathname:'https://claude.ai/artifact/N8mWHFapwsfMAtv7rwE4Y1';
   $('post').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(txt+'\nカードはここで作れます👇')+'&url='+encodeURIComponent(shareUrl);
@@ -533,7 +532,7 @@ function publishImg(){ $('cv').toBlob(b=>{if(!b)return;if(url)URL.revokeObjectUR
 // ---------- update loop ----------
 let state=null, pending=false;
 function schedule(){ if(pending) return; pending=true; setTimeout(()=>{pending=false; state=readForm(); store.set('form',state);
-  const s=state, txt=[s.name,s.rank,s.region,s.mainFree,s.move,s.comment,s.main,s.since,...s.subs,...s.plat,...s.time,...s.want,'PLAYERMAIN段位好きな技バーチャ歴機種時間帯地域攻め守り打撃投げ堅実ぶっぱ名無しの勢＃自己紹介カード'].join('');
+  const s=state, txt=[s.name,s.rank,s.region,s.mainFree,s.move,s.comment,s.main,s.since,...s.subs,...s.plat,...s.time,...s.want,'PLAYERMAIN段位好きな技バーチャ歴機種時間帯地域攻め守り打撃投げ堅実ぶっぱ名無しの勢＃プレイヤーカード'].join('');
   try{document.fonts.load(`900 20px "Noto Sans JP"`,txt);document.fonts.load(`700 20px "Noto Sans JP"`,txt);document.fonts.load(`20px "Dela Gothic One"`,txt);document.fonts.load(`800 20px "Saira Condensed"`,'PLAYERMAINSUBSTYLE')}catch(e){}
   render(s)},16) }
 $('f').addEventListener('input',e=>{if(e.target.id==='main')$('mainFreeWrap').hidden=$('main').value!=='__free'; if(e.target.id==='since')$('sinceFreeWrap').hidden=$('since').value!=='__free';schedule()});
@@ -559,15 +558,14 @@ async function save(canvas,name){
   toast('この画面では直接保存できません。プレビュー画像を右クリック（スマホは長押し）して保存してください。');
 }
 $('save').onclick=()=>save($('cv'),`vf-card-${(state&&state.name)||'card'}.png`);
-$('icon').onclick=()=>{const c=document.createElement('canvas');c.width=c.height=800;if(srcCanvas)c.getContext('2d').drawImage(srcCanvas,0,0,800,800);save(c,'vf-face-icon.png')};
 function copyText(t,msg){try{navigator.clipboard.writeText(t.value).then(()=>toast(msg),()=>{t.select();toast('自動でコピーできなかったので、選択された文章をコピーしてください。')})}catch(e){t.select();toast('自動でコピーできなかったので、選択された文章をコピーしてください。')}}
 $('copyFix').onclick=()=>copyText($('fixText'),'追加指示をコピーしました。必要な行だけ残してAIに送ってください。');
 $('copyPrompt').onclick=()=>{const t=$('promptText');const done=()=>toast('AI用の指示文をコピーしました。画像生成AIに写真と一緒に貼り付けてください。');
   try{navigator.clipboard.writeText(t.value).then(done,()=>{t.hidden=false;t.select();toast('自動でコピーできなかったので、表示した文章を選択してコピーしてください。')})}catch(e){t.hidden=false;t.select();toast('自動でコピーできなかったので、表示した文章を選択してコピーしてください。')}};
 $('copy').onclick=()=>{
   try{const item=new ClipboardItem({'image/png':blobOf($('cv'))});
-    navigator.clipboard.write([item]).then(()=>toast('画像をコピーしました。Xの投稿画面に貼り付けられます。'),()=>toast('コピーできませんでした。「画像を保存」か、プレビューの右クリックで保存してください。'))}
-  catch(e){toast('このブラウザは画像のコピーに対応していません。「画像を保存」を使ってください。')}
+    navigator.clipboard.write([item]).then(()=>toast('画像をコピーしました。Xの投稿画面に貼り付けられます。'),()=>toast('コピーできませんでした。「プレイヤーカードを保存」か、プレビューの右クリックで保存してください。'))}
+  catch(e){toast('このブラウザは画像のコピーに対応していません。「プレイヤーカードを保存」を使ってください。')}
 };
 $('reset').onclick=()=>{photo=null;srcCanvas=null;polyKey='';$('photo').value='';writeForm(SAMPLE);schedule();toast('見本の内容に戻しました。')};
 
