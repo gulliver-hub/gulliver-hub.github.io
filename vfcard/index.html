@@ -243,6 +243,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
       <div class="actions">
         <button class="btn main" type="button" id="save">プレイヤーカードを保存</button>
         <button class="btn" type="button" id="copy">画像をコピー</button>
+        <button class="btn x" type="button" id="shareImg" hidden>画像つきで共有</button>
         <a class="btn x" id="post" href="https://x.com/intent/post" target="_blank" rel="noopener">Xに投稿する</a>
         <button class="btn" type="button" id="reset">見本に戻す</button>
       </div>
@@ -542,6 +543,7 @@ function render(s){
   // 共有URL：自前サイトならそのページ、claude.ai 上なら公開リンク
   const shareUrl=(!window.claude&&/^https?:$/.test(location.protocol))?location.origin+location.pathname:'https://claude.ai/artifact/N8mWHFapwsfMAtv7rwE4Y1';
   $('post').href='https://x.com/intent/post?text='+encodeURIComponent(txt+'\nカードはここで作れます👇')+'&url='+encodeURIComponent(shareUrl);
+  shareText=txt+'\nカードはここで作れます👇\n'+shareUrl;
 }
 let url=null;
 function publishImg(){ $('cv').toBlob(b=>{if(!b)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);$('out').src=url},'image/png') }
@@ -579,6 +581,15 @@ function copyText(t,msg){try{navigator.clipboard.writeText(t.value).then(()=>toa
 $('copyFix').onclick=()=>copyText($('fixText'),'追加指示をコピーしました。必要な行だけ残してAIに送ってください。');
 $('copyPrompt').onclick=()=>{const t=$('promptText');const done=()=>toast('AI用の指示文をコピーしました。画像生成AIに写真と一緒に貼り付けてください。');
   try{navigator.clipboard.writeText(t.value).then(done,()=>{t.hidden=false;t.select();toast('自動でコピーできなかったので、表示した文章を選択してコピーしてください。')})}catch(e){t.hidden=false;t.select();toast('自動でコピーできなかったので、表示した文章を選択してコピーしてください。')}};
+// 画像つき共有（スマホや対応ブラウザでは、共有メニューからXアプリに画像ごと渡せる）
+let shareText='';
+(function(){try{const f=new File([new Uint8Array([0])],'t.png',{type:'image/png'});
+  if(!window.claude&&navigator.canShare&&navigator.canShare({files:[f]})) $('shareImg').hidden=false}catch(e){}})();
+$('shareImg').onclick=async()=>{
+  try{const b=await blobOf($('cv'));const file=new File([b],'vf-player-card.png',{type:'image/png'});
+    await navigator.share({files:[file],text:shareText});toast('共有メニューを開きました。Xを選ぶと画像つきで投稿できます。')}
+  catch(e){if(e&&e.name==='AbortError')return;toast('共有できませんでした。「プレイヤーカードを保存」してから「Xに投稿する」を使ってください。')}
+};
 $('copy').onclick=()=>{
   try{const item=new ClipboardItem({'image/png':blobOf($('cv'))});
     navigator.clipboard.write([item]).then(()=>toast('画像をコピーしました。Xの投稿画面に貼り付けられます。'),()=>toast('コピーできませんでした。「プレイヤーカードを保存」か、プレビューの右クリックで保存してください。'))}
