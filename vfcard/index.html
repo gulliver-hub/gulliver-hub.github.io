@@ -304,8 +304,8 @@ Before generating, list only the person's major features (hairstyle, hair color,
         <a class="btn x" id="post" href="https://x.com/intent/post" target="_blank" rel="noopener" data-en="Post to X">Xに投稿する</a>
         <button class="btn" type="button" id="reset" data-en="Reset to sample">見本に戻す</button>
       </div>
-      <p class="toast" id="toast">見本の内容が入っています。左のフォームを書き換えると、カードがその場で変わります。</p>
-      <p class="hint" data-en="&quot;Post to X&quot; copies your card image and opens a post with text, hashtags and the link. Press <b>Ctrl+V</b> (⌘+V on Mac) in the post box to paste the image. On phones, &quot;Share with image&quot; sends the image straight to the X app.">「Xに投稿する」を押すと、カード画像が自動でコピーされ、文章・ハッシュタグ・URL入りの投稿画面が開きます。投稿欄で <b>Ctrl+V</b>（Macは ⌘+V）を押すと画像が貼り付きます。スマホでは「画像つきで共有」を使うと、画像ごとXアプリに渡せます。</p>
+      <p class="toast" id="toast">見本の内容が入っています。フォームを書き換えると、カードがその場で変わります。</p>
+      <p class="hint" data-en="&quot;Post to X&quot; copies your card image and opens a post with text, hashtags and the link. Press <b>Ctrl+V</b> (⌘+V on Mac) in the post box to paste the image. On phones, &quot;Post to X&quot; opens the share menu; choose X to post with the card image.">「Xに投稿する」を押すと、カード画像が自動でコピーされ、文章・ハッシュタグ・URL入りの投稿画面が開きます。投稿欄で <b>Ctrl+V</b>（Macは ⌘+V）を押すと画像が貼り付きます。スマホでは「Xに投稿する」で共有メニューが開き、Xを選ぶとカード画像つきで投稿できます。</p>
     </aside>
   </div>
 
@@ -675,7 +675,8 @@ function render(s){
   shareText=txt+here+shareUrl;
 }
 let url=null;
-function publishImg(){ $('cv').toBlob(b=>{if(!b)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);$('out').src=url},'image/png') }
+let cardFile=null;
+function publishImg(){ $('cv').toBlob(b=>{if(!b)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);$('out').src=url;try{cardFile=new File([b],'vf-player-card.png',{type:'image/png'})}catch(e){cardFile=null}},'image/png') }
 
 // ---------- update loop ----------
 let state=null, pending=false;
@@ -694,7 +695,7 @@ $('photo').addEventListener('change',e=>{
 });
 
 // ---------- save / copy ----------
-const TOAST_EN={"AI用の指示文をコピーしました。画像生成AIに写真と一緒に貼り付けてください。": "Prompt copied. Paste it into your image AI together with your photo.", "このブラウザは画像のコピーに対応していません。「プレイヤーカードを保存」を使ってください。": "This browser cannot copy images. Use \"Save player card\" instead.", "この画像は読み込めませんでした。JPEG か PNG を選んでください。": "Could not load this image. Please choose a JPEG or PNG.", "この画面では直接保存できません。プレビュー画像を右クリック（スマホは長押し）して保存してください。": "Cannot save directly here. Right-click (or long-press on phones) the preview to save it.", "カード画像をコピーしました。Xの投稿欄で Ctrl+V（Macは ⌘+V）を押して貼り付けてください。": "Card image copied. Press Ctrl+V (⌘+V on Mac) in the X post box to paste it.", "コピーできませんでした。「プレイヤーカードを保存」か、プレビューの右クリックで保存してください。": "Could not copy. Use \"Save player card\" or right-click the preview to save.", "保存しました。": "Saved.", "保存しました。スマホで保存できない場合は、プレビュー画像を長押ししてください。": "Saved. On phones, long-press the preview if saving did not work.", "保存をキャンセルしました。": "Save cancelled.", "共有できませんでした。「プレイヤーカードを保存」してから「Xに投稿する」を使ってください。": "Could not share. Save the card first, then use \"Post to X\".", "共有メニューを開きました。Xを選ぶと画像つきで投稿できます。": "Share menu opened. Choose X to post with the image.", "画像をコピーしました。Xの投稿画面に貼り付けられます。": "Image copied. You can paste it into an X post.", "画像を自動コピーできませんでした。「プレイヤーカードを保存」してから、投稿画面で画像を添付してください。": "Could not copy the image automatically. Save the card, then attach it in the post.", "画像を読み込みました。スライダーで寄り具合と位置を調整できます。": "Image loaded. Use the sliders to adjust zoom and position.", "背景画像を読み込みました。": "Background loaded.", "自動でコピーできなかったので、表示した文章を選択してコピーしてください。": "Could not copy automatically. Please select and copy the text.", "自動でコピーできなかったので、選択された文章をコピーしてください。": "Could not copy automatically. Please copy the selected text.", "見本の内容に戻しました。": "Reset to the sample.", "読み込んだ背景を外しました。": "Background removed.", "見本の内容が入っています。左のフォームを書き換えると、カードがその場で変わります。": "Sample content is filled in. Edit the form and the card updates instantly.", "追加指示をコピーしました。必要な行だけ残してAIに送ってください。": "Follow-up prompts copied. Keep only the lines you need and send them to the AI."};
+const TOAST_EN={"AI用の指示文をコピーしました。画像生成AIに写真と一緒に貼り付けてください。": "Prompt copied. Paste it into your image AI together with your photo.", "このブラウザは画像のコピーに対応していません。「プレイヤーカードを保存」を使ってください。": "This browser cannot copy images. Use \"Save player card\" instead.", "この画像は読み込めませんでした。JPEG か PNG を選んでください。": "Could not load this image. Please choose a JPEG or PNG.", "この画面では直接保存できません。プレビュー画像を右クリック（スマホは長押し）して保存してください。": "Cannot save directly here. Right-click (or long-press on phones) the preview to save it.", "カード画像をコピーしました。Xの投稿欄で Ctrl+V（Macは ⌘+V）を押して貼り付けてください。": "Card image copied. Press Ctrl+V (⌘+V on Mac) in the X post box to paste it.", "コピーできませんでした。「プレイヤーカードを保存」か、プレビューの右クリックで保存してください。": "Could not copy. Use \"Save player card\" or right-click the preview to save.", "保存しました。": "Saved.", "保存しました。スマホで保存できない場合は、プレビュー画像を長押ししてください。": "Saved. On phones, long-press the preview if saving did not work.", "保存をキャンセルしました。": "Save cancelled.", "共有できませんでした。「プレイヤーカードを保存」してから「Xに投稿する」を使ってください。": "Could not share. Save the card first, then use \"Post to X\".", "共有メニューを開きました。Xを選ぶと画像つきで投稿できます。": "Share menu opened. Choose X to post with the image.", "画像をコピーしました。Xの投稿画面に貼り付けられます。": "Image copied. You can paste it into an X post.", "画像を自動コピーできませんでした。「プレイヤーカードを保存」してから、投稿画面で画像を添付してください。": "Could not copy the image automatically. Save the card, then attach it in the post.", "画像を読み込みました。スライダーで寄り具合と位置を調整できます。": "Image loaded. Use the sliders to adjust zoom and position.", "背景画像を読み込みました。": "Background loaded.", "自動でコピーできなかったので、表示した文章を選択してコピーしてください。": "Could not copy automatically. Please select and copy the text.", "自動でコピーできなかったので、選択された文章をコピーしてください。": "Could not copy automatically. Please copy the selected text.", "見本の内容に戻しました。": "Reset to the sample.", "読み込んだ背景を外しました。": "Background removed.", "見本の内容が入っています。フォームを書き換えると、カードがその場で変わります。": "Sample content is filled in. Edit the form and the card updates instantly.", "追加指示をコピーしました。必要な行だけ残してAIに送ってください。": "Follow-up prompts copied. Keep only the lines you need and send them to the AI."};
 const uiEn=()=>{try{return document.getElementById('lang-en').checked}catch(e){return false}};
 const toast=t=>$('toast').textContent=(uiEn()&&TOAST_EN[t])||t;
 let dl=null; try{window.claude?.use?.('downloads').then(d=>{dl=d}).catch(()=>{})}catch(e){}
@@ -717,6 +718,16 @@ let shareText='';
 (function(){try{const f=new File([new Uint8Array([0])],'t.png',{type:'image/png'});
   if(!window.claude&&navigator.canShare&&navigator.canShare({files:[f]})) $('shareImg').hidden=false}catch(e){}})();
 // 「Xに投稿する」：投稿画面を開くのと同時にカード画像をクリップボードへ（Xは投稿画面へ画像を直接渡せないため）
+const isTouch=()=>(navigator.maxTouchPoints||0)>0&&/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+const canShareFile=()=>{try{return !window.claude&&!!cardFile&&!!navigator.canShare&&navigator.canShare({files:[cardFile]})}catch(e){return false}};
+$('post').addEventListener('click',e=>{
+  if(isTouch()&&canShareFile()){
+    e.preventDefault(); e.stopImmediatePropagation();
+    navigator.share({files:[cardFile],text:shareText}).then(()=>{},err=>{if(err&&err.name==='AbortError')return;toast('共有できませんでした。「プレイヤーカードを保存」してから「Xに投稿する」を使ってください。')});
+    toast('共有メニューを開きました。Xを選ぶと画像つきで投稿できます。');
+    return;
+  }
+},true);
 $('post').addEventListener('click',()=>{
   try{const item=new ClipboardItem({'image/png':blobOf($('cv'))});
     navigator.clipboard.write([item]).then(()=>toast('カード画像をコピーしました。Xの投稿欄で Ctrl+V（Macは ⌘+V）を押して貼り付けてください。'),
@@ -724,7 +735,7 @@ $('post').addEventListener('click',()=>{
   catch(e){toast('画像を自動コピーできませんでした。「プレイヤーカードを保存」してから、投稿画面で画像を添付してください。')}
 });
 $('shareImg').onclick=async()=>{
-  try{const b=await blobOf($('cv'));const file=new File([b],'vf-player-card.png',{type:'image/png'});
+  try{const file=cardFile||new File([await blobOf($('cv'))],'vf-player-card.png',{type:'image/png'});
     await navigator.share({files:[file],text:shareText});toast('共有メニューを開きました。Xを選ぶと画像つきで投稿できます。')}
   catch(e){if(e&&e.name==='AbortError')return;toast('共有できませんでした。「プレイヤーカードを保存」してから「Xに投稿する」を使ってください。')}
 };
@@ -733,7 +744,7 @@ $('copy').onclick=()=>{
     navigator.clipboard.write([item]).then(()=>toast('画像をコピーしました。Xの投稿画面に貼り付けられます。'),()=>toast('コピーできませんでした。「プレイヤーカードを保存」か、プレビューの右クリックで保存してください。'))}
   catch(e){toast('このブラウザは画像のコピーに対応していません。「プレイヤーカードを保存」を使ってください。')}
 };
-$('reset').onclick=()=>{photo=null;srcCanvas=null;polyKey='';$('photo').value='';writeForm(SAMPLE);schedule();toast('見本の内容に戻しました。')};
+$('reset').onclick=()=>{photo=null;srcCanvas=null;polyKey='';$('photo').value='';writeForm(Object.assign({},SAMPLE,{lang:uiEn()?'en':'ja'}));applyUiLang();schedule();toast('見本の内容に戻しました。')};
 
 // ---------- 背景画像の読み込み ----------
 let bgUrl=null;
