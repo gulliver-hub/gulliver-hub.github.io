@@ -101,6 +101,14 @@ input[type=range]{width:100%;accent-color:var(--acc)}
   <div class="grid">
     <form id="f" autocomplete="off">
       <fieldset>
+        <legend>カードの言語</legend>
+        <div class="seg2" role="radiogroup" aria-label="カードの言語">
+          <label><input type="radio" name="lang" value="ja" id="lang-ja" checked><span>日本語</span></label>
+          <label><input type="radio" name="lang" value="en" id="lang-en"><span>English</span></label>
+        </div>
+        <p class="hint">English にすると、カードの項目名・キャラ名・選択肢が英語になります。名前やひとことなど、自分で入力した文字はそのまま表示されます。</p>
+      </fieldset>
+      <fieldset>
         <legend>顔画像</legend>
         <div class="aibox">
           <p class="hint" style="color:var(--fg)"><b>いちばん格ゲーっぽく仕上がるのはAI変換です</b></p>
@@ -444,6 +452,7 @@ function readForm(){
   const g=n=>[...document.querySelectorAll(`input[name="${n}"]:checked`)].map(x=>x.value);
   s.subs=g('sub'); s.plat=g('plat'); s.time=g('time'); s.want=g('want');
   s.theme=(document.querySelector('input[name="theme"]:checked')||{}).value||'ring';
+  s.lang=(document.querySelector('input[name="lang"]:checked')||{}).value||'ja';
   return s;
 }
 function writeForm(s){
@@ -452,6 +461,7 @@ function writeForm(s){
   const set=(n,arr)=>document.querySelectorAll(`input[name="${n}"]`).forEach(x=>x.checked=(arr||[]).includes(x.value));
   set('sub',s.subs); set('plat',s.plat); set('time',s.time); set('want',s.want);
   const th=document.getElementById('th-'+(s.theme||'ring')); if(th) th.checked=true;
+  const lg=document.getElementById('lang-'+(s.lang||'ja')); if(lg) lg.checked=true;
   $('subs').dispatchEvent(new Event('change'));
   $('mainFreeWrap').hidden=$('main').value!=='__free'; $('sinceFreeWrap').hidden=$('since').value!=='__free';
 }
@@ -470,12 +480,12 @@ function sourceCanvas(s,th){
     const g=x.createLinearGradient(0,0,0,N); g.addColorStop(0,th.bg2); g.addColorStop(1,th.bg); x.fillStyle=g; x.fillRect(0,0,N,N);
     x.fillStyle=th.line; x.beginPath(); x.arc(N*.5,N*.4,N*.19,0,Math.PI*2); x.fill();
     x.beginPath(); x.moveTo(N*.12,N); x.quadraticCurveTo(N*.5,N*.5,N*.88,N); x.fill();
-    x.fillStyle=th.mut; x.font=`700 ${N*.06}px "Noto Sans JP",sans-serif`; x.textAlign='center'; x.fillText('顔画像を選んでください',N*.5,N*.93);
+    x.fillStyle=th.mut; x.font=`700 ${N*.06}px "Noto Sans JP",sans-serif`; x.textAlign='center'; x.fillText(s.lang==='en'?'Add your photo':'顔画像を選んでください',N*.5,N*.93);
   }
   return c;
 }
 function buildPoly(s,th){
-  const key=[photo?photo.src.length:0,photo?photo.src.slice(-40):'none',th.id,s.zoom,s.px,s.py,s.br,s.sat].join('|');
+  const key=[photo?photo.src.length:0,photo?photo.src.slice(-40):'none',th.id,s.zoom,s.px,s.py,s.br,s.sat,s.lang].join('|');
   if(key===polyKey&&srcCanvas) return; polyKey=key; srcCanvas=sourceCanvas(s,th);
 }
 
@@ -526,7 +536,16 @@ function drawStage(x,th){
   x.drawImage(stageCache[k],0,0);
 }
 
+// 英語版カード用の対訳
+const EN={
+  chars:{'アキラ':'Akira','パイ':'Pai','ラウ':'Lau','ウルフ':'Wolf','ジェフリー':'Jeffry','影丸':'Kage','サラ':'Sarah','ジャッキー':'Jacky','シュン':'Shun','リオン':'Lion','アオイ':'Aoi','レイフェイ':'Lei-Fei','ベネッサ':'Vanessa','ブラッド':'Brad','ゴウ':'Goh','アイリーン':'Eileen','エル・ブレイズ':'El Blaze','ジャン':'Jean','鷹嵐':'Taka','デュラル':'Dural'},
+  since:{'初代（1993）から':'VF1 (1993)','2（1994）から':'VF2 (1994)','2.1から':'VF2.1','3から':'VF3','3tbから':'VF3tb','4から':'VF4','4 Evolutionから':'VF4 Evo','4 Final Tunedから':'VF4 FT','5から':'VF5','5Rから':'VF5R','5 Final Showdownから':'VF5 FS','5 Ultimate Showdownから':'VF5 US','5 R.E.V.O.から':'VF5 R.E.V.O.','これから始める':'Just starting','出戻り勢':'Returning player'},
+  time:{'平日昼':'Wkday days','平日夜':'Wkday nights','休日昼':'Wkend days','休日夜':'Wkend nights','深夜':'Late night','不定期':'Anytime'},
+  want:{'対戦募集':'LF match','フレンド募集':'LF friend','練習相手募集':'LF spar','初心者歓迎':'Newbies OK','大会に出ます':'Tourney','観る専':'Spectator'},
+  plat:{'ゲーセン':'Arcade'}
+};
 function render(s){
+  const en=s.lang==='en', T=(ja,e)=>en?e:ja, tr=(m,v)=>en&&EN[m][v]?EN[m][v]:v;
   const th=THEMES.find(t=>t.id===s.theme)||THEMES[0];
   buildPoly(s,th);
   const cv=$('cv'), x=cv.getContext('2d'); x.textBaseline='alphabetic';
@@ -551,59 +570,60 @@ function render(s){
   // 右上：名前・メイン・段位
   const RX=380, RMAX=1152;
   label(x,'PLAYER',RX,72,th);
-  const nm=s.name||'名無しのバーチャ勢'; fit(x,nm,`900 %px ${BODY}`,54,RMAX-RX-10); x.fillStyle=th.light?'#14171c':th.revo?silver(x,84,132):th.fg; x.fillText(nm,RX,128);
+  const nm=s.name||T('名無しのバーチャ勢','Anonymous Fighter'); fit(x,nm,`900 %px ${BODY}`,54,RMAX-RX-10); x.fillStyle=th.light?'#14171c':th.revo?silver(x,84,132):th.fg; x.fillText(nm,RX,128);
   if(s.xid){x.font=`500 22px ${BODY}`;x.fillStyle=th.mut;x.fillText('@'+s.xid.replace(/^@/,''),RX,162)}
-  const main=s.main==='__free'?(s.mainFree||'？？？'):s.main;
+  const main=s.main==='__free'?(s.mainFree||'？？？'):tr('chars',s.main);
   label(x,'MAIN',RX,210,th);
   const rankW=s.rank?250:0;
   const ms=fit(x,main,`400 %px ${DISP}`,78,RMAX-RX-rankW-40);
   if(th.revo){x.save();x.translate(RX,286);x.transform(1,0,-.12,1,0,0);if(th.light){x.fillStyle='rgba(255,255,255,.8)';x.fillText(main,3,3);const dg=x.createLinearGradient(0,-ms*.85,0,4);dg.addColorStop(0,'#3a414b');dg.addColorStop(.5,'#0d0f13');dg.addColorStop(1,'#2a3038');x.fillStyle=dg;x.fillText(main,0,0)}else{x.fillStyle='rgba(0,0,0,.55)';x.fillText(main,4,4);x.fillStyle=silver(x,-ms*.85,4);x.fillText(main,0,0);x.lineWidth=1;x.strokeStyle='rgba(255,255,255,.6)';x.strokeText(main,0,0)}x.restore()}
   else {x.fillStyle=th.acc; x.fillText(main,RX,286);}
   if(s.rank){const bx=RMAX-rankW,by=194;rr(x,bx,by,rankW,104,th.revo?4:12);x.fillStyle=th.revo?'rgba(8,18,40,.8)':th.bg2;x.fill();x.strokeStyle=th.revo?gold(x,bx,by,bx+rankW,by+104):th.line;x.lineWidth=2;x.stroke();
-    label(x,'段位',bx+18,by+30,th); fit(x,s.rank,`400 %px ${DISP}`,46,rankW-36); x.fillStyle=th.revo?gold(x,bx,by+40,bx,by+90):th.fg; x.fillText(s.rank,bx+18,by+84)}
-  if(s.subs.length){label(x,'SUB',RX,330,th); pills(x,s.subs,RX+(th.revo?82:50),310,RMAX,th,false)}
+    label(x,T('段位','RANK'),bx+18,by+30,th); fit(x,s.rank,`400 %px ${DISP}`,46,rankW-36); x.fillStyle=th.revo?gold(x,bx,by+40,bx,by+90):th.fg; x.fillText(s.rank,bx+18,by+84)}
+  if(s.subs.length){label(x,'SUB',RX,330,th); pills(x,s.subs.map(v=>tr('chars',v)),RX+(th.revo?82:50),310,RMAX,th,false)}
 
   // 下段3列
   const Y0=392;
-  const rows=[['バーチャ歴',s.since==='__free'?(s.sinceFree||'—'):s.since],['機種',s.plat.join(' / ')||'—'],['時間帯',s.time.join(' / ')||'—']]; if(s.region) rows.push(['地域',s.region]);
-  const gap=rows.length>4?36:44, lw=rows.some(r=>r[0].length>5)?150:112;
+  const rows=[[T('バーチャ歴','Since'),s.since==='__free'?(s.sinceFree||'—'):tr('since',s.since)],[T('機種','Platform'),s.plat.map(v=>tr('plat',v)).join(' / ')||'—'],[T('時間帯','Active'),s.time.map(v=>tr('time',v)).join(' / ')||'—']]; if(s.region) rows.push([T('地域','Region'),s.region]);
+  const gap=rows.length>4?36:44, lw=104;
   rows.forEach((r,i)=>{const y=Y0+20+i*gap; x.font=`500 16px ${BODY}`; x.fillStyle=th.mut; x.fillText(r[0],PX,y);
-    x.font=`700 21px ${BODY}`; x.fillStyle=th.fg; const t=wrap(x,r[1],332-lw,1)[0]||''; x.fillText(t,PX+lw,y)});
+    fit(x,r[1],`700 %px ${BODY}`,21,332-lw); x.fillStyle=th.fg; const t=wrap(x,r[1],332-lw,1)[0]||''; x.fillText(t,PX+lw,y)});
   // スタイル
-  const SX=410, SW=330, sty=[['攻め','守り',s.s1],['打撃','投げ',s.s2],['堅実','ぶっぱ',s.s3]];
+  const SX=410, SW=330, sty=en?[['Offense','Defense',s.s1],['Strikes','Throws',s.s2],['Steady','Gambler',s.s3]]:[['攻め','守り',s.s1],['打撃','投げ',s.s2],['堅実','ぶっぱ',s.s3]];
   label(x,'PLAY STYLE',SX,Y0+4,th);
   sty.forEach((r,i)=>{const y=Y0+44+i*50; x.font=`700 16px ${BODY}`; x.fillStyle=th.fg; x.fillText(r[0],SX,y); x.textAlign='right'; x.fillText(r[1],SX+SW,y); x.textAlign='left';
     const by=y+10; x.fillStyle=th.light?'rgba(20,24,30,.25)':th.revo?'rgba(200,210,225,.28)':th.line; rr(x,SX,by,SW,8,4); x.fill();
     const mxp=SX+SW*r[2]/100; x.fillStyle=th.revo?gold(x,mxp-9,by-7,mxp+9,by+15):th.acc; x.beginPath(); x.moveTo(mxp,by-7); x.lineTo(mxp+9,by+4); x.lineTo(mxp,by+15); x.lineTo(mxp-9,by+4); x.closePath(); x.fill()});
   // 好きな技・募集
   const MX=790;
-  label(x,'好きな技',MX,Y0+4,th);
+  label(x,T('好きな技','FAVORITE MOVE'),MX,Y0+4,th);
   if(s.fav){
     fit(x,s.move||'—',`900 %px ${BODY}`,26,RMAX-MX); x.fillStyle=th.fg; x.fillText(wrap(x,s.move||'—',RMAX-MX,1)[0],MX,Y0+38);
-    label(x,'好きなプレイヤー',MX,Y0+76,th);
+    label(x,T('好きなプレイヤー','FAVORITE PLAYER'),MX,Y0+76,th);
     fit(x,s.fav,`900 %px ${BODY}`,24,RMAX-MX); x.fillStyle=th.fg; x.fillText(wrap(x,s.fav,RMAX-MX,1)[0],MX,Y0+108);
-    if(s.want.length) pills(x,s.want,MX,Y0+122,RMAX,th,true,15);
+    if(s.want.length) pills(x,s.want.map(v=>tr('want',v)),MX,Y0+122,RMAX,th,true,en?14:15);
   } else {
     x.font=`900 26px ${BODY}`; x.fillStyle=th.fg; wrap(x,s.move||'—',RMAX-MX,2).forEach((l,i)=>x.fillText(l,MX,Y0+40+i*32));
-    if(s.want.length) pills(x,s.want,MX,Y0+92,RMAX,th,true);
+    if(s.want.length) pills(x,s.want.map(v=>tr('want',v)),MX,Y0+92,RMAX,th,true);
   }
 
   // ひとこと
   if(s.comment){const cy=572; rr(x,PX,cy,RMAX-PX,58,th.revo?4:10); x.fillStyle=th.revo?'rgba(8,18,40,.85)':th.bg2; x.globalAlpha=.92; x.fill(); x.globalAlpha=1;
     if(th.revo){x.strokeStyle='rgba(217,183,101,.55)';x.lineWidth=1.5;x.stroke();x.save();rr(x,PX,cy,RMAX-PX,58,4);x.clip();x.beginPath();x.moveTo(PX,cy);x.lineTo(PX+30,cy);x.lineTo(PX+14,cy+58);x.lineTo(PX,cy+58);x.closePath();x.fillStyle=gold(x,PX,cy,PX+30,cy+58);x.fill();x.restore()} else {x.fillStyle=th.acc; x.fillRect(PX,cy,6,58);}
     const tx=th.revo?PX+44:PX+24; fit(x,s.comment,`700 %px ${BODY}`,24,RMAX-tx-24); x.fillStyle=th.pfg||th.fg; x.fillText(s.comment,tx,cy+38)}
-  x.font=`700 15px ${BODY}`; x.fillStyle=th.mut; x.textAlign='right'; x.fillText('#VFプレイヤーカード',RMAX,660); x.textAlign='left';
-  x.font=`500 12px ${BODY}`;x.fillStyle=th.mut;x.fillText(th.img==='custom'?'非公式ファンメイド ／ 背景：ゲーム画面 ©SEGA':'非公式ファンメイド',PX,660);
+  x.font=`700 15px ${BODY}`; x.fillStyle=th.mut; x.textAlign='right'; x.fillText(T('#VFプレイヤーカード','#VFPlayerCard'),RMAX,660); x.textAlign='left';
+  x.font=`500 12px ${BODY}`;x.fillStyle=th.mut;x.fillText(th.img==='custom'?T('非公式ファンメイド ／ 背景：ゲーム画面 ©SEGA','Unofficial fan-made / Background: game screenshot ©SEGA'):T('非公式ファンメイド','Unofficial fan-made'),PX,660);
 
   // ポリゴン顔の単体プレビュー
   const pc=$('polyPrev'), px2=pc.getContext('2d'); px2.clearRect(0,0,240,240); if(srcCanvas)px2.drawImage(srcCanvas,0,0,240,240);
   publishImg();
   // X 投稿リンク
-  const txt=`バーチャのプレイヤーカードを作りました。\n\n#VFプレイヤーカード #バーチャファイター`;
+  const txt=en?`I made my Virtua Fighter player card!\n\n#VFPlayerCard #VirtuaFighter`:`バーチャのプレイヤーカードを作りました。\n\n#VFプレイヤーカード #バーチャファイター`;
+  const here=en?'\nMake yours here👇\n':'\nカードはここで作れます👇\n';
   // 共有URL：自前サイトならそのページ、claude.ai 上なら公開リンク
   const shareUrl=(!window.claude&&/^https?:$/.test(location.protocol))?location.origin+location.pathname:'https://claude.ai/artifact/N8mWHFapwsfMAtv7rwE4Y1';
-  $('post').href='https://x.com/intent/post?text='+encodeURIComponent(txt+'\nカードはここで作れます👇\n'+shareUrl);
-  shareText=txt+'\nカードはここで作れます👇\n'+shareUrl;
+  $('post').href='https://x.com/intent/post?text='+encodeURIComponent(txt+here+shareUrl);
+  shareText=txt+here+shareUrl;
 }
 let url=null;
 function publishImg(){ $('cv').toBlob(b=>{if(!b)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);$('out').src=url},'image/png') }
