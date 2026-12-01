@@ -433,12 +433,12 @@ function label(x,t,X,Y,th){
   if(th.revo){const latin=/^[A-Z ]+$/.test(t);x.font=latin?`800 17px ${LAT}`:`900 14px ${BODY}`;x.letterSpacing=latin?'2px':'1px';
     const w=x.measureText(t).width+22;plate(x,X,Y-17,w,23,gold(x,X,Y-17,X+w,Y+6));x.fillStyle='#0b1428';x.fillText(t,X+11,Y+1);x.letterSpacing='0px';return}
   x.font=`700 15px ${BODY}`;x.fillStyle=th.mut;x.letterSpacing='2px';x.fillText(t,X,Y);x.letterSpacing='0px'}
-function pills(x,arr,X,Y,maxX,th,filled){let cx=X,cy=Y;x.font=`700 18px ${BODY}`;
-  for(const t of arr){const w=x.measureText(t).width+26;if(cx+w>maxX){cx=X;cy+=38}
-    if(th.revo){plate(x,cx,cy,w,30,filled?gold(x,cx,cy,cx+w,cy+30):'rgba(8,18,40,.75)');if(!filled){x.strokeStyle=gold(x,cx,cy,cx+w,cy+30);x.lineWidth=2;x.stroke()}x.fillStyle=filled?'#0b1428':th.fg}
-    else{rr(x,cx,cy,w,30,15); if(filled){x.fillStyle=th.acc;x.fill();x.fillStyle=th.bg}else{x.strokeStyle=th.acc;x.lineWidth=2;x.stroke();x.fillStyle=th.fg}}
-    x.fillText(t,cx+13,cy+21);cx+=w+8}
-  return cy+30}
+function pills(x,arr,X,Y,maxX,th,filled,sz){sz=sz||18;const ph=Math.round(sz*1.67),gp=ph+8;let cx=X,cy=Y;x.font=`700 ${sz}px ${BODY}`;
+  for(const t of arr){const w=x.measureText(t).width+sz*1.45;if(cx+w>maxX){cx=X;cy+=gp}
+    if(th.revo){plate(x,cx,cy,w,ph,filled?gold(x,cx,cy,cx+w,cy+ph):'rgba(8,18,40,.75)');if(!filled){x.strokeStyle=gold(x,cx,cy,cx+w,cy+ph);x.lineWidth=2;x.stroke()}x.fillStyle=filled?'#0b1428':th.fg}
+    else{rr(x,cx,cy,w,ph,ph/2); if(filled){x.fillStyle=th.acc;x.fill();x.fillStyle=th.bg}else{x.strokeStyle=th.acc;x.lineWidth=2;x.stroke();x.fillStyle=th.fg}}
+    x.fillText(t,cx+sz*.72,cy+ph*.7);cx+=w+8}
+  return cy+ph}
 
 // 背景素材（VF5 R.E.V.O. の画像を敷き、文字が読めるよう暗幕を重ねる）
 const STAGE_SRC={};
@@ -504,7 +504,7 @@ function render(s){
 
   // 下段3列
   const Y0=392;
-  const rows=[['バーチャ歴',s.since==='__free'?(s.sinceFree||'—'):s.since],['機種',s.plat.join(' / ')||'—'],['時間帯',s.time.join(' / ')||'—']]; if(s.region) rows.push(['地域',s.region]); if(s.fav) rows.push(['好きなプレイヤー',s.fav]);
+  const rows=[['バーチャ歴',s.since==='__free'?(s.sinceFree||'—'):s.since],['機種',s.plat.join(' / ')||'—'],['時間帯',s.time.join(' / ')||'—']]; if(s.region) rows.push(['地域',s.region]);
   const gap=rows.length>4?36:44, lw=rows.some(r=>r[0].length>5)?150:112;
   rows.forEach((r,i)=>{const y=Y0+20+i*gap; x.font=`500 16px ${BODY}`; x.fillStyle=th.mut; x.fillText(r[0],PX,y);
     x.font=`700 21px ${BODY}`; x.fillStyle=th.fg; const t=wrap(x,r[1],332-lw,1)[0]||''; x.fillText(t,PX+lw,y)});
@@ -517,8 +517,15 @@ function render(s){
   // 好きな技・募集
   const MX=790;
   label(x,'好きな技',MX,Y0+4,th);
-  x.font=`900 26px ${BODY}`; x.fillStyle=th.fg; wrap(x,s.move||'—',RMAX-MX,2).forEach((l,i)=>x.fillText(l,MX,Y0+40+i*32));
-  if(s.want.length) pills(x,s.want,MX,Y0+92,RMAX,th,true);
+  if(s.fav){
+    fit(x,s.move||'—',`900 %px ${BODY}`,26,RMAX-MX); x.fillStyle=th.fg; x.fillText(wrap(x,s.move||'—',RMAX-MX,1)[0],MX,Y0+38);
+    label(x,'好きなプレイヤー',MX,Y0+76,th);
+    fit(x,s.fav,`900 %px ${BODY}`,24,RMAX-MX); x.fillStyle=th.fg; x.fillText(wrap(x,s.fav,RMAX-MX,1)[0],MX,Y0+108);
+    if(s.want.length) pills(x,s.want,MX,Y0+122,RMAX,th,true,15);
+  } else {
+    x.font=`900 26px ${BODY}`; x.fillStyle=th.fg; wrap(x,s.move||'—',RMAX-MX,2).forEach((l,i)=>x.fillText(l,MX,Y0+40+i*32));
+    if(s.want.length) pills(x,s.want,MX,Y0+92,RMAX,th,true);
+  }
 
   // ひとこと
   if(s.comment){const cy=572; rr(x,PX,cy,RMAX-PX,58,th.revo?4:10); x.fillStyle=th.revo?'rgba(8,18,40,.85)':th.bg2; x.globalAlpha=.92; x.fill(); x.globalAlpha=1;
