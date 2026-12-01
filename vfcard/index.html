@@ -323,6 +323,35 @@ const PATTERNS={
     for(let i=-24;i<=24;i++){g.beginPath();g.moveTo(cx+i*14,hz);g.lineTo(cx+i*120,PH);g.stroke()}
     for(let k=1;k<10;k++){const y=hz+Math.pow(k/9,2)*(PH-hz);g.globalAlpha=.3+.7*k/9;g.beginPath();g.moveTo(0,y);g.lineTo(PW,y);g.stroke()}
     g.restore()},
+  // 銀：ガンメタルの金属板と、面取りした銀のパネルが並ぶ選択画面風
+  silver(g){const R=prng(77);
+    const bg=g.createLinearGradient(0,0,0,PH);bg.addColorStop(0,'#1a1e24');bg.addColorStop(.45,'#4b535e');bg.addColorStop(.55,'#3a414b');bg.addColorStop(1,'#15181d');g.fillStyle=bg;g.fillRect(0,0,PW,PH);
+    for(let y=0;y<PH;y+=1){g.fillStyle=R()<.5?`rgba(255,255,255,${R()*.05})`:`rgba(0,0,0,${R()*.07})`;g.fillRect(0,y,PW,1)}
+    const sh=g.createLinearGradient(300,0,900,PH);sh.addColorStop(0,'rgba(255,255,255,0)');sh.addColorStop(.5,'rgba(255,255,255,.13)');sh.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=sh;g.fillRect(0,0,PW,PH);
+    const S=112,G=14,X0=660,Y0=58;
+    g.save();g.globalAlpha=.42;
+    for(let r=0;r<4;r++)for(let c=0;c<4;c++){const x=X0+c*(S+G)+(r%2?S/2:0),y=Y0+r*(S+G);if(x+S>PW-10)continue;
+      const t=g.createLinearGradient(x,y,x+S,y+S);t.addColorStop(0,'#e9edf2');t.addColorStop(.45,'#9aa3ae');t.addColorStop(.55,'#7d8692');t.addColorStop(1,'#cfd5dc');g.fillStyle=t;g.fillRect(x,y,S,S);
+      const i=g.createLinearGradient(x,y,x,y+S);i.addColorStop(0,'#2c323b');i.addColorStop(1,'#14171c');g.fillStyle=i;g.fillRect(x+9,y+9,S-18,S-18);
+      g.fillStyle='rgba(255,255,255,.7)';g.fillRect(x,y,S,2);g.fillRect(x,y,2,S);g.fillStyle='rgba(0,0,0,.55)';g.fillRect(x,y+S-2,S,2);g.fillRect(x+S-2,y,2,S);
+      g.fillStyle='rgba(255,255,255,.08)';g.beginPath();g.moveTo(x+9,y+9);g.lineTo(x+S-9,y+9);g.lineTo(x+9,y+S-9);g.fill()}
+    g.restore();
+    g.strokeStyle='rgba(220,226,234,.55)';g.lineWidth=2;g.strokeRect(14,14,PW-28,PH-28);g.strokeStyle='rgba(0,0,0,.5)';g.lineWidth=1;g.strokeRect(19,19,PW-38,PH-38);
+  },
+  // 炎：下から立ちのぼる炎と火の粉
+  flame(g){const R=prng(101);
+    const bg=g.createLinearGradient(0,0,0,PH);bg.addColorStop(0,'#050102');bg.addColorStop(.6,'#2a0603');bg.addColorStop(1,'#5a1204');g.fillStyle=bg;g.fillRect(0,0,PW,PH);
+    const glow=g.createRadialGradient(900,PH+80,40,900,PH+80,620);glow.addColorStop(0,'rgba(255,140,40,.55)');glow.addColorStop(1,'rgba(255,60,10,0)');g.fillStyle=glow;g.fillRect(0,0,PW,PH);
+    g.save();g.globalCompositeOperation='lighter';
+    const tongue=(x,w,h,al,c1,c2)=>{const f=g.createLinearGradient(0,PH,0,PH-h);f.addColorStop(0,c1);f.addColorStop(.55,c2);f.addColorStop(1,'rgba(255,40,0,0)');g.fillStyle=f;g.globalAlpha=al;
+      const sway=(R()-.5)*w*1.2;g.beginPath();g.moveTo(x-w/2,PH);
+      g.bezierCurveTo(x-w*.55,PH-h*.35,x-w*.15+sway*.4,PH-h*.6,x+sway,PH-h);
+      g.bezierCurveTo(x+w*.2+sway*.5,PH-h*.6,x+w*.6,PH-h*.35,x+w/2,PH);g.closePath();g.fill()};
+    for(let i=0;i<46;i++){const x=380+R()*900,w=60+R()*140,h=180+R()*420*(x>600?1:.6);tongue(x,w,h,.3+R()*.3,'rgba(240,70,15,1)','rgba(200,40,10,.6)')}
+    for(let i=0;i<34;i++){const x=480+R()*760,w=40+R()*80,h=120+R()*260;tongue(x,w,h,.22+R()*.2,'rgba(255,180,70,1)','rgba(255,110,30,.6)')}
+    for(let i=0;i<18;i++){const x=560+R()*640,w=24+R()*40,h=60+R()*140;tongue(x,w,h,.28,'rgba(255,235,190,1)','rgba(255,160,70,.5)')}
+    g.globalAlpha=1;for(let i=0;i<160;i++){const x=420+R()*780,y=R()*PH*.85,r=R()*2.4+.4;g.fillStyle=`rgba(255,${150+R()*90|0},60,${.3+R()*.7})`;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+    g.restore()},
   // ポリゴン：90年代3Dのフラットシェーディング面
   poly(g){const R=prng(57);
     const C=16,Rw=9,cw=PW/C,ch=PH/Rw,P=[];
@@ -352,6 +381,8 @@ function patSwatch(id){const s=document.createElement('canvas');s.width=s.height
 
 const THEMES=[
   {id:'arena', bg:'#061127', bg2:'#0b1d3c', fg:'#f4f7fb', mut:'#b4c1d3', acc:'#d9b765', line:'#24395e', revo:true, pat:'arena'},
+  {id:'silver', bg:'#1a1e24', bg2:'#2b313a', fg:'#f4f7fb', mut:'#c3cad3', acc:'#d9b765', line:'#4b535e', revo:true, pat:'silver'},
+  {id:'flame', bg:'#0c0203', bg2:'#2a0805', fg:'#fff6ee', mut:'#e0b8a6', acc:'#d9b765', line:'#5a1a10', revo:true, pat:'flame'},
   {id:'crimson', bg:'#061127', bg2:'#0b1d3c', fg:'#f4f7fb', mut:'#b4c1d3', acc:'#d9b765', line:'#24395e', revo:true, pat:'crimson'},
   {id:'ink', bg:'#061127', bg2:'#0b1d3c', fg:'#f4f7fb', mut:'#b4c1d3', acc:'#d9b765', line:'#24395e', revo:true, pat:'ink'},
   {id:'neon', bg:'#061127', bg2:'#0b1d3c', fg:'#f4f7fb', mut:'#b4c1d3', acc:'#d9b765', line:'#24395e', revo:true, pat:'neon'},
@@ -619,7 +650,7 @@ $('bgClear').onclick=()=>{delete stageImgs.custom; delete stageCache.custom; $('
   if($('th-custom').checked) $('th-arena').checked=true; toast('読み込んだ背景を外しました。'); schedule()};
 
 // ---------- boot ----------
-{const f=store.get('form',SAMPLE); if(!['arena','crimson','ink','neon','poly','navy','ring','dusk','paper','bamboo','volt'].includes(f.theme)) f.theme='arena'; writeForm(f);}
+{const f=store.get('form',SAMPLE); if(!['arena','silver','flame','crimson','ink','neon','poly','navy','ring','dusk','paper','bamboo','volt'].includes(f.theme)) f.theme='arena'; writeForm(f);}
 schedule();
 })();
 </script>
