@@ -448,7 +448,7 @@ html { scrollbar-gutter: stable; }
   }
   :is(.card, .price-card, .stat, .flow li, .recipe, .faq details, .price-overview section):hover::after { opacity: 1; }
 }
-.message { background: linear-gradient(180deg, var(--bg), #0f1620 30%, #0f1620 70%, var(--bg)); }
+.message { background: var(--bg); }
 .message .note { background: rgba(255,255,255,.05); border: 1px solid var(--line); }
 .slogan { background: radial-gradient(60% 120% at 50% 50%, #16263a, transparent 70%), var(--bg); }
 .contact { background: radial-gradient(70% 90% at 50% 100%, #182a3e, transparent 70%), var(--bg); }
@@ -475,6 +475,19 @@ html { scrollbar-gutter: stable; }
 @keyframes wall-light { 0% { transform: translate(60px, 130px); } 30% { transform: translate(400px, 230px); } 65% { transform: translate(130px, 420px); } 100% { transform: translate(470px, 500px); } }
 @keyframes wall-light2 { 0% { transform: translate(440px, 470px); } 35% { transform: translate(90px, 360px); } 70% { transform: translate(420px, 120px); } 100% { transform: translate(120px, 90px); } }
 .wall.off *, .wall.off .wall-col { animation-play-state: paused !important; }
+
+/* 下のページの見出しに並べるタイル */
+.article.wide { max-width: 1180px; }
+.phead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 48px; align-items: center; margin-bottom: 36px; }
+.phead h1 { font-size: clamp(28px, 3.6vw, 44px); line-height: 1.3; margin-bottom: 14px; }
+.phead .links { margin-bottom: 0 !important; }
+.ptiles { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; background: var(--bg); overflow: hidden; border-radius: 14px; }
+.ptiles .tile { margin: 0; height: 128px; }
+.article > .ptiles { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 4px 0 32px; }
+.ptiles .wall-light { animation-name: pt-light; } .ptiles .wall-light.two { animation-name: pt-light2; }
+@keyframes pt-light { from { transform: translate(20px, 30px); } to { transform: translate(380px, 220px); } }
+@keyframes pt-light2 { from { transform: translate(380px, 40px); } to { transform: translate(40px, 240px); } }
+.col-list { margin-top: 0; } .col-list .card { text-decoration: none; }
 
 /* タイルの中の小さな動き（トップの壁と、サービスのカードで共用） */
 .w { flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 0; --ink: #dfe6f0; --dim: #39424f; }
@@ -526,5 +539,10 @@ html { scrollbar-gutter: stable; }
   .card:has(> .card-demo) > p { grid-column: 1 / -1; }
   .card-demo { height: 62px; margin: 0 0 10px; } .card-demo .w { transform: scale(.8); } .card-demo .w-ch { transform: scale(.75); }
 }
+@media (max-width: 900px) { .phead { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+@media (max-width: 760px) {
+  .phead .ptiles, .article > .ptiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; } .phead .ptiles .tile:nth-of-type(n+5) { display: none; }
+  .ptiles .tile { height: 92px; } .ptiles .w { transform: scale(.8); }
+}
 @media (max-width: 480px) { .tile b { font-size: 9px; } .tile { padding: 8px 4px; } .wall { gap: 7px; } .tile { margin-bottom: 7px; } .wall .w { transform: scale(.85); } }
-@media (prefers-reduced-motion: reduce) { .wall *, .card-demo * { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .wall *, .ptiles *, .card-demo * { animation: none !important; } }
