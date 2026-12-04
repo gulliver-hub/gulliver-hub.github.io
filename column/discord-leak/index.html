@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script>window.addEventListener("load",function(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-RK8TQB32ZZ";document.head.appendChild(s);});</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-RK8TQB32ZZ');
+</script>
+<script src="../../track.js?v=4" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discordで情報が流出したら？最初にやること｜ガリバー</title>
+<meta name="description" content="Discordサーバーで会員限定の内容や個人情報、Botのトークンが流出したとき、運営者が最初にやることを順番にまとめました。個人情報保護委員会への報告の目安も紹介します。">
+<link rel="canonical" href="https://gulliver2021.com/column/discord-leak/">
+<meta property="og:title" content="Discordで情報が流出したら？最初にやること">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gulliver2021.com/column/discord-leak/">
+<meta property="og:image" content="https://gulliver2021.com/images/ogp.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@gulliver_hub">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=4">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png?v=4">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=4">
+<link rel="stylesheet" href="../../style.css?v=20261204b">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Discordで情報が流出したら？最初にやること",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "inLanguage": "ja",
+      "image": "https://gulliver2021.com/images/ogp.jpg",
+      "mainEntityOfPage": "https://gulliver2021.com/column/discord-leak/",
+      "author": {"@type": "Person", "@id": "https://gulliver2021.com/#person", "name": "ガリバー（坂口 翔太）", "url": "https://gulliver2021.com/"},
+      "publisher": {"@type": "Person", "@id": "https://gulliver2021.com/#person", "name": "ガリバー（坂口 翔太）"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gulliver2021.com/"},
+        {"@type": "ListItem", "position": 2, "name": "コラム", "item": "https://gulliver2021.com/column/"},
+        {"@type": "ListItem", "position": 3, "name": "Discordで情報が流出したとき", "item": "https://gulliver2021.com/column/discord-leak/"}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/">ガリバー</a>
+    <div class="menu">
+      <a href="/#service">サービス</a>
+      <a href="/price/">料金</a>
+      <a href="/#works">実績</a>
+      <a href="/#flow">ご相談の流れ</a>
+      <a href="/column/" aria-current="page">コラム</a>
+      <a class="cta-small" href="/#contact">無料で相談する</a>
+    </div>
+    <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+
+<main class="article">
+  <p class="crumb"><a href="../../">ホーム</a> ＞ <a href="../">コラム</a> ＞ Discordで情報が流出したとき</p>
+  <h1>Discordで情報が流出したら？最初にやること</h1>
+  <p class="meta">2026年12月5日 ／ 執筆：ガリバー（Discordコミュニティマネージャー）</p>
+  <div class="ptiles" aria-hidden="true"><div class="tile"><span class="w w-ping"><i></i></span><b>気づく</b></div><div class="tile"><span class="w w-lock"><svg viewBox="0 0 24 24"><path class="sh" d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5.5" y="11" width="13" height="9" rx="2.5"/></svg></span><b>止める</b></div><div class="tile"><span class="w w-type"><i></i><i></i><i></i></span><b>伝える</b></div><div class="tile"><span class="w w-shield"><svg viewBox="0 0 24 24"><path d="M12 2.5 4.5 5.5v6c0 4.8 3.2 8.6 7.5 10 4.3-1.4 7.5-5.2 7.5-10v-6z"/><path class="ck" d="m8.4 12 2.5 2.6 4.8-5"/></svg></span><b>防ぐ</b></div><span class="wall-light"></span><span class="wall-light two"></span></div>
+
+  <p>あわてて投稿を消す前に、<strong>まず画面を保存</strong>してください。そのあとすぐに、流出の元を止めます。</p>
+
+  <h2>最初にやる4つのこと</h2>
+  <figure class="fig">
+    <div class="autoflow">
+      <div class="node"><span><b>1 残す</b><br><small>画面・URL・<br>時刻を保存</small></span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node warn"><span><b>2 止める</b><br><small>元になった<br>権限やリンクを切る</small></span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node"><span><b>3 調べる</b><br><small>何が・だれに<br>見えたか</small></span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node accent"><span><b>4 伝える</b><br><small>影響のある人に<br>早く知らせる</small></span></div>
+    </div>
+    <figcaption>サーバーの監査ログは45日で消えます。早めに画面を保存しておきましょう</figcaption>
+  </figure>
+
+  <h2>流出したもの別の「止め方」</h2>
+  <ol class="perm-list">
+    <li><b>会員限定の投稿や画像</b><span class="risk">スクリーンショットで外に出ることが多く、完全には防げません。</span><span class="fix">見られる人を確かめ、転載先に削除を求める</span></li>
+    <li><b>限定サーバーの招待リンク</b><span class="risk">関係のない人が入ってきます。</span><span class="fix">リンクを無効にし、最近入った人を確認する</span></li>
+    <li><b>Botのトークン</b><span class="risk">Botを乗っ取られ、その権限で何でもされます。</span><span class="fix">開発者ポータルですぐにリセットする</span></li>
+    <li><b>ウェブフックのURL</b><span class="risk">公式のふりをした投稿をされます。</span><span class="fix">そのウェブフックを削除して作り直す</span></li>
+    <li><b>運営のアカウント</b><span class="risk">非公開のチャンネルまで見られます。</span><span class="fix">ロールを外し、本人がパスワードを変える</span></li>
+    <li><b>名前・メールなどの個人情報</b><span class="risk">詐欺やいやがらせに使われるおそれがあります。</span><span class="fix">見えない状態にして、下の「報告」を確認する</span></li>
+  </ol>
+
+  <h2>個人情報なら、国への報告が必要なことも</h2>
+  <p>事業でコミュニティを運営していて、次のどれかに当てはまる（おそれがある）ときは、<strong>個人情報保護委員会への報告と、本人への通知</strong>が必要です。</p>
+  <ul class="tips-list">
+    <li><b>病歴など</b>特に配慮が必要な情報がふくまれる</li>
+    <li><b>お金の被害</b>カード番号など、悪用されると損害が出る</li>
+    <li><b>不正アクセスなど</b>悪意のある行為で漏れた</li>
+    <li><b>1,000人を超える</b>人数が多い</li>
+  </ul>
+  <figure class="fig">
+    <div class="autoflow">
+      <div class="node"><span><b>気づいた日</b></span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node warn"><span><b>3〜5日以内</b><br><small>まず速報</small></span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node accent"><span><b>30日以内</b><br><small>くわしい報告<br>（不正な目的なら60日）</small></span></div>
+    </div>
+    <figcaption>当てはまるか迷ったら、早めに個人情報保護委員会や弁護士に相談してください</figcaption>
+  </figure>
+
+  <h2>参加者へのお知らせ（コピーして使えます）</h2>
+  <figure class="fig"><p style="margin:0">【お知らせとお詫び】〇月〇日、当サーバーで〇〇が外部から見られる状態になっていたことが分かりました。現在は止めています。対象は〇〇の方です。不審なDMやリンクは開かないようお願いします。新しく分かったことは、このチャンネルでお知らせします。</p></figure>
+  <p>分かっていないことは「調べています」と書きましょう。推測で書くと、あとで訂正することになります。</p>
+
+  <h2>次に流出させないために</h2>
+  <ul class="tips-list">
+    <li><b>見られる人を減らす</b>非公開チャンネルの権限を見直す</li>
+    <li><b>個人情報を書かせない</b>住所やメールはチャットで集めない</li>
+    <li><b>抜けた人の権限を外す</b>運営をやめた人のロールを残さない</li>
+    <li><b>二段階認証をつける</b>運営メンバーは全員</li>
+  </ul>
+
+  <aside class="gdots-box" aria-label="GDots のご案内">
+    <p class="gdots-kicker">GDots｜Discord 権限チェックツール</p>
+    <p class="gdots-head">見えてはいけない人に、見えていませんか？</p>
+    <p>自社開発ツール「GDots」なら、危ない権限設定をまとめてチェックできます。100点満点で採点し、直したい項目はボタンひとつで直せます。</p>
+    <ul class="gdots-points"><li>守る機能は永久無料</li><li>お支払い情報の登録なし</li></ul>
+    <a class="btn primary" href="https://gdots.jp/?utm_source=gulliver2021&amp;utm_medium=referral&amp;utm_campaign=col-leak" target="_blank" rel="noopener">GDots で無料チェック →</a>
+  </aside>
+  <p class="fine" style="font-size:13px;color:var(--muted)">2026年12月5日時点の情報です。報告の条件と期限の出典：<a href="https://www.ppc.go.jp/personalinfo/legal/leakAction" target="_blank" rel="noopener">個人情報保護委員会「漏えい等の対応とお役立ち資料」</a></p>
+
+  <div class="box">
+    <h2>サーバーの守りを、まとめて任せたい方へ</h2>
+    <p>権限の見直しから、荒らし・詐欺アカウントへの対応までお手伝いします。ご相談・診断は無料です。</p>
+    <div class="links" style="justify-content:flex-start">
+      <a class="btn primary" href="/contact/">無料で相談する</a>
+      <a class="btn dark" href="/discord-server-maintenance/">サーバー保守を見る</a>
+    </div>
+  </div>
+
+  <p style="margin-top:28px">関連記事：<a href="../discord-security/">Discordサーバーの乗っ取り対策</a>／<a href="../discord-permissions/">Discordの危ない権限設定7選</a></p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="../../">ホーム</a> ／ <a href="../../price/">料金</a> ／ <a href="../">コラム</a> ／ <a href="../../privacy/">プライバシーポリシー</a> ／ © 2021 ガリバー
+  </div>
+</footer>
+
+<a class="float-cta" href="../../#contact">無料で相談する</a>
+
+</body>
+</html>
