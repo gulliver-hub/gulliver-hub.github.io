@@ -67,3 +67,25 @@ document.addEventListener('click', function (e) {
   bar.querySelectorAll('.menu a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
 })();
+
+// Look: light that follows the pointer along card borders, and the looping tile wall on the top page.
+(function () {
+  if (matchMedia('(hover: hover)').matches) {
+    document.addEventListener('pointermove', function (e) {
+      var c = e.target.closest && e.target.closest('.card, .price-card, .stat, .flow li, .recipe, .faq details, .price-overview section');
+      if (!c) return;
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+  }
+  var wall = document.querySelector('.wall');
+  if (!wall) return;
+  wall.querySelectorAll('.wall-col').forEach(function (col) {
+    Array.prototype.slice.call(col.children).forEach(function (t) { col.appendChild(t.cloneNode(true)); });
+  });
+  wall.classList.add('ready');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { wall.classList.toggle('off', !en[0].isIntersecting); }).observe(wall);
+  }
+})();
