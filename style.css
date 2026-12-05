@@ -2,16 +2,16 @@
   color-scheme: dark;
   --bg: #0a0c10;
   --text: #e8ecf3;
-  --muted: #9ba6b6;
-  --line: #262c37;
+  --muted: #adb7c6;
+  --line: #475369;
   --accent: #2f8fd0;
   --accent-dark: #7cc3f5;   /* リンク・数字の文字色（黒い背景用の明るい青） */
   --cta: #f0a020;
   --cta-dark: #ffb743;
-  --band: #0e1218;
+  --band: #10141c;
   --dark: #0a0c10;
-  --card: #12161d;
-  --card2: #181d26;
+  --card: #1b212d;
+  --card2: #252d3c;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; }
@@ -30,10 +30,10 @@ img { max-width: 100%; display: block; }
 .btn svg { width: 20px; height: 20px; fill: currentColor; }
 .btn.primary { background: var(--cta); color: #1a1205; }
 .btn.primary:hover { background: var(--cta-dark); }
-.btn.ghost { border: 1px solid rgba(255,255,255,.7); color: #fff; }
-.btn.ghost:hover { background: rgba(255,255,255,.12); }
-.btn.dark { background: #1d232e; color: #fff; }
-.btn.dark:hover { background: #2a3240; }
+.btn.ghost { border: 1px solid rgba(255,255,255,.75); background: #28334a; color: #fff; }
+.btn.ghost:hover { background: #35445f; }
+.btn.dark { border: 1px solid #7f90ad; background: #2d384c; color: #fff; }
+.btn.dark:hover { background: #3b4962; }
 
 /* top navigation */
 .topbar { position: sticky; top: 0; z-index: 10; background: rgba(10,12,16,.82); backdrop-filter: blur(6px); }
@@ -143,7 +143,7 @@ footer a { color: var(--muted); }
 .autoflow { display: flex; align-items: stretch; gap: 6px; }
 .autoflow + .autoflow { margin-top: 12px; }
 .autoflow .node { flex: 1; display: grid; place-items: center; background: var(--card); border-radius: 8px; padding: 12px 8px; text-align: center; font-size: 14px; line-height: 1.5; }
-.autoflow .node.accent { background: #14283a; border: 2px solid var(--accent); }
+.autoflow .node.accent { background: #1a3650; border: 2px solid var(--accent); }
 .autoflow .node.warn { background: #2a1618; border: 2px solid #d9534f; }
 .autoflow .arrow { align-self: center; color: var(--accent); font-weight: 700; }
 .autoflow.minus .arrow { color: #d9534f; }
@@ -173,10 +173,10 @@ footer a { color: var(--muted); }
 .steps5 b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 14px; }
 .steps5 h4 { margin: 8px 0 4px; font-size: 14px; line-height: 1.4; }
 .steps5 p { margin: 0; color: var(--muted); }
-.timeline { margin-top: 12px; height: 30px; border-radius: 999px; background: linear-gradient(90deg, #14283a, var(--accent)); display: grid; place-items: center; color: #fff; font-size: 13px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.timeline { margin-top: 12px; height: 30px; border-radius: 999px; background: linear-gradient(90deg, #1a3650, var(--accent)); display: grid; place-items: center; color: #fff; font-size: 13px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,.25); }
 .fig-title { margin: 0 0 14px; font-weight: 700; text-align: center; }
 .feature-chips { list-style: none; padding: 0; margin: 20px 0 8px; display: flex; flex-wrap: wrap; gap: 8px; }
-.feature-chips li { background: #14283a; color: var(--accent-dark); border-radius: 999px; padding: 4px 14px; font-size: 13px; font-weight: 700; }
+.feature-chips li { background: #1a3650; color: var(--accent-dark); border-radius: 999px; padding: 4px 14px; font-size: 13px; font-weight: 700; }
 .fine { font-size: 13px; color: var(--muted); }
 
 /* price page */
@@ -206,7 +206,7 @@ footer a { color: var(--muted); }
 .price-cards.examples .price-card { display: flex; flex-direction: column; }
 .price-cards.examples .pc-tag { align-self: flex-start; }
 .price-cards.examples .price-card .fine { margin: 10px 0 14px; }
-.price-card .ex-total { margin: auto 0 6px; padding: 10px 12px; background: #1d232e; border-radius: 10px; font-size: 14px; line-height: 1.8; color: var(--muted); }
+.price-card .ex-total { margin: auto 0 6px; padding: 10px 12px; background: #2b3446; border-radius: 10px; font-size: 14px; line-height: 1.8; color: var(--muted); }
 .price-card .ex-total b { font-size: 20px; color: var(--accent-dark); }
 
 /* floating call-to-action (shown on phones) */
@@ -253,7 +253,7 @@ footer a { color: var(--muted); }
 .recipe { background: var(--card); border-radius: 12px; padding: 14px 16px; border-left: 4px solid var(--accent); }
 .recipe h3 { margin: 0 0 8px !important; font-size: 15px !important; }
 .recipe .mini { margin: 0; font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-.recipe .mini span { background: #1d232e; border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; color: var(--text); }
+.recipe .mini span { background: #2b3446; border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; color: var(--text); }
 .autoflow .node small { font-size: 11px; color: var(--muted); }
 .tips-list { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .tips-list li { background: var(--card); border-radius: 10px; padding: 12px 14px; font-size: 14px; }
@@ -426,7 +426,7 @@ html { scrollbar-gutter: stable; }
 .label { font-size: 12px; }
 .card, .price-card, .stat, .flow li, .recipe, .faq details, .price-overview section { position: relative; border: 1px solid var(--line); }
 .card, .price-card { border-top: 1px solid var(--line); }
-.price-card.main { border: 1px solid #39607f; }
+.price-card.main { border: 1px solid #5b9bd0; }
 .card, .price-card, .stat, .flow li { border-radius: 16px; }
 .stat .num { color: #fff; }
 /* マウスの近くだけ、カードのふちが光る */
@@ -457,7 +457,7 @@ html { scrollbar-gutter: stable; }
 .wall.ready .wall-col:nth-child(even) { animation-name: wall-down; animation-duration: 54s; }
 @keyframes wall-up { to { transform: translateY(-50%); } }
 @keyframes wall-down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
-.tile { flex: none; height: 138px; margin-bottom: 10px; display: flex; flex-direction: column; border: 1px solid #262c38; border-radius: 14px; background: #10131a; padding: 10px 8px 9px; }
+.tile { flex: none; height: 138px; margin-bottom: 10px; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 10px 8px 9px; }
 .tile b { font-size: 11px; font-weight: 600; text-align: center; color: #b4bdca; white-space: nowrap; line-height: 1.4; }
 .wall-light { position: absolute; left: 0; top: 0; width: 340px; height: 340px; margin: -170px; border-radius: 50%; pointer-events: none; mix-blend-mode: color-dodge;
   background: radial-gradient(circle, rgb(206,212,216) 0, rgb(186,194,204) 12%, rgb(118,130,158) 34%, rgb(44,52,76) 54%, #000 70%); animation: wall-light 19s ease-in-out infinite alternate; }
