@@ -89,3 +89,15 @@ document.addEventListener('click', function (e) {
     new IntersectionObserver(function (en) { wall.classList.toggle('off', !en[0].isIntersecting); }).observe(wall);
   }
 })();
+
+// Phones: hide the floating "無料で相談する" button while another contact button or the form is on screen.
+(function () {
+  var f = document.querySelector('.float-cta');
+  if (!f || !('IntersectionObserver' in window)) return;
+  var seen = new Set();
+  var io = new IntersectionObserver(function (en) {
+    en.forEach(function (e) { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); });
+    f.classList.toggle('hide', seen.size > 0);
+  });
+  document.querySelectorAll('.hero-cta, #contact, #cform, main .links .btn.primary').forEach(function (el) { io.observe(el); });
+})();

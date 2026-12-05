@@ -525,3 +525,56 @@ html { scrollbar-gutter: stable; }
 }
 @media (max-width: 480px) { .tile b { font-size: 9px; } .tile { padding: 8px 4px; } .wall { gap: 7px; } .tile { margin-bottom: 7px; } .wall .w { transform: scale(.85); } }
 @media (prefers-reduced-motion: reduce) { .wall *, .card-demo * { animation: none !important; } }
+
+/* ===== 押しやすさ・長さの見直し（2026-12-05） ===== */
+/* サービスのカード：どこを押しても詳細へ */
+.card:has(.cover) { display: flex; flex-direction: column; transition: transform .15s, border-color .15s; }
+.card:has(.cover):hover { transform: translateY(-2px); border-color: #7f90ad; }
+.card .go { margin-top: auto; padding-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.card .go b { color: #fff; font-size: 17px; white-space: nowrap; }
+.card .cover { padding: 6px 16px; border: 1px solid #7f90ad; border-radius: 999px; background: #2d384c; color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.card .cover::before { content: ""; position: absolute; inset: 0; border-radius: 16px; }
+.card:has(.cover):hover .cover { background: #3b4962; }
+.card .sub { position: relative; z-index: 1; margin-left: 6px; white-space: nowrap; }
+.svc-note { margin: 20px 0 0; text-align: center; font-size: 13px; color: var(--muted); }
+.svc-links { margin-top: 20px; }
+/* もっと見る */
+.fold > summary { display: table; margin: 20px auto 0; list-style: none; cursor: pointer; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold[open] > summary { display: none; }
+.fold[open] { margin-top: 12px; }
+#faq .faq { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+/* 文の終わりに1〜2文字だけ残さない */
+:is(h1, h2, h3) { word-break: auto-phrase; text-wrap: balance; }
+.contact .sub { word-break: auto-phrase; text-wrap: pretty; }
+/* 料金：1枚だけのカードは横長にして、右に内容を並べる */
+@media (min-width: 761px) {
+  .price-cards.one { grid-template-columns: minmax(0, 1fr); }
+  .price-cards.one .price-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 40px; align-items: start; padding: 26px 30px; }
+  .price-cards.one .price-card > * { grid-column: 1; justify-self: start; }
+  .price-cards.one .price-card > ul { grid-column: 2; grid-row: 1 / span 5; align-self: center; margin: 0; font-size: 15px; }
+}
+@media (max-width: 760px) {
+  #faq .faq { grid-template-columns: minmax(0, 1fr); }
+  section.block, .message { padding: 52px 0; }
+  .slogan { padding: 44px 24px; }
+  .hero { padding: 40px 0 32px; }
+  /* 「無料で相談する」は下に出るので、上のボタンは開いたメニューの中だけ */
+  body:has(.float-cta) .topbar:not(.open) .cta-small { display: none; }
+  .topbar .menu-toggle { margin-left: auto; }
+  .float-cta { transition: opacity .2s, transform .2s; }
+  .float-cta.hide { opacity: 0; transform: translateY(20px); pointer-events: none; visibility: hidden; }
+  .card .go { grid-column: 1 / -1; padding-top: 12px; }
+  .card:has(> .card-demo):has(.cover) { display: grid; }
+  .flow { gap: 10px; }
+  .flow li { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 14px; padding: 16px; }
+  .flow li b { grid-row: 1 / span 2; } .flow h3 { margin: 0 0 2px; }
+  .message .grid { gap: 28px; } .message figure { max-width: 150px; }
+  .stat { padding: 14px 10px; } .stat .num { font-size: 26px; }
+  .cols { margin-top: 32px; }
+  #column .card:nth-child(n + 5) { display: none; }
+  #column .cards { gap: 10px; } #column .card { padding: 16px; }
+}
+/* グラフの絵：線が短いときも何の絵かわかるように */
+.card-demo .w-graph path { animation-name: w-line2; }
+@keyframes w-line2 { 0%, 100% { stroke-dashoffset: .55; } 40%, 88% { stroke-dashoffset: 0; } }
