@@ -594,3 +594,22 @@ html { scrollbar-gutter: stable; }
   .message .grid { grid-template-columns: 340px minmax(0, 1fr); gap: 72px; align-items: center; } .message p { font-size: 18px; } .message .note { max-width: 900px; }
   .article.wide { font-size: 17px; } .article.wide :is(.card p, .price-card ul, .tips-list li) { font-size: 16px; } .article.wide .pc-sub, .article.wide .fine { font-size: 14px; }
 }
+
+/* ===== GDots とそろえたヘッダー・横幅（2026-12-05）
+   どちらも：高さ60px・中身の幅は最大1600px・左右40px（スマホ20px）・ロゴ18px・メニュー14px・ボタン高さ38px・同じ文字 ===== */
+body { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; }
+html { scroll-padding-top: 76px; }
+.wrap { max-width: 1680px; padding: 0 40px; }
+.topbar { background: rgba(9,11,17,.88); backdrop-filter: blur(8px); border-bottom: 1px solid #465473; }
+.topbar .wrap { height: 60px; min-height: 60px; gap: 24px; }
+.brand { font-size: 18px; letter-spacing: .04em; }
+.menu { gap: 24px; }
+.menu a { font-size: 14px; }
+.menu-dd { height: 60px; }
+.menu .cta-small { display: inline-flex; align-items: center; height: 38px; padding: 0 18px; font-size: 14px; }
+@media (max-width: 760px) {
+  .wrap { padding: 0 20px; }
+  .topbar .wrap { gap: 16px; }
+  .topbar.open .menu { top: 60px; }
+  .topbar.open .menu .cta-small { height: auto; justify-content: center; }
+}
