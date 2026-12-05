@@ -578,3 +578,19 @@ html { scrollbar-gutter: stable; }
 /* グラフの絵：線が短いときも何の絵かわかるように */
 .card-demo .w-graph path { animation-name: w-line2; }
 @keyframes w-line2 { 0%, 100% { stroke-dashoffset: .55; } 40%, 88% { stroke-dashoffset: 0; } }
+
+/* ===== 横長の画面（フルHDなど）を広く使う（2026-12-05）。コラムの本文は読みやすい幅のまま ===== */
+@media (min-width: 1300px) {
+  .wrap { max-width: 1680px; padding: 0 40px; }
+  .article.wide { max-width: 1680px; padding-left: 40px; padding-right: 40px; }
+  .article.wide > p:not([class]), .article.wide > ul:not([class]) { max-width: 62em; }
+  .hero .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
+  .hero .catch { font-size: clamp(44px, 3.7vw, 70px); }
+  .hero .lead { font-size: 19px; max-width: 34em; }
+  .wall { height: min(720px, 78vh); gap: 14px; } .tile { height: 158px; margin-bottom: 14px; } .tile b { font-size: 13px; } .wall .w { transform: scale(1.2); }
+  h2.title { font-size: 34px; }
+  .cards, .stats, .flow { gap: 22px; }
+  #service .card { padding: 26px 26px 24px; } #service .card h3 { font-size: 20px; } .card-demo { height: 120px; } .card-demo .w { transform: scale(1.4); }
+  .message .grid { grid-template-columns: 340px minmax(0, 1fr); gap: 72px; align-items: center; } .message p { font-size: 18px; } .message .note { max-width: 900px; }
+  .article.wide { font-size: 17px; } .article.wide :is(.card p, .price-card ul, .tips-list li) { font-size: 16px; } .article.wide .pc-sub, .article.wide .fine { font-size: 14px; }
+}
