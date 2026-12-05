@@ -613,3 +613,9 @@ html { scroll-padding-top: 76px; }
   .topbar.open .menu { top: 60px; }
   .topbar.open .menu .cta-small { height: auto; justify-content: center; }
 }
+
+/* 404（ページが見つかりません） */
+.nf { padding: 96px 0 120px; }
+.nf h1 { margin: 6px 0 14px; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.35; }
+.nf-lead { margin: 0 0 36px; color: var(--muted); }
+.nf-links { justify-content: flex-start; margin-top: 32px; }
