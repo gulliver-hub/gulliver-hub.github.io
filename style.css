@@ -619,3 +619,14 @@ html { scroll-padding-top: 76px; }
 .nf h1 { margin: 6px 0 14px; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.35; }
 .nf-lead { margin: 0 0 36px; color: var(--muted); }
 .nf-links { justify-content: flex-start; margin-top: 32px; }
+
+/* 下のページ（サービス・お問い合わせ）を広い画面に合わせる（2026-12-05） */
+@media (min-width: 1300px) {
+  .article.wide .faq { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .article.wide .cwrap { max-width: none; grid-template-columns: minmax(0, 1fr) 380px; gap: 64px; }
+  .article.wide .cform { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 20px; }
+  .article.wide .cform > * { grid-column: 1 / -1; }
+  .article.wide .cform > div:has(#f-name), .article.wide .cform > div:has(#f-email), .article.wide .cform > div:has(#f-company) { grid-column: span 4; }
+  .article.wide .cform > div:has(select) { grid-column: span 3; }
+  .article.wide .cform > div:has(button) { grid-column: 1 / -1; }
+}
