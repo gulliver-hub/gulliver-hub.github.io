@@ -290,6 +290,7 @@ footer a { color: var(--muted); }
 .card.lt.big .lt-t b { font-size: 20px; }
 .card.lt.gd { background: linear-gradient(150deg, #1c2250, #141a2c 60%, #12161d); border-color: #363f7d; }
 .lt-ph { width: 100%; height: auto; border-radius: 12px; }
+.card.lt.sd { background: linear-gradient(150deg, #123826, #12201b 60%, #12161d); border-color: #2c6b4c; }
 .card.lt.full { grid-column: 1 / -1; min-height: 0; flex-direction: row; justify-content: flex-start; align-items: center; }
 .card.lt.apps { --g: var(--cta-dark); background: #1d170c; border-color: #6b4c17; }
 .lt-t em { font-style: normal; font-weight: 700; font-size: 17px; color: var(--cta-dark); }
