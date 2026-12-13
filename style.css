@@ -520,7 +520,7 @@ html { scrollbar-gutter: stable; }
   .tile { height: 112px; }
 }
 @media (max-width: 760px) {
-  .card:has(> .card-demo) { display: grid; grid-template-columns: 92px 1fr; column-gap: 14px; align-items: center; padding: 16px; }
+  .card:has(> .card-demo) { display: grid; grid-template-columns: 92px minmax(0, 1fr); min-width: 0; column-gap: 14px; align-items: center; padding: 16px; }
   .card:has(> .card-demo) > p { grid-column: 1 / -1; }
   .card-demo { height: 62px; margin: 0 0 10px; } .card-demo .w { transform: scale(.8); } .card-demo .w-ch { transform: scale(.75); }
 }
@@ -547,6 +547,12 @@ html { scrollbar-gutter: stable; }
 #faq .faq { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 /* 文の終わりに1〜2文字だけ残さない */
 :is(h1, h2, h3) { word-break: auto-phrase; text-wrap: balance; }
+.article :is(p, li, figcaption) { word-break: auto-phrase; text-wrap: pretty; }
+.standing { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 8px; }
+.standing li { display: grid; grid-template-columns: 8em 1fr; align-items: center; gap: 12px; background: var(--card); border-radius: 10px; border-left: 6px solid var(--c); padding: 10px 14px; font-size: 14px; }
+.standing b { color: var(--c); font-size: 15px; }
+.standing .s1 { --c: #6fd39b; } .standing .s2 { --c: #cbd36f; } .standing .s3 { --c: #f0b34a; } .standing .s4 { --c: #f07f4a; } .standing .s5 { --c: #ff6b66; }
+@media (max-width: 480px) { .standing li { grid-template-columns: 1fr; gap: 2px; } }
 .contact .sub { word-break: auto-phrase; text-wrap: pretty; }
 /* 料金：1枚だけのカードは横長にして、右に内容を並べる */
 @media (min-width: 761px) {
