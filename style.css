@@ -637,3 +637,19 @@ html { scroll-padding-top: 76px; }
   .article.wide .cform > div:has(select) { grid-column: span 3; }
   .article.wide .cform > div:has(button) { grid-column: 1 / -1; }
 }
+
+/* スマホでは、4つ並ぶ流れの図を縦に並べる（横のままだと1マスが細くなり、文字が細かく折れるため） 2026-12-15 */
+@media (max-width: 640px) {
+  .autoflow:has(> :nth-child(7)) { flex-direction: column; gap: 4px; }
+  .autoflow:has(> :nth-child(7)) .node { padding: 10px 12px; font-size: 14px; line-height: 1.5; }
+  .autoflow:has(> :nth-child(7)) .node br { display: none; }
+  .autoflow:has(> :nth-child(7)) .node:not(.accent):not(.warn) { border: 2px solid transparent; }
+  .autoflow:has(> :nth-child(7)) .node b:not(:last-child) { margin-right: .6em; }
+  .autoflow:has(> :nth-child(7)) .node small { font-size: 13px; }
+  .autoflow:has(> :nth-child(7)) .arrow { font-size: 14px; line-height: 1; transform: rotate(90deg); }
+}
+/* 幅の狭いスマホでも、相談ボタンの文字を1行に収める */
+@media (max-width: 360px) { .links .btn { padding-left: 18px; padding-right: 18px; white-space: nowrap; } }
+/* 行の終わりに1〜2文字だけ残さない（全ページ）。狭いマスの中は、言葉の途中でも折ってよい */
+body { word-break: auto-phrase; text-wrap: pretty; }
+.autoflow .node, .stat { word-break: normal; text-wrap: wrap; }
