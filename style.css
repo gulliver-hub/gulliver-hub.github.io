@@ -386,6 +386,9 @@ html { scrollbar-gutter: stable; }
 .gdots-head { font-size: 20px; font-weight: 700; color: #fff; line-height: 1.4; }
 .gdots-points { list-style: none; padding: 0; margin: 4px 0 16px; display: flex; flex-wrap: wrap; gap: 6px; }
 .gdots-points li { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.12); color: #fff; }
+.gdots-box .gdots-note { margin: 14px 0 0; font-size: 13px; color: #b4c2d2; }
+.jump-list li { padding: 0; } .jump-list a { display: block; padding: 12px 14px; color: inherit; text-decoration: none; border-radius: 10px; } .jump-list a:hover { background: rgba(255,255,255,.06); }
+.article h2[id] { scroll-margin-top: 80px; }
 
 /* numbered permission checklist */
 .perm-list { list-style: none; padding: 0; margin: 12px 0; counter-reset: perm; display: grid; gap: 10px; }
