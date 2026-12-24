@@ -12,10 +12,10 @@
 </script>
 <script src="../../track.js?v=6" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Discord Botの作り方【2026年版】｜コード・動かす場所・AIで作るときの注意｜ガリバー</title>
-<meta name="description" content="Discord Botの作り方を、初めての人向けに2026年の仕様で解説。コピーして使えるdiscord.jsのコード、24時間動かす場所と費用、古い記事から変わった点、AIに作ってもらうときの注意まで。">
+<title>Discord Bot（ディスコードボット）の作り方【2026年版】無料の5ステップとPythonコード｜ガリバー</title>
+<meta name="description" content="ディスコードのBot（ボット）の作り方を、初めての人向けに図とコードで解説。登録からサーバーへの入れ方、コピーして使えるPython・JavaScriptのコード、AIと話すBot、24時間動かす場所と費用まで。2026年12月の仕様に対応。">
 <link rel="canonical" href="https://gulliver2021.com/column/discord-bot/">
-<meta property="og:title" content="Discord Botの作り方【2026年版】｜コード・動かす場所・AIで作るときの注意">
+<meta property="og:title" content="Discord Bot（ディスコードボット）の作り方【2026年版】無料の5ステップとPythonコード">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://gulliver2021.com/column/discord-bot/">
 <meta property="og:image" content="https://gulliver2021.com/images/ogp-2026.jpg">
@@ -32,9 +32,9 @@
   "@graph": [
     {
       "@type": "Article",
-      "headline": "Discord Botの作り方【2026年版】｜コード・動かす場所・AIで作るときの注意",
+      "headline": "Discord Bot（ディスコードボット）の作り方【2026年版】無料の5ステップとPythonコード",
       "datePublished": "2026-12-15",
-      "dateModified": "2026-12-15",
+      "dateModified": "2026-12-24",
       "inLanguage": "ja",
       "image": "https://gulliver2021.com/images/ogp-2026.jpg",
       "mainEntityOfPage": "https://gulliver2021.com/column/discord-bot/",
@@ -68,6 +68,13 @@ code{font-family:Consolas,Menlo,"BIZ UDGothic",monospace}.article :is(p,li) code
 .nb{white-space:nowrap}.wraptext pre{white-space:pre-wrap}.copy{position:absolute;top:8px;right:8px;border:1px solid #7f90ad;background:#2d384c;color:#fff;border-radius:6px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
 .keep{background:#2a1618;border:1px solid #d9534f;border-radius:10px;padding:12px 16px;font-size:15px}
 .perm-list.mk li::before{background:var(--accent)}.perm-list .in{display:inline;font-size:inherit}
+.dp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.dp-p{background:#f3f4f7;color:#23252b;border-radius:10px;padding:14px;font-size:13px}
+.dp-p p{margin:0}.dp-h{font-weight:700;font-size:14px;margin-bottom:10px!important}.dp-h i{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:6px;border-radius:50%;background:#f0a020;color:#1a1205;font-style:normal;font-size:13px}
+.dp-b{display:inline-block;background:#5865f2;color:#fff;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12.5px}.dp-t{display:inline-block;background:#dfe2ff;color:#2b3390;border-radius:4px;padding:2px 7px;margin:0 4px 4px 0;font-family:Consolas,Menlo,monospace;font-size:12px}.dp-n{margin-top:8px!important;color:#4b4f59}
+.tabbar{display:flex;gap:8px;margin:10px 0 14px}.tabbar button{border:1px solid #7f90ad;background:#2d384c;color:#fff;border-radius:999px;padding:9px 22px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}.tabbar button[aria-selected=true]{background:var(--accent);border-color:var(--accent)}
+.code.tall pre{max-height:460px;overflow:auto}.codebox{margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}.codebox summary{font-weight:700;cursor:pointer}
+.tips-list.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:640px){.dp,.tips-list.three{grid-template-columns:1fr}.codebox{padding:12px 14px}}
 @media(max-width:560px){.tbl table{font-size:13.5px}.tbl :is(th,td){padding:8px}.dc-eph{margin-left:0!important}}
 </style>
 </head>
@@ -91,11 +98,11 @@ code{font-family:Consolas,Menlo,"BIZ UDGothic",monospace}.article :is(p,li) code
 
 <main class="article">
   <p class="crumb"><a href="../../">ホーム</a> ＞ <a href="../">コラム</a> ＞ Discord Botの作り方</p>
-  <h1>Discord Botの作り方【2026年版】｜コード・動かす場所・AIで作るときの注意</h1>
-  <p class="meta">2026年12月15日 ／ 執筆：ガリバー（Discordコミュニティマネージャー）</p>
+  <h1>Discord Bot（ディスコードボット）の作り方【2026年版】</h1>
+  <p class="meta">2026年12月15日（12月24日更新） ／ 執筆：ガリバー（Discordコミュニティマネージャー）</p>
 
-  <p>Discord Botは、<strong>無料で作り始められます</strong>。プログラムが初めてでも、AIに手伝ってもらえば、かんたんなBotなら形にできます。むずかしいのは、作ったあとに<strong>安全に動かし続けること</strong>です。</p>
-  <p>この記事では、ボタン付きの案内を出すBotを例に、作り方から動かす場所の選び方までをまとめました。</p>
+  <p>ディスコードのBot（ボット）は、<strong>①アプリを登録する → ②トークンをもらう → ③サーバーに入れる → ④コードを置く → ⑤動かす</strong>の5ステップで作れます。自分のパソコンで動かすだけなら<strong>無料</strong>です。</p>
+  <p>この記事には、コピーして使えるコードを<strong>Python・JavaScript・AIと話すBot</strong>の3種類のせました。はじめての人は、上から順に進めてください。</p>
 
   <figure class="fig">
     <p class="fig-title">この記事で作るBot</p>
@@ -114,46 +121,125 @@ code{font-family:Consolas,Menlo,"BIZ UDGothic",monospace}.article :is(p,li) code
   </figure>
 
   <ol class="toc">
-    <li><a href="#need">作る前に：自作が必要か</a></li>
-    <li><a href="#steps">作り方5ステップ</a></li>
-    <li><a href="#code">コピーして使えるコード</a></li>
-    <li><a href="#parts">Botで使える部品</a></li>
+    <li><a href="#need">どの作り方が合う？</a></li>
+    <li><a href="#steps">登録からサーバーに入れるまで</a></li>
+    <li><a href="#code">コードを置いて動かす（Python・JavaScript）</a></li>
+    <li><a href="#ai-bot">AIと話すBotの作り方</a></li>
+    <li><a href="#ai">AIにコードを書いてもらうコツ</a></li>
+    <li><a href="#host">24時間動かす場所と費用</a></li>
+    <li><a href="#invite">できているBotの入れ方</a></li>
     <li><a href="#changes">古い記事と変わったところ</a></li>
-    <li><a href="#host">24時間動かす場所</a></li>
-    <li><a href="#ai">AIに作ってもらうときの注意</a></li>
     <li><a href="#trouble">動かないとき</a></li>
+    <li><a href="#faq">よくある質問</a></li>
   </ol>
 
-  <h2 id="need">作る前に：自作が必要か</h2>
-  <p>Botは作ると世話が続きます。先に、作らずに済む方法がないかを見ましょう。</p>
+  <h2 id="need">どの作り方が合う？</h2>
+  <p>Botは、作ったあとも世話が続きます。先に、作らずに済む方法がないかを見ましょう。</p>
   <div class="tbl"><table>
     <thead><tr><th>やりたいこと</th><th>向いている方法</th></tr></thead>
     <tbody>
-      <tr><td>荒らし対策、予約投稿、SNSの通知</td><td><b>すでにあるBot</b>を入れる（<a href="../gdots/">GDotsの例</a>）</td></tr>
+      <tr><td>荒らし対策、予約投稿、SNSの通知</td><td><b>できているBot</b>を入れる（<a href="#invite">入れ方</a>／<a href="../gdots/">GDotsの例</a>）</td></tr>
+      <tr><td>決まったお知らせを流すだけ</td><td><b>ウェブフック</b>を使う（Discordの標準機能。コードなしで作れます）</td></tr>
       <tr><td>フォームや表計算とつなぐ</td><td><b>ノーコード</b>でつなぐ（<a href="../make-automation/">Makeの使い方</a>）</td></tr>
-      <tr><td>決まったお知らせを流すだけ</td><td><b>ウェブフック</b>（Discordの標準機能）</td></tr>
-      <tr><td>自分のサーバーだけの動きがほしい</td><td><b>自作</b>する（この記事）</td></tr>
+      <tr><td>自分のサーバーだけの動きがほしい</td><td><b>自作</b>する（このまま下へ）</td></tr>
+      <tr><td>自作したいが、コードは書けない</td><td><b>AIに書いてもらう</b>（<a href="#ai">頼み方の見本</a>）</td></tr>
     </tbody>
   </table></div>
+  <p><b>PythonとJavaScript、どちらにする？</b>　迷ったらPythonで大丈夫です。作れるものはほぼ同じで、Discord専用の道具（discord.py と discord.js）がそれぞれにあります。</p>
 
-  <h2 id="steps">作り方5ステップ</h2>
-  <p>言語は、JavaScript（discord.js）かPython（discord.py）が定番です。ここではdiscord.jsを使います。</p>
+  <h2 id="steps">登録からサーバーに入れるまで（ステップ1〜3）</h2>
+  <p>ここまでは、どの言語でも同じです。パソコンのブラウザで<a href="https://discord.com/developers/applications" target="_blank" rel="noopener">Discordの開発者ポータル</a>を開きます。</p>
+  <figure class="fig">
+    <p class="fig-title">押すのはこの3か所</p>
+    <div class="dp">
+      <div class="dp-p"><p class="dp-h"><i>1</i>アプリケーション</p><span class="dp-b">新しいアプリケーション</span><p class="dp-n">名前を付けて作成</p></div>
+      <div class="dp-p"><p class="dp-h"><i>2</i>Bot</p><span class="dp-b">トークンをリセット</span><p class="dp-n">出てきた文字を控える</p></div>
+      <div class="dp-p"><p class="dp-h"><i>3</i>インストール</p><span class="dp-t">bot</span><span class="dp-t">applications.commands</span><p class="dp-n">「ギルドのインストール」のスコープに2つ入れる</p></div>
+    </div>
+    <figcaption>図2：開発者ポータルの画面のイメージ（2026年12月24日の日本語表示）</figcaption>
+  </figure>
   <ol class="perm-list mk">
-    <li><b>Node.jsを入れる</b><span class="risk"><a href="https://nodejs.org/" target="_blank" rel="noopener">公式サイト</a>から「LTS」と書かれた版を入れます。</span></li>
-    <li><b>Discordにアプリを登録する</b><span class="risk"><a href="https://discord.com/developers/applications" target="_blank" rel="noopener">Developer Portal</a>で「Create App」を押し、名前を付けます。「Bot」の画面で「Reset Token」を押すと、<b class="in">トークン</b>（Botの鍵）が出ます。表示は一度きりなので、すぐに控えます。</span></li>
-    <li><b>テスト用のサーバーに入れる</b><span class="risk">「Installation」の画面で、Guild Installのスコープに <code>bot</code> と <code>applications.commands</code> を選びます。そこに出るリンクを開くと、サーバーに入れられます。今回のBotなら、追加の権限はいりません。</span></li>
-    <li><b>フォルダを作り、2つのファイルを置く</b><span class="risk">鍵を書く <code>.env</code> と、プログラムを書く <code>index.mjs</code> です。中身は次の章にあります。</span></li>
-    <li><b>動かす</b><span class="risk">次の章の最後にある2行を順に実行し、「動き始めました」と出たら、Discordで <code>/event</code> を試します。</span></li>
+    <li><b>アプリを登録する</b><span class="risk">「新しいアプリケーション（New Application）」を押し、名前を付けて作ります。これがBotの本体になります。</span></li>
+    <li><b>トークンをもらう</b><span class="risk">左の「Bot」を開き、「トークンをリセット（Reset Token）」を押します。出てきた長い文字が<b class="in">トークン</b>（Botの鍵）です。表示は一度きりなので、すぐに控えます。</span></li>
+    <li><b>サーバーに入れる</b><span class="risk">左の「インストール（Installation）」を開き、「ギルドのインストール」のスコープに <code>bot</code> と <code>applications.commands</code> を入れて保存します。同じ画面の「インストールリンク」をブラウザで開き、<b class="in">テスト用のサーバー</b>を選びます。今回のBotに、追加の権限はいりません。</span></li>
   </ol>
+  <p class="keep"><b>トークンは、だれにも見せないでください。</b>知られると、Botを乗っ取られます。AIとのチャットやスクリーンショットにも入れません。漏れたかもしれないときは、すぐ「トークンをリセット」で作り直します。</p>
 
-  <h2 id="code">コピーして使えるコード</h2>
-  <p><b>.env</b>（鍵を書くファイル）。サーバーIDは、Discordの設定で「開発者モード」をオンにし、サーバー名を右クリックするとコピーできます。</p>
+  <h2 id="code">コードを置いて動かす（ステップ4・5）</h2>
+  <p>好きな場所にフォルダを1つ作り、その中に2つのファイルを置きます。</p>
+  <p><b>1つめ：.env</b>（鍵を書くファイル・どの言語でも同じ）</p>
   <div class="code"><button type="button" class="copy">コピー</button><pre><code>DISCORD_TOKEN=ここにトークン
 GUILD_ID=ここにサーバーID</code></pre></div>
-  <p class="keep"><b>トークンは、だれにも見せないでください。</b>知られると、Botを乗っ取られます。GitHubに上げるなら、先に <code>.gitignore</code> へ <code>.env</code> を書きます。漏れたかもしれないときは、すぐ「Reset Token」で作り直します。</p>
+  <p class="fine">サーバーIDは、Discordの設定で「開発者モード」をオンにし、サーバー名を右クリックするとコピーできます。Windowsのメモ帳で保存するときは、ファイルの種類を「すべてのファイル」にします（そのままだと <code>.env.txt</code> になり、読み込めません）。</p>
 
-  <p><b>index.mjs</b>（プログラム）</p>
-  <div class="code"><button type="button" class="copy">コピー</button><pre><code>import {
+  <p><b>2つめ：プログラム</b>（使う言語を選んでください）</p>
+  <div class="tabs" data-tabs>
+    <div class="tabbar" role="tablist" aria-label="使う言語">
+      <button type="button" role="tab" id="t-py" aria-controls="p-py" aria-selected="true">Python</button>
+      <button type="button" role="tab" id="t-js" aria-controls="p-js" aria-selected="false" tabindex="-1">JavaScript</button>
+    </div>
+    <div role="tabpanel" id="p-py" aria-labelledby="t-py">
+      <p><a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python公式サイト</a>からPythonを入れ、次の中身を <b>bot.py</b> という名前で保存します。</p>
+      <div class="code tall"><button type="button" class="copy">コピー</button><pre><code>import os
+import discord
+from discord import app_commands
+from dotenv import load_dotenv
+
+load_dotenv()  # .env を読み込む
+GUILD = discord.Object(id=int(os.environ['GUILD_ID']))
+
+
+# 1. ボタン付きのカードを用意する
+class EventCard(discord.ui.LayoutView):
+    def __init__(self):
+        super().__init__(timeout=None)  # 時間がたってもボタンを使えるようにする
+        button = discord.ui.Button(
+            label='参加する', style=discord.ButtonStyle.success, custom_id='join')
+        button.callback = self.join
+        self.add_item(discord.ui.Container(
+            discord.ui.TextDisplay(
+                '## 金曜の雑談会\n21時から、ボイスチャンネルで話しましょう。'),
+            discord.ui.ActionRow(button),
+            accent_colour=0xf0a020))
+
+    # 2. ボタンが押されたら、押した人だけに返事をする
+    async def join(self, interaction: discord.Interaction):
+        await interaction.response.send_message(
+            'ありがとうございます。金曜の21時にお待ちしています！', ephemeral=True)
+
+
+class MyBot(discord.Client):
+    def __init__(self):
+        super().__init__(intents=discord.Intents(guilds=True))
+        self.tree = app_commands.CommandTree(self)
+
+    # 3. 起動するときに、自分のサーバーへコマンドを登録する
+    async def setup_hook(self):
+        self.add_view(EventCard())
+        await self.tree.sync(guild=GUILD)
+
+    async def on_ready(self):
+        print(f'{self.user} が動き始めました')
+
+
+bot = MyBot()
+
+
+# 4. /event が使われたら、カードを出す（「サーバー管理」の権限がある人だけ）
+@bot.tree.command(name='event', description='イベントの案内を出します', guild=GUILD)
+@app_commands.default_permissions(manage_guild=True)
+async def event(interaction: discord.Interaction):
+    await interaction.response.send_message(view=EventCard())
+
+
+bot.run(os.environ['DISCORD_TOKEN'])</code></pre></div>
+      <p><b>動かすコマンド</b>　フォルダの中でターミナルを開き、1行ずつ実行します。Macでは <code>py</code> を <code>python3</code> に読みかえます。</p>
+      <div class="code"><button type="button" class="copy">コピー</button><pre><code>py -m pip install discord.py python-dotenv
+py bot.py</code></pre></div>
+    </div>
+    <div role="tabpanel" id="p-js" aria-labelledby="t-js">
+      <p><a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js公式サイト</a>から「LTS」と書かれた版を入れ、次の中身を <b>index.mjs</b> という名前で保存します。</p>
+      <div class="code tall"><button type="button" class="copy">コピー</button><pre><code>import {
   ButtonBuilder, ButtonStyle, Client, ContainerBuilder, Events,
   GatewayIntentBits, MessageFlags, PermissionFlagsBits, SlashCommandBuilder,
 } from 'discord.js';
@@ -202,88 +288,123 @@ client.on(Events.InteractionCreate, async (interaction) =&gt; {
 });
 
 client.login(process.env.DISCORD_TOKEN);</code></pre></div>
-
-  <p><b>動かすコマンド</b>（作ったフォルダの中で実行します）</p>
-  <div class="code"><button type="button" class="copy">コピー</button><pre><code>npm install discord.js
+      <p><b>動かすコマンド</b>　フォルダの中でターミナルを開き、1行ずつ実行します。</p>
+      <div class="code"><button type="button" class="copy">コピー</button><pre><code>npm install discord.js
 node --env-file=.env index.mjs</code></pre></div>
-  <p>このBotは、参加者の記録まではしません。名簿を残すには、データベースや表計算への保存が別に必要です。</p>
+    </div>
+  </div>
+  <p>「動き始めました」と出たら成功です。Discordで <code>/event</code> と打ってみましょう。止めるときは、ターミナルで <b>Ctrl＋C</b> を押します。</p>
+  <p><b>次に変えるなら、文章からがおすすめです。</b>「金曜の雑談会」や返事の言葉を書きかえて、もう一度動かすと、自分のサーバー用の案内になります。参加者の名簿を残すには、データベースなどへの保存が別に必要です。</p>
 
-  <h2 id="parts">Botで使える部品</h2>
+  <h3 id="parts">Botで使える部品</h3>
   <ul class="tips-list">
     <li><b>スラッシュコマンド</b>「/」で始まる命令。Botの入口の基本です</li>
     <li><b>右クリックのメニュー</b>人やメッセージを選んで動かす。通報の受付などに</li>
     <li><b>ボタン・選択メニュー</b>押すだけで使えるので、メンバーが迷いません</li>
     <li><b>モーダル</b>入力フォーム。文字のほか、選択肢やファイルも受け取れます</li>
-    <li><b>カード型のメッセージ</b>文章・画像・ボタンを自由に並べられます（Components V2）</li>
-    <li><b>本人だけへの返事</b>チャンネルを流さずに、押した人にだけ答えます</li>
     <li><b>ロール・スレッド・イベント</b>役職を付ける、話題を分ける、予定を作る</li>
     <li><b>ボイス</b>読み上げや音楽。暗号化への対応が必要で、難しめです</li>
   </ul>
 
-  <h2 id="changes">古い記事と変わったところ</h2>
-  <p>Botの作り方は、数年前の記事のままだと動かないことがあります。特に次の5つに気をつけてください。</p>
-  <div class="tbl"><table>
-    <thead><tr><th>昔の記事</th><th>2026年12月の今</th></tr></thead>
-    <tbody>
-      <tr><td>「!help」のような文字に反応させる</td><td><b>スラッシュコマンド</b>が基本。メッセージの中身を読む許可がいりません</td></tr>
-      <tr><td>飾り付きの表示は「埋め込み（Embed）」</td><td>Embedも使えますが、<b>Components V2</b>ならボタンや画像も1枚のカードに。同じメッセージでEmbedとの併用はできません</td></tr>
-      <tr><td>強い許可（特権インテント）の審査は<b>100サーバー</b>から</td><td>2026年6月から<b>1万ユーザー</b>が基準に。承認後も年1回の再申請があります</td></tr>
-      <tr><td>ボイスは、つなげば使える</td><td>2026年3月から、通話の<b>暗号化（DAVE）</b>に対応していないBotは参加できません</td></tr>
-      <tr><td>「メッセージの管理」でピン留めもできる</td><td>2026年1月から、<b>ピン留め専用の権限</b>が必要です</td></tr>
-    </tbody>
-  </table></div>
-  <p class="fine">特権インテントは、メンバーの一覧、オンライン状態、メッセージの中身を読むための許可です。使わずに済むなら、オフのままにします。</p>
-
-  <h2 id="host">24時間動かす場所</h2>
-  <p>自分のパソコンで動かしたBotは、電源を切ると止まります。動かし続けるなら、国内の<strong>VPS</strong>が候補になります。VPSは、ネット上に借りる自分専用の小さなコンピューターです。</p>
-  <p>たとえば<a href="https://vps.xserver.ne.jp/" target="_blank" rel="noopener">XServer VPS</a>の2GBプランは、<b>月1,980円（1か月契約・税込）</b>です。3年契約なら月1,265円になります。Node.js入りのひな形があり、円で払えて、日本語で問い合わせできます。</p>
-  <p>2026年は、サーバー会社への不正アクセスや大きな障害、新規受付の停止が続きました。料金の安さだけで決めず、<strong>申し込む前に次の4つ</strong>を見てください。</p>
-  <ul class="tips-list">
-    <li><b>お知らせと障害情報</b>直近3か月に、不正アクセスや長い停止がなかったか。あったなら、説明が十分か</li>
-    <li><b>新規の受付</b>在庫不足などで、止まっているプランがないか</li>
-    <li><b>契約の期間</b>はじめは1か月契約に。長い契約は安くなりますが、乗り換えにくくなります</li>
-    <li><b>バックアップ</b>会社まかせにせず、プログラムとデータの控えを別の場所にも置く</li>
-  </ul>
-  <p>VPSでは、<b>OSの更新や安全の設定、Botの自動再起動も自分で行います</b>。ここが、はじめての人のつまずきやすいところです。</p>
-
-  <h3>海外のサービスを使うなら</h3>
-  <p>サーバーの管理を減らしたい人には、プログラムを預けるだけで動く海外のサービスもあります。画面は英語、料金はドルが基本で、円安だと高くなります。</p>
-  <ul class="tips-list">
-    <li><b><a href="https://fly.io/docs/about/pricing/" target="_blank" rel="noopener">Fly.io</a></b>小さなBotなら月2ドルほど〜。コマンド操作に慣れた人向け</li>
-    <li><b><a href="https://render.com/pricing" target="_blank" rel="noopener">Render</a></b>月7ドル〜。無料のWebサービスは15分アクセスがないと眠るため、今回のBotには不向き</li>
-    <li><b><a href="https://developers.cloudflare.com/workers/platform/pricing/" target="_blank" rel="noopener">Cloudflare Workers</a></b>無料枠あり。下の図の「呼ばれたら動く型」向けで、今回のコードはそのままでは動かない</li>
-  </ul>
-
-  <h3>Botのつなぎ方は2種類</h3>
-  <p>どちらの型かで、選べる場所が変わります。</p>
+  <h2 id="ai-bot">AIと話すBotの作り方</h2>
+  <p>質問するとAIが答えるBotは、<strong>Discordの命令を、AIの会社の窓口（API）につなぐ</strong>と作れます。</p>
   <figure class="fig">
     <div class="autoflow">
-      <div class="node accent"><span><b>つなぎっぱなし型</b><br><small>今回のBot</small></span></div>
+      <div class="node accent"><span><b>/ask</b><br><small>メンバーが質問</small></span></div>
       <div class="arrow" aria-hidden="true">→</div>
-      <div class="node"><span>参加や発言にも<br>反応できる</span></div>
+      <div class="node"><span><b>あなたのBot</b><br><small>回数を制限</small></span></div>
       <div class="arrow" aria-hidden="true">→</div>
-      <div class="node"><span>24時間動く<br>場所が必要</span></div>
+      <div class="node"><span><b>AIのAPI</b><br><small>使った分だけ有料</small></span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node accent"><span><b>答えを返す</b><br><small>Discordに表示</small></span></div>
     </div>
-    <div class="autoflow">
-      <div class="node accent"><span><b>呼ばれたら動く型</b><br><small>HTTP</small></span></div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="node"><span>コマンドや<br>ボタンに答える</span></div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="node"><span>眠っていてよく<br>安く済みやすい</span></div>
-    </div>
-    <figcaption>図2：新しい参加者へのあいさつなど、自分から気づいて動くBotは「つなぎっぱなし型」にします</figcaption>
+    <figcaption>図3：Botは取りつぎ役。AIの料金は、Botを作った人にかかります</figcaption>
   </figure>
+  <p>ここでは、AnthropicのAI「Claude」を使います。<a href="https://platform.claude.com/" target="_blank" rel="noopener">開発者向けの管理画面</a>でAPIキーを作り、さきほどの <code>.env</code> に1行足します。</p>
+  <div class="code"><button type="button" class="copy">コピー</button><pre><code>ANTHROPIC_API_KEY=ここにAPIキー</code></pre></div>
+  <details class="codebox"><summary>AIと話すBotのコード（ai_bot.py）を開く</summary>
+    <div class="code tall"><button type="button" class="copy">コピー</button><pre><code>import os
+import anthropic
+import discord
+from discord import app_commands
+from dotenv import load_dotenv
 
-  <h2 id="ai">AIに作ってもらうときの注意</h2>
+load_dotenv()
+GUILD = discord.Object(id=int(os.environ['GUILD_ID']))
+ai = anthropic.AsyncAnthropic(timeout=120)  # .env の ANTHROPIC_API_KEY を使う
+
+
+class MyBot(discord.Client):
+    def __init__(self):
+        super().__init__(intents=discord.Intents(guilds=True))
+        self.tree = app_commands.CommandTree(self)
+
+    async def setup_hook(self):
+        await self.tree.sync(guild=GUILD)
+
+
+bot = MyBot()
+
+
+@bot.tree.command(name='ask', description='AIに質問します', guild=GUILD)
+@app_commands.describe(question='聞きたいこと（500文字まで）')
+@app_commands.checks.cooldown(1, 30)  # 1人につき30秒に1回まで
+async def ask(interaction: discord.Interaction,
+              question: app_commands.Range[str, 1, 500]):
+    await interaction.response.defer(thinking=True)  # 先に「考え中」と返す
+    try:
+        reply = await ai.messages.create(
+            model='claude-opus-5-6',
+            max_tokens=4000,
+            output_config={'effort': 'low'},
+            system='あなたはDiscordサーバーの案内役です。日本語で、500文字以内で答えてください。'
+                   '分からないことは、分からないと伝えてください。',
+            messages=[{'role': 'user', 'content': question}])
+        text = ''.join(b.text for b in reply.content if b.type == 'text')
+        if reply.stop_reason == 'refusal' or not text:
+            text = 'この質問には答えられませんでした。'
+    except anthropic.APIError as error:
+        print('AIのエラー:', error)
+        text = 'いまは答えられません。少し待ってから試してください。'
+    # 1つのメッセージは2,000文字まで。@everyone などの通知は飛ばさない
+    await interaction.followup.send(
+        text[:2000], allowed_mentions=discord.AllowedMentions.none())
+
+
+@bot.tree.error
+async def on_error(interaction: discord.Interaction, error):
+    if isinstance(error, app_commands.CommandOnCooldown):
+        await interaction.response.send_message(
+            f'あと{error.retry_after:.0f}秒待ってください。', ephemeral=True)
+    else:
+        print('エラー:', error)
+
+
+bot.run(os.environ['DISCORD_TOKEN'])</code></pre></div>
+    <p><b>動かすコマンド</b></p>
+    <div class="code"><button type="button" class="copy">コピー</button><pre><code>py -m pip install discord.py python-dotenv anthropic
+py ai_bot.py</code></pre></div>
+    <p class="fine">bot.py と同じトークンで動かすと、<code>/event</code> は <code>/ask</code> に置きかわります。両方使うなら、アプリをもう1つ登録するか、AIに「2つのコードを1つにまとめて」と頼みます。</p>
+  </details>
+  <p><b>公開する前に、この3つを決めてください。</b></p>
+  <ul class="tips-list three">
+    <li><b>お金の上限</b>メンバーが使うほど料金が増えます。APIの管理画面で、使える額に上限を付けます</li>
+    <li><b>使える回数</b>上のコードは「1人30秒に1回・500文字まで」。連打による使いすぎを防ぎます</li>
+    <li><b>個人情報</b>質問の中身はAIの会社に送られます。「名前や連絡先を書かない」とメンバーに伝えます</li>
+  </ul>
+  <p class="fine">料金の目安：コードにある <code>claude-opus-5-6</code> は、100万トークン（文字の量の単位）あたり入力4ドル・出力20ドル。安く済ませたいなら、<code>claude-haiku-5-5</code>（入力0.1ドル・出力0.5ドル）に書きかえます。会話の続きを覚える機能は、このコードには入っていません。</p>
+
+  <h2 id="ai">AIにコードを書いてもらうコツ</h2>
   <p>Claude CodeなどのAIを使えば、日本語で頼むだけでBotのコードを書いてもらえます。ただし、AIは古い書き方を混ぜることがあります。<strong>条件を先に伝える</strong>のがコツです。</p>
-  <div class="code wraptext"><button type="button" class="copy">コピー</button><pre><code>Discord Botを作ってください。
+  <div class="code wraptext"><button type="button" class="copy">コピー</button><pre><code>Discord Botを作ってください。私はプログラムが初めてです。
 ・やりたいこと：（例）/event で案内を出し、ボタンを押した人にロールを付ける
-・discord.js の最新の安定版を使い、公式ドキュメントで書き方を確かめる
+・discord.py の最新の安定版を使い、公式ドキュメントで書き方を確かめる
 ・操作はスラッシュコマンドとボタンにする
 ・特権インテントは使わない。必要なら、理由を先に説明する
 ・トークンは .env から読み、コードやログに出さない
 ・Botに必要な権限を、理由と一緒に一覧にする
-・エラーが起きても止まらず、記録を残すようにする</code></pre></div>
+・エラーが起きても止まらず、記録を残すようにする
+・動かす手順を、1つずつ説明する</code></pre></div>
   <div class="ngok">
     <div class="ngok-col ng">
       <p class="ngok-head">NG　事故のもと</p>
@@ -304,15 +425,88 @@ node --env-file=.env index.mjs</code></pre></div>
   </div>
   <p>権限の考え方は、<a href="../discord-permissions/">Discordの危ない権限設定7選</a>でくわしく説明しています。</p>
 
-  <h2 id="trouble">動かないとき</h2>
-  <ol class="perm-list">
-    <li><b>/event が出てこない</b><span class="risk">サーバーIDの間違いか、Botを入れるときのスコープの選び忘れが考えられます。</span><span class="fix">IDを確かめ、<code>applications.commands</code> を付けて入れ直す。Discordの再読み込みも試す</span></li>
-    <li><b>「アプリケーションが応答しませんでした」と出る</b><span class="risk">Botは、3秒以内に最初の返事をする決まりです。</span><span class="fix">時間のかかる処理の前に <code>deferReply()</code> で「考え中」と返す。そのあと15分以内に <code>editReply()</code> で答える</span></li>
-    <li><b>ロールを付けられない</b><span class="risk">Botは、自分より上にあるロールを付けられません。</span><span class="fix">「ロールの管理」の権限を付け、Botのロールを、付けたいロールより上に動かす</span></li>
-    <li><b>いつの間にか止まっている</b><span class="risk">エラーで落ちたか、置き場所の無料枠を使い切っています。</span><span class="fix">記録（ログ）を見る。自動で再起動する設定と、止まったら知らせる仕組みを入れる</span></li>
+  <h2 id="host">24時間動かす場所と費用</h2>
+  <p>自分のパソコンで動かしたBotは、電源を切ると止まります。動かし続けるには、置き場所が必要です。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>置き場所</th><th>費用の目安</th><th>向いている人</th></tr></thead>
+    <tbody>
+      <tr><td><b>自分のパソコン</b></td><td>0円（電気代だけ）</td><td>まず試したい。使うときだけ動けばよい</td></tr>
+      <tr><td><b>国内のVPS</b><br>例：<a href="https://vps.xserver.ne.jp/" target="_blank" rel="noopener">XServer VPS</a> 2GB</td><td>月1,980円（1か月契約）<br>月1,265円（3年契約・一括前払い）</td><td>円で払い、日本語で問い合わせたい</td></tr>
+      <tr><td><b>海外の預けるだけ型</b><br>例：<a href="https://fly.io/docs/about/pricing/" target="_blank" rel="noopener">Fly.io</a>、<a href="https://render.com/pricing" target="_blank" rel="noopener">Render</a></td><td>月2ドルほど〜（Fly.io）<br>月7ドル〜（Render）</td><td>英語の画面とドル払いで困らない</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fine">VPSは、ネット上に借りる自分専用の小さなコンピューターです。Renderの無料のWebサービスは、15分アクセスがないと眠るため、今回のBotには向きません。</p>
+  <p>2026年は、サーバー会社への不正アクセスや大きな障害、新規受付の停止が続きました。<strong>申し込む前に次の4つ</strong>を見てください。</p>
+  <ul class="tips-list">
+    <li><b>お知らせと障害情報</b>直近3か月に、不正アクセスや長い停止がなかったか。あったなら、説明が十分か</li>
+    <li><b>新規の受付</b>在庫不足などで、止まっているプランがないか</li>
+    <li><b>契約の期間</b>はじめは1か月契約に。長い契約は安くなりますが、乗り換えにくくなります</li>
+    <li><b>バックアップ</b>会社まかせにせず、プログラムとデータの控えを別の場所にも置く</li>
+  </ul>
+  <details class="codebox"><summary>VPSで、止まっても自動で立ち上がるようにする設定（Ubuntu・Python版）</summary>
+    <p><code>bot</code> という利用者を作り、<code>/home/bot/mybot</code> にBotのファイルと仮想環境（.venv）を置いた場合の例です。次の中身を <code>/etc/systemd/system/mybot.service</code> に保存します。</p>
+    <div class="code"><button type="button" class="copy">コピー</button><pre><code>[Unit]
+Description=My Discord Bot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=bot
+WorkingDirectory=/home/bot/mybot
+ExecStart=/home/bot/mybot/.venv/bin/python bot.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target</code></pre></div>
+    <p>次の1行めで動き始め、VPSを再起動しても自動で立ち上がります。2行めで記録（ログ）を見られます。</p>
+    <div class="code"><button type="button" class="copy">コピー</button><pre><code>sudo systemctl enable --now mybot
+sudo journalctl -u mybot -f</code></pre></div>
+  </details>
+  <p>VPSでは、<b>OSの更新や安全の設定も自分で行います</b>。ここが、はじめての人のつまずきやすいところです。</p>
+
+  <h2 id="invite">できているBotの入れ方</h2>
+  <p>人が作ったBotをサーバーに入れるだけなら、コードはいりません。必要なのは、そのサーバーの<strong>「サーバー管理」の権限</strong>です。</p>
+  <ol class="perm-list mk">
+    <li><b>公式サイトから「追加」を押す</b><span class="risk">検索で出たリンクやDMで届いたリンクではなく、Botの公式サイトから開きます。偽物のBotを避けるためです。</span></li>
+    <li><b>入れるサーバーを選ぶ</b><span class="risk">サーバーが出てこないときは、「サーバー管理」の権限がありません。</span></li>
+    <li><b>求められる権限を見てから、許可する</b><span class="risk">「管理者」を求めるBotには注意。使う機能に合わない権限は、チェックを外せます。</span></li>
+    <li><b>Botのロールの位置を確かめる</b><span class="risk">ロールを付けるBotは、付けたいロールより上に置きます。高すぎる位置には置きません。</span></li>
   </ol>
 
-  <p class="fine" style="margin-top:28px">2026年12月15日時点の情報です。コードはdiscord.js 14.28.1で確認しました。料金は変わることがあるので、各社のページで確かめてください。参考：<a href="https://docs.discord.com/developers/quick-start/getting-started" target="_blank" rel="noopener">Discord公式の始め方</a>／<a href="https://docs.discord.com/developers/change-log" target="_blank" rel="noopener">Discordの変更履歴</a>／<a href="https://discordjs.guide/" target="_blank" rel="noopener">discord.jsのガイド</a></p>
+  <h2 id="changes">古い記事と変わったところ</h2>
+  <p>Botの作り方は、数年前の記事のままだと動かないことがあります。特に次の5つに気をつけてください。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>昔の記事</th><th>2026年12月の今</th></tr></thead>
+    <tbody>
+      <tr><td>「!help」のような文字に反応させる</td><td><b>スラッシュコマンド</b>が基本。メッセージの中身を読む許可がいりません</td></tr>
+      <tr><td>飾り付きの表示は「埋め込み（Embed）」</td><td>Embedも使えますが、<b>Components V2</b>ならボタンや画像も1枚のカードに。同じメッセージでEmbedとの併用はできません</td></tr>
+      <tr><td>強い許可（特権インテント）の審査は<b>100サーバー</b>から</td><td>2026年6月から<b>1万ユーザー</b>が基準に。承認後も年1回の再申請があります</td></tr>
+      <tr><td>ボイスは、つなげば使える</td><td>2026年3月から、通話の<b>暗号化（DAVE）</b>に対応していないBotは参加できません</td></tr>
+      <tr><td>「メッセージを管理」でピン留めもできる</td><td>2026年2月23日から、<b>「メッセージをピン留め」の権限</b>が別に必要です</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fine">特権インテントは、メンバーの一覧、オンライン状態、メッセージの中身を読むための許可です。使わずに済むなら、オフのままにします。2026年12月17日には、開閉できる表示や色を選ぶ部品も加わりました。使えるかどうかは、discord.py や discord.js の対応を確かめてください。</p>
+
+  <h2 id="trouble">動かないとき</h2>
+  <ol class="perm-list">
+    <li><b>「Improper token」「An invalid token was provided」と出る</b><span class="risk">トークンが違います。リセットすると、前のトークンは使えなくなります。</span><span class="fix">「トークンをリセット」で出し直し、.env に貼りかえて保存する。前後の空白や、ファイル名が .env.txt になっていないかも見る</span></li>
+    <li><b>/event が出てこない</b><span class="risk">サーバーIDの間違いか、Botを入れるときのスコープの選び忘れが考えられます。</span><span class="fix">IDを確かめ、<code>applications.commands</code> を付けて入れ直す。Discordの再読み込みも試す</span></li>
+    <li><b>「アプリケーションが応答しませんでした」と出る</b><span class="risk">Botが止まっているか、返事が遅れています。Botは3秒以内に最初の返事をする決まりです。</span><span class="fix">ターミナルが動いているか見る。時間のかかる処理は、先に「考え中」と返す（Pythonは <code>defer()</code>、JavaScriptは <code>deferReply()</code>）</span></li>
+    <li><b>メッセージに反応しない</b><span class="risk">「こんにちは」などの文章に反応させるBotは、中身を読む許可がいります。</span><span class="fix">開発者ポータルの「Bot」で Message Content Intent をオンにし、コードでも同じインテントを指定する</span></li>
+    <li><b>ロールを付けられない</b><span class="risk">Botは、自分より上にあるロールを付けられません。</span><span class="fix">「ロールの管理」の権限を付け、Botのロールを、付けたいロールより上に動かす</span></li>
+  </ol>
+
+  <h2 id="faq">よくある質問</h2>
+  <div class="faq">
+    <details><summary>Discord Botは無料で作れますか？</summary><p>はい。Discordへの登録も、discord.py や discord.js も無料です。お金がかかるのは、24時間動かす場所を借りるときと、AIのAPIなど有料のサービスにつなぐときです。</p></details>
+    <details><summary>スマホ（iPhone・Android）だけで作れますか？</summary><p>できなくはありませんが、おすすめしません。コードを書く場所と動かす場所を、どちらもネット上に用意する必要があり、エラーの原因も探しにくくなります。最初の1つはパソコンで作るのが近道です。できているBotを入れるだけなら、スマホでもできます。</p></details>
+    <details><summary>プログラミングができなくても作れますか？</summary><p>かんたんなBotなら、AIにコードを書いてもらえば作れます。ただし、止まったときに直すのは自分です。まずは案内を出すだけの小さなBotから始めてください。</p></details>
+    <details><summary>お知らせだけを自動で流したいときも、Botが必要ですか？</summary><p>いいえ。決まったチャンネルに流すだけなら、ウェブフックで足ります。チャンネルの設定の「連携サービス」から作れます。ウェブフックのURLは、トークンと同じように人に見せないでください。</p></details>
+    <details><summary>作ったBotを、ほかの人のサーバーにも入れられますか？</summary><p>入れられます。ただし、この記事のコードは、.env に書いた1つのサーバーだけにコマンドを登録します。広く配るなら、コマンドの登録方法を変え、プライバシーポリシーと問い合わせ先も用意しましょう。</p></details>
+  </div>
+
+  <p class="fine" style="margin-top:28px">2026年12月24日時点の情報です。コードは discord.py 2.7.1、discord.js 14.29.0、anthropic 2.25.0 で、コマンドの登録内容と返事の組み立てを確認しました。料金は変わることがあるので、各社のページで確かめてください。参考：<a href="https://docs.discord.com/developers/quick-start/getting-started" target="_blank" rel="noopener">Discord公式の始め方</a>／<a href="https://docs.discord.com/developers/change-log" target="_blank" rel="noopener">Discordの変更履歴</a>／<a href="https://discordpy.readthedocs.io/ja/latest/" target="_blank" rel="noopener">discord.pyの説明書</a>／<a href="https://discordjs.guide/" target="_blank" rel="noopener">discord.jsのガイド</a>／<a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Claude APIの料金</a></p>
 
   <div class="box">
     <h2>作るのも、動かし続けるのもお任せください</h2>
@@ -339,6 +533,15 @@ document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click
   navigator.clipboard.writeText(b.parentNode.querySelector('code').textContent).then(function(){b.textContent='コピーしました';},function(){b.textContent='選択してコピーしてください';});
   setTimeout(function(){b.textContent='コピー';},2000);
 });});
+document.querySelectorAll('[data-tabs]').forEach(function(w){
+  var t=[].slice.call(w.querySelectorAll('[role=tab]'));
+  function sel(b){t.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});}
+  t.forEach(function(b,i){
+    b.addEventListener('click',function(){sel(b);});
+    b.addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;var n=t[(i+(e.key==='ArrowRight'?1:t.length-1))%t.length];sel(n);n.focus();});
+  });
+  sel(t[0]);
+});
 </script>
 </body>
 </html>
