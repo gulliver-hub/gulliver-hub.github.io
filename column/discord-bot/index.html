@@ -25,7 +25,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=4">
 <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png?v=4">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="../../style.css?v=20261215a">
+<link rel="stylesheet" href="../../style.css?v=20261226a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,7 +34,7 @@
       "@type": "Article",
       "headline": "Discord Bot（ディスコードボット）の作り方【2026年版】無料の5ステップとPythonコード",
       "datePublished": "2026-12-15",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-26",
       "inLanguage": "ja",
       "image": "https://gulliver2021.com/images/ogp-2026.jpg",
       "mainEntityOfPage": "https://gulliver2021.com/column/discord-bot/",
@@ -99,25 +99,16 @@ code{font-family:Consolas,Menlo,"BIZ UDGothic",monospace}.article :is(p,li) code
 <main class="article">
   <p class="crumb"><a href="../../">ホーム</a> ＞ <a href="../">コラム</a> ＞ Discord Botの作り方</p>
   <h1>Discord Bot（ディスコードボット）の作り方【2026年版】</h1>
-  <p class="meta">2026年12月15日（12月24日更新） ／ 執筆：ガリバー（Discordコミュニティマネージャー）</p>
+  <p class="meta">2026年12月15日（12月26日更新） ／ 執筆：ガリバー（Discordコミュニティマネージャー）</p>
 
   <p>ディスコードのBot（ボット）は、<strong>①アプリを登録する → ②トークンをもらう → ③サーバーに入れる → ④コードを置く → ⑤動かす</strong>の5ステップで作れます。自分のパソコンで動かすだけなら<strong>無料</strong>です。</p>
   <p>この記事には、コピーして使えるコードを<strong>Python・JavaScript・AIと話すBot</strong>の3種類のせました。はじめての人は、上から順に進めてください。</p>
 
-  <figure class="fig">
-    <p class="fig-title">この記事で作るBot</p>
-    <div class="dc">
-      <p class="dc-cmd"><b>/event</b> と打つと…</p>
-      <div class="dc-msg">
-        <span class="dc-icon" aria-hidden="true">B</span>
-        <div>
-          <p class="dc-name">案内Bot <span>アプリ</span></p>
-          <div class="dc-card"><b>金曜の雑談会</b><p>21時から、ボイスチャンネルで話しましょう。</p><span class="dc-btn">参加する</span></div>
-        </div>
-      </div>
-      <p class="dc-eph">ありがとうございます。金曜の21時にお待ちしています！<small>押した人だけに見える返事</small></p>
-    </div>
-    <figcaption>図1：できあがりのイメージ。コマンド、カード、ボタン、本人だけへの返事が入っています</figcaption>
+  <figure class="fig-img">
+    <picture>
+      <source media="(max-width: 640px)" srcset="../../images/column/bot-1m.webp" width="1080" height="1350">
+      <img src="../../images/column/bot-1w.webp" width="1600" height="900" alt="この記事で作るDiscord Botの完成イメージ。/event と打つと、「金曜の雑談会、21時から話しましょう」というカードと、「参加する」ボタンをBotが返す。" loading="lazy" decoding="async">
+    </picture>
   </figure>
 
   <ol class="toc">
@@ -135,28 +126,22 @@ code{font-family:Consolas,Menlo,"BIZ UDGothic",monospace}.article :is(p,li) code
 
   <h2 id="need">どの作り方が合う？</h2>
   <p>Botは、作ったあとも世話が続きます。先に、作らずに済む方法がないかを見ましょう。</p>
-  <div class="tbl"><table>
-    <thead><tr><th>やりたいこと</th><th>向いている方法</th></tr></thead>
-    <tbody>
-      <tr><td>荒らし対策、予約投稿、SNSの通知</td><td><b>できているBot</b>を入れる（<a href="#invite">入れ方</a>／<a href="../gdots/">GDotsの例</a>）</td></tr>
-      <tr><td>決まったお知らせを流すだけ</td><td><b>ウェブフック</b>を使う（Discordの標準機能。コードなしで作れます）</td></tr>
-      <tr><td>フォームや表計算とつなぐ</td><td><b>ノーコード</b>でつなぐ（<a href="../make-automation/">Makeの使い方</a>）</td></tr>
-      <tr><td>自分のサーバーだけの動きがほしい</td><td><b>自作</b>する（このまま下へ）</td></tr>
-      <tr><td>自作したいが、コードは書けない</td><td><b>AIに書いてもらう</b>（<a href="#ai">頼み方の見本</a>）</td></tr>
-    </tbody>
-  </table></div>
+  <figure class="fig-img">
+    <picture>
+      <source media="(max-width: 640px)" srcset="../../images/column/bot-3m.webp" width="1080" height="1350">
+      <img src="../../images/column/bot-3w.webp" width="1600" height="900" alt="作る前の選び方。荒らし対策・予約投稿・通知なら、できているBotを入れる。決まったお知らせを流すだけなら、ウェブフック。フォームや表とつなぐなら、Make。自分だけの動きがほしいなら、自作する。コードは書けないが自作したいなら、AIに頼む。" loading="lazy" decoding="async">
+    </picture>
+  </figure>
+  <p>くわしくは、<a href="#invite">できているBotの入れ方</a>（<a href="../gdots/">GDotsの例</a>）・<a href="../make-automation/">Makeの使い方</a>・<a href="#ai">AIへの頼み方</a>へ。ウェブフックは、コードなしで使えるDiscordの標準機能です。</p>
   <p><b>PythonとJavaScript、どちらにする？</b>　迷ったらPythonで大丈夫です。作れるものはほぼ同じで、Discord専用の道具（discord.py と discord.js）がそれぞれにあります。</p>
 
   <h2 id="steps">登録からサーバーに入れるまで（ステップ1〜3）</h2>
   <p>ここまでは、どの言語でも同じです。パソコンのブラウザで<a href="https://discord.com/developers/applications" target="_blank" rel="noopener">Discordの開発者ポータル</a>を開きます。</p>
-  <figure class="fig">
-    <p class="fig-title">押すのはこの3か所</p>
-    <div class="dp">
-      <div class="dp-p"><p class="dp-h"><i>1</i>アプリケーション</p><span class="dp-b">新しいアプリケーション</span><p class="dp-n">名前を付けて作成</p></div>
-      <div class="dp-p"><p class="dp-h"><i>2</i>Bot</p><span class="dp-b">トークンをリセット</span><p class="dp-n">出てきた文字を控える</p></div>
-      <div class="dp-p"><p class="dp-h"><i>3</i>インストール</p><span class="dp-t">bot</span><span class="dp-t">applications.commands</span><p class="dp-n">「ギルドのインストール」のスコープに2つ入れる</p></div>
-    </div>
-    <figcaption>図2：開発者ポータルの画面のイメージ（2026年12月24日の日本語表示）</figcaption>
+  <figure class="fig-img">
+    <picture>
+      <source media="(max-width: 640px)" srcset="../../images/column/bot-2m.webp" width="1080" height="1350">
+      <img src="../../images/column/bot-2w.webp" width="1600" height="900" alt="Discordの開発者ポータルで押す3か所。1 アプリケーション：「新しいアプリケーション」を押して名前を付ける。2 Bot：「トークンをリセット」を押し、出てきた文字を控える。3 インストール：bot と applications.commands の2つを入れる。" loading="lazy" decoding="async">
+    </picture>
   </figure>
   <ol class="perm-list mk">
     <li><b>アプリを登録する</b><span class="risk">「新しいアプリケーション（New Application）」を押し、名前を付けて作ります。これがBotの本体になります。</span></li>
@@ -308,17 +293,11 @@ node --env-file=.env index.mjs</code></pre></div>
 
   <h2 id="ai-bot">AIと話すBotの作り方</h2>
   <p>質問するとAIが答えるBotは、<strong>Discordの命令を、AIの会社の窓口（API）につなぐ</strong>と作れます。</p>
-  <figure class="fig">
-    <div class="autoflow">
-      <div class="node accent"><span><b>/ask</b><br><small>メンバーが質問</small></span></div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="node"><span><b>あなたのBot</b><br><small>回数を制限</small></span></div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="node"><span><b>AIのAPI</b><br><small>使った分だけ有料</small></span></div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="node accent"><span><b>答えを返す</b><br><small>Discordに表示</small></span></div>
-    </div>
-    <figcaption>図3：Botは取りつぎ役。AIの料金は、Botを作った人にかかります</figcaption>
+  <figure class="fig-img">
+    <picture>
+      <source media="(max-width: 640px)" srcset="../../images/column/bot-4m.webp" width="1080" height="1350">
+      <img src="../../images/column/bot-4w.webp" width="1600" height="900" alt="AIと話すBotのしくみ。1 メンバーが /ask と質問する。2 Botが受けて、使いすぎないよう回数を制限する。3 AIが考える。使った分だけお金がかかる。4 答えをDiscordに表示する。AIの料金は、Botを作った人にかかる。" loading="lazy" decoding="async">
+    </picture>
   </figure>
   <p>ここでは、AnthropicのAI「Claude」を使います。<a href="https://platform.claude.com/" target="_blank" rel="noopener">開発者向けの管理画面</a>でAPIキーを作り、さきほどの <code>.env</code> に1行足します。</p>
   <div class="code"><button type="button" class="copy">コピー</button><pre><code>ANTHROPIC_API_KEY=ここにAPIキー</code></pre></div>
@@ -427,14 +406,16 @@ py ai_bot.py</code></pre></div>
 
   <h2 id="host">24時間動かす場所と費用</h2>
   <p>自分のパソコンで動かしたBotは、電源を切ると止まります。動かし続けるには、置き場所が必要です。</p>
-  <div class="tbl"><table>
-    <thead><tr><th>置き場所</th><th>費用の目安</th><th>向いている人</th></tr></thead>
-    <tbody>
-      <tr><td><b>自分のパソコン</b></td><td>0円（電気代だけ）</td><td>まず試したい。使うときだけ動けばよい</td></tr>
-      <tr><td><b>国内のVPS</b><br>例：<a href="https://vps.xserver.ne.jp/" target="_blank" rel="noopener">XServer VPS</a> 2GB</td><td>月1,980円（1か月契約）<br>月1,265円（3年契約・一括前払い）</td><td>円で払い、日本語で問い合わせたい</td></tr>
-      <tr><td><b>海外の預けるだけ型</b><br>例：<a href="https://fly.io/docs/about/pricing/" target="_blank" rel="noopener">Fly.io</a>、<a href="https://render.com/pricing" target="_blank" rel="noopener">Render</a></td><td>月2ドルほど〜（Fly.io）<br>月7ドル〜（Render）</td><td>英語の画面とドル払いで困らない</td></tr>
-    </tbody>
-  </table></div>
+  <figure class="fig-img">
+    <picture>
+      <source media="(max-width: 640px)" srcset="../../images/column/bot-5m.webp" width="1080" height="1350">
+      <img src="../../images/column/bot-5w.webp" width="1600" height="900" alt="Botを24時間動かす場所。自分のパソコン：電気代だけで、電源を入れている間だけ動く。まず試したい人向け。国内のVPS：月2,000円前後で24時間動く。日本語で相談したい人向け。海外の預ける型：月2〜7ドルほどからで24時間動く。英語とドル払いで困らない人向け。" loading="lazy" decoding="async">
+    </picture>
+  </figure>
+  <ul>
+    <li><strong>国内のVPS</strong>：<a href="https://vps.xserver.ne.jp/" target="_blank" rel="noopener">XServer VPS</a>（2GB）は月1,980円（1か月契約）、月1,265円（3年契約・一括前払い）</li>
+    <li><strong>海外の預ける型</strong>：<a href="https://fly.io/docs/about/pricing/" target="_blank" rel="noopener">Fly.io</a>は月2ドルほど〜、<a href="https://render.com/pricing" target="_blank" rel="noopener">Render</a>は月7ドル〜</li>
+  </ul>
   <p class="fine">VPSは、ネット上に借りる自分専用の小さなコンピューターです。Renderの無料のWebサービスは、15分アクセスがないと眠るため、今回のBotには向きません。</p>
   <p>2026年は、サーバー会社への不正アクセスや大きな障害、新規受付の停止が続きました。<strong>申し込む前に次の4つ</strong>を見てください。</p>
   <ul class="tips-list">
@@ -467,12 +448,12 @@ sudo journalctl -u mybot -f</code></pre></div>
 
   <h2 id="invite">できているBotの入れ方</h2>
   <p>人が作ったBotをサーバーに入れるだけなら、コードはいりません。必要なのは、そのサーバーの<strong>「サーバー管理」の権限</strong>です。</p>
-  <ol class="perm-list mk">
-    <li><b>公式サイトから「追加」を押す</b><span class="risk">検索で出たリンクやDMで届いたリンクではなく、Botの公式サイトから開きます。偽物のBotを避けるためです。</span></li>
-    <li><b>入れるサーバーを選ぶ</b><span class="risk">サーバーが出てこないときは、「サーバー管理」の権限がありません。</span></li>
-    <li><b>求められる権限を見てから、許可する</b><span class="risk">「管理者」を求めるBotには注意。使う機能に合わない権限は、チェックを外せます。</span></li>
-    <li><b>Botのロールの位置を確かめる</b><span class="risk">ロールを付けるBotは、付けたいロールより上に置きます。高すぎる位置には置きません。</span></li>
-  </ol>
+  <figure class="fig-img">
+    <picture>
+      <source media="(max-width: 640px)" srcset="../../images/column/bot-6m.webp" width="1080" height="1350">
+      <img src="../../images/column/bot-6w.webp" width="1600" height="900" alt="できているBotの入れ方。1 Botの公式サイトから「追加」を押す。検索やDMのリンクは避ける。2 入れるサーバーを選ぶ。「サーバー管理」の権限が必要。3 求められる権限を見る。「管理者」を求めるBotには注意。4 ロールの位置を、配りたいロールより少し上にする。" loading="lazy" decoding="async">
+    </picture>
+  </figure>
 
   <h2 id="changes">古い記事と変わったところ</h2>
   <p>Botの作り方は、数年前の記事のままだと動かないことがあります。特に次の5つに気をつけてください。</p>
