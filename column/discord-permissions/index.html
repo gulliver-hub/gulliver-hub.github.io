@@ -25,7 +25,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=4">
 <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png?v=4">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="../../style.css?v=20261215a">
+<link rel="stylesheet" href="../../style.css?v=20261226a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,7 +34,7 @@
       "@type": "Article",
       "headline": "Discordの危ない権限設定7選｜乗っ取り・荒らしの被害を広げないチェック方法",
       "datePublished": "2026-11-15",
-      "dateModified": "2026-11-15",
+      "dateModified": "2026-12-26",
       "inLanguage": "ja",
       "image": "https://gulliver2021.com/images/ogp-2026.jpg",
       "mainEntityOfPage": "https://gulliver2021.com/column/discord-permissions/",
@@ -73,23 +73,27 @@
 
 <main class="article">
   <p class="crumb"><a href="../../">ホーム</a> ＞ <a href="../">コラム</a> ＞ Discordの危ない権限設定7選</p>
-  <h1>Discordの危ない権限設定7選<br>乗っ取り・荒らしの被害を広げないチェック方法</h1>
-  <p class="meta">2026年11月15日 ／ 執筆：ガリバー（Discordコミュニティマネージャー）</p>
+  <h1>Discordの危ない権限設定7選<br>乗っ取り・荒らしの被害を広げない<span style="white-space:nowrap">チェック方法</span></h1>
+  <p class="meta">2026年11月15日（12月26日更新） ／ 執筆：ガリバー（Discordコミュニティマネージャー）</p>
 
   <p>運営メンバーのアカウントが乗っ取られたり、荒らしが入ってきたりしたとき、被害の大きさを決めるのは<strong>「その人やBotに、どこまでの権限があったか」</strong>です。50以上のサーバーを運営してきた中で、特に見直してほしい設定を7つにまとめました。</p>
 
-  <figure class="fig">
-    <div class="autoflow">
-      <div class="node"><span><b>乗っ取り・荒らし</b><br><small>きっかけ</small></span></div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="node warn"><span><b>強すぎる権限</b><br><small>被害が広がる</small></span></div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="node"><span>チャンネル削除・<br>一斉メンション・詐欺投稿</span></div>
-    </div>
-    <figcaption>権限を必要な分だけにしておけば、万一のときも被害を小さく抑えられます</figcaption>
+  <figure class="fig-img">
+    <picture>
+      <source media="(max-width: 640px)" srcset="../../images/column/permissions-1m.webp" width="1080" height="1350">
+      <img src="../../images/column/permissions-1w.webp" width="1600" height="900" alt="運営の1人が乗っ取られたときの被害は、権限で決まる。権限が強すぎると、サーバー全体を壊される。必要な分だけなら、被害を一部におさえられる。" loading="lazy" decoding="async">
+    </picture>
   </figure>
 
   <h2>見直してほしい権限設定7選</h2>
+  <figure class="fig-img">
+    <picture>
+      <source media="(max-width: 640px)" srcset="../../images/column/permissions-2m.webp" width="1080" height="1350">
+      <img src="../../images/column/permissions-2w.webp" width="1600" height="900" alt="危ない権限の7つ。1 管理者を配りすぎると、すべてを操作される。2 @everyone に強い権限があると、荒らしにも渡る。3 全員へのメンションを許すと、詐欺リンクが全員に届く。4 ウェブフックの管理は、公式のふりに使われる。5 ロールやチャンネルの管理は、サーバーの形を壊される。6 Botの権限が強く位置も高いと、運営と同じ被害が出る。7 二段階認証と認証レベルがオフだと、守りが弱い。" loading="lazy" decoding="async">
+    </picture>
+    <figcaption style="margin-top:8px;font-size:13px;color:var(--muted)">画面はイメージです。</figcaption>
+  </figure>
+  <p>1つずつ、なぜ危ないかと、どう直すかを見ていきましょう。</p>
   <ol class="perm-list">
     <li><b>「管理者」を配りすぎている</b><span class="risk">乗っ取られると、サーバーのすべてを操作されます。</span><span class="fix">オーナーと少数の責任者だけに。モデレーターには必要な権限だけを付ける</span></li>
     <li><b>@everyone に強い権限が付いている</b><span class="risk">参加したばかりの人や荒らしにも、その権限が渡ります。</span><span class="fix">@everyone は「見る・話す」程度にとどめる</span></li>
@@ -101,12 +105,13 @@
   </ol>
 
   <h2>手作業で確認するときのポイント</h2>
-  <ul class="tips-list">
-    <li><b>ロールを1つずつ開く</b>サーバー設定 → ロールで、強い権限が付いていないか確認</li>
-    <li><b>チャンネルの上書き設定も見る</b>チャンネルごとの設定で、権限が足されていることがあります</li>
-    <li><b>ロールの並び順を見る</b>上にあるロールほど強いので、Botや一般向けロールの位置に注意</li>
-    <li><b>定期的に見直す</b>運営メンバーの交代やBotの追加のたびに確認</li>
-  </ul>
+  <p><strong>ロール</strong>は「サーバー設定」→「ロール」で、1つずつ開いて見ます。<strong>チャンネル</strong>は、チャンネルごとの設定で権限が足されていることがあります。</p>
+  <figure class="fig-img">
+    <picture>
+      <source media="(max-width: 640px)" srcset="../../images/column/permissions-3m.webp" width="1080" height="1350">
+      <img src="../../images/column/permissions-3w.webp" width="1600" height="900" alt="手で確かめる順番。1 ロールを開き、強い権限が付いていないか見る。2 チャンネルごとの設定で、権限が足されていないか見る。3 並び順を見て、Botのロールが高すぎないか確かめる。4 運営メンバーの交代やBotの追加のたびに、また見直す。" loading="lazy" decoding="async">
+    </picture>
+  </figure>
   <p>ロールやチャンネルが多いサーバーでは、すべてを手で確認するのは大変です。見落としが一番起きやすいのが、チャンネルごとの上書き設定です。</p>
 
   <aside class="gdots-box" aria-label="GDots のご案内">
