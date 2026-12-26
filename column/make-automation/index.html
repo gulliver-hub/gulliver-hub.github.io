@@ -25,7 +25,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=4">
 <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png?v=4">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="../../style.css?v=20261215a">
+<link rel="stylesheet" href="../../style.css?v=20261226a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,7 +34,7 @@
       "@type": "Article",
       "headline": "Makeを使ってあらゆるサービスと連携、自動化。Discord運営をノーコードで楽にする方法",
       "datePublished": "2026-11-07",
-      "dateModified": "2026-11-07",
+      "dateModified": "2026-12-26",
       "inLanguage": "ja",
       "image": "https://gulliver2021.com/images/ogp-2026.jpg",
       "mainEntityOfPage": "https://gulliver2021.com/column/make-automation/",
@@ -74,7 +74,7 @@
 <main class="article">
   <p class="crumb"><a href="../../">ホーム</a> ＞ <a href="../">コラム</a> ＞ Makeで連携・自動化</p>
   <h1>Makeを使ってあらゆるサービスと連携、自動化。</h1>
-  <p class="meta">2026年11月7日 ／ 執筆：ガリバー（Discordコミュニティマネージャー）</p>
+  <p class="meta">2026年11月7日（12月26日更新） ／ 執筆：ガリバー（Discordコミュニティマネージャー）</p>
 
   <p>お知らせの投稿、新メンバーの記録、フォームの通知……。Discordの運営には、毎日の「ちょっとした手作業」がたくさんあります。ノーコードの自動化ツール<strong>「Make（メイク）」</strong>を使えば、Discordとほかのサービスをつないで、これらを自動で動かせます。プログラミングは不要です。</p>
 
@@ -88,23 +88,11 @@
   <h2 id="what">Makeとは</h2>
   <p>Makeは、さまざまなWebサービスをブロックのようにつないで、作業を自動化できるツールです。「〇〇が起きたら、△△をする」という流れ（シナリオ）を、画面上で線をつなぐだけで作れます。</p>
 
-  <figure class="fig">
-    <p class="fig-title">Makeのシナリオの基本</p>
-    <div class="autoflow">
-      <div class="node"><span><b>トリガー</b><br><small>きっかけ</small></span></div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="node"><span><b>処理</b><br><small>加工・条件分岐</small></span></div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="node accent"><span><b>アクション</b><br><small>実行</small></span></div>
-    </div>
-    <div class="autoflow">
-      <div class="node"><span>YouTubeに<br>新しい動画</span></div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="node"><span>タイトルとURLで<br>文章を作る</span></div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="node accent"><span>Discordの<br>お知らせに投稿</span></div>
-    </div>
-    <figcaption>図1：上が仕組み、下が実際の例。一度作れば、あとは自動で動き続けます</figcaption>
+  <figure class="fig-img">
+    <picture>
+      <source media="(max-width: 640px)" srcset="../../images/column/make-1m.webp" width="1080" height="1350">
+      <img src="../../images/column/make-1w.webp" width="1600" height="900" alt="Makeのしくみ。きっかけ、加工する、実行する、の順につなぐ。たとえば、YouTubeに新しい動画が出たら、お知らせの文を作り、Discordに投稿する。一度つなげば、あとは自動で動く。" loading="lazy" decoding="async">
+    </picture>
   </figure>
 
   <ul class="feature-chips" aria-label="Makeの特長">
@@ -115,45 +103,23 @@
   </ul>
 
   <h2 id="recipes">Discordで使える自動化レシピ6選</h2>
-  <div class="recipes">
-    <div class="recipe">
-      <h3>新メンバーを記録・歓迎</h3>
-      <p class="mini"><span>Discordに参加</span>→<span>スプレッドシート</span>＋<span>歓迎メッセージ</span></p>
-    </div>
-    <div class="recipe">
-      <h3>新着コンテンツを自動告知</h3>
-      <p class="mini"><span>YouTube・ブログ更新</span>→<span>お知らせチャンネル</span></p>
-    </div>
-    <div class="recipe">
-      <h3>フォームの回答を運営に通知</h3>
-      <p class="mini"><span>Googleフォーム</span>→<span>運営チャンネル</span></p>
-    </div>
-    <div class="recipe">
-      <h3>イベントをまとめて登録</h3>
-      <p class="mini"><span>Googleカレンダー</span>→<span>Discordイベント</span></p>
-    </div>
-    <div class="recipe">
-      <h3>申し込みでロールを付与</h3>
-      <p class="mini"><span>決済・申し込み</span>→<span>ロール付与</span></p>
-    </div>
-    <div class="recipe">
-      <h3>AIで要約・翻訳</h3>
-      <p class="mini"><span>チャンネルの投稿</span>→<span>AI</span>→<span>要約を投稿・保存</span></p>
-    </div>
-  </div>
+  <figure class="fig-img">
+    <picture>
+      <source media="(max-width: 640px)" srcset="../../images/column/make-2m.webp" width="1080" height="1350">
+      <img src="../../images/column/make-2w.webp" width="1600" height="900" alt="Discordで使える自動化の6つのレシピ。歓迎と記録：参加したら、あいさつとスプレッドシートへの記録。新着のお知らせ：YouTubeやブログの更新を自動で投稿。フォームの通知：Googleフォームの回答を運営の部屋に届ける。イベント登録：Googleカレンダーからまとめて作る。ロールの付与：申し込みをきっかけに付ける。AIで要約：チャンネルの投稿をまとめて保存する。" loading="lazy" decoding="async">
+    </picture>
+  </figure>
+  <p>Googleのスプレッドシート・フォーム・カレンダーや、YouTubeなどとつなげられます。</p>
   <p class="fine">有料会員のロール付与は、決済サービス「Apps」の連携機能でも行えます。くわしくは<a href="../community-monetization/#apps">コミュニティの収益化とAppsの連携</a>をご覧ください。</p>
 
   <h2 id="start">始め方5ステップ</h2>
-  <figure class="fig">
-    <ol class="steps5">
-      <li><b>1</b><h4>アカウント作成</h4><p>Makeに無料で登録</p></li>
-      <li><b>2</b><h4>シナリオ作成</h4><p>トリガーとアクションを並べる</p></li>
-      <li><b>3</b><h4>Discordを接続</h4><p>Botかウェブフックでつなぐ</p></li>
-      <li class="long"><b>4</b><h4>テスト実行</h4><p>テスト用チャンネルで動きを確認</p></li>
-      <li><b>5</b><h4>自動実行をオン</h4><p>実行の間隔を決めて公開</p></li>
-    </ol>
-    <figcaption>図2：テストは本番のチャンネルではなく、運営だけが見られるチャンネルで行うのがおすすめです</figcaption>
+  <figure class="fig-img">
+    <picture>
+      <source media="(max-width: 640px)" srcset="../../images/column/make-3m.webp" width="1080" height="1350">
+      <img src="../../images/column/make-3w.webp" width="1600" height="900" alt="Makeの始め方5ステップ。1 無料プランで登録する。2 きっかけと動きを並べて流れを作る。3 DiscordとBotかウェブフックでつなぐ。4 運営だけの部屋でテストする。5 動かす間隔を決めて自動にする。" loading="lazy" decoding="async">
+    </picture>
   </figure>
+  <p>無料プランは月1,000クレジットまでで、同時に動かせる流れは2つ、間隔は最短15分です。</p>
 
   <h2 id="tips">うまく使うコツ</h2>
   <ul class="tips-list">
@@ -174,7 +140,7 @@
       </a>
     </div>
   </div>
-  <p class="fine" style="margin-top:20px">※Makeの料金・機能は2026年11月時点の情報です。最新は<a href="https://www.make.com/" target="_blank" rel="noopener">Make公式サイト</a>でご確認ください。</p>
+  <p class="fine" style="margin-top:20px">※Makeの料金・機能は2026年12月26日に確認した情報です。最新は<a href="https://www.make.com/" target="_blank" rel="noopener">Make公式サイト</a>でご確認ください。</p>
   <p style="margin-top:20px">関連記事：<a href="../discord-bot/">Discord Botの作り方</a>／<a href="../discord-community/">Discordコミュニティの作り方と運営のコツ</a></p>
 </main>
 
