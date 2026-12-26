@@ -138,6 +138,8 @@ footer a { color: var(--muted); }
 .article .box .btn { margin-top: 8px; }
 
 /* article figures */
+.fig-img { margin: 24px 0; }
+.fig-img img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; }
 .fig { margin: 24px 0; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--card2); }
 .fig figcaption { margin-top: 14px; font-size: 13px; color: var(--muted); text-align: center; }
 .autoflow { display: flex; align-items: stretch; gap: 6px; }

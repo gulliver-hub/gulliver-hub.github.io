@@ -25,7 +25,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=4">
 <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png?v=4">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="../../style.css?v=20261215a">
+<link rel="stylesheet" href="../../style.css?v=20261226a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,7 +34,7 @@
       "@type": "Article",
       "headline": "Discordサーバーの乗っ取り対策｜管理者がやるべき設定と習慣",
       "datePublished": "2026-11-07",
-      "dateModified": "2026-11-07",
+      "dateModified": "2026-12-26",
       "inLanguage": "ja",
       "image": "https://gulliver2021.com/images/ogp-2026.jpg",
       "mainEntityOfPage": "https://gulliver2021.com/column/discord-security/",
@@ -74,7 +74,7 @@
 <main class="article">
   <p class="crumb"><a href="../../">ホーム</a> ＞ <a href="../">コラム</a> ＞ Discordサーバーの乗っ取り対策</p>
   <h1>Discordサーバーの乗っ取り対策｜管理者がやるべき設定と習慣</h1>
-  <p class="meta">2026年11月7日 ／ 執筆：ガリバー（Discordコミュニティマネージャー）</p>
+  <p class="meta">2026年11月7日（12月26日更新） ／ 執筆：ガリバー（Discordコミュニティマネージャー）</p>
 
   <p>Discordでは、管理者やモデレーターのアカウントが乗っ取られると、チャンネルの削除、メンバーの一斉追放、詐欺リンクの一斉送信などで<strong>サーバーが一瞬で壊されてしまう</strong>ことがあります。</p>
   <p>長い時間をかけて育てたコミュニティを守るために、運営者が今日からできる対策をまとめました。</p>
@@ -87,8 +87,14 @@
   </ol>
 
   <h2 id="account">1. 自分のアカウントを守る</h2>
+  <figure class="fig-img">
+    <picture>
+      <source media="(max-width: 640px)" srcset="../../images/column/security-1m.webp" width="1080" height="1350">
+      <img src="../../images/column/security-1w.webp" width="1600" height="900" alt="アカウントの守りは3つ重ねる。1 二段階認証：パスワードが流出しても、もう1つの確認で止める。2 セキュリティキー：偽のログイン画面にだまされにくい。3 専用のパスワード：長く、ほかのサービスと別にする。" loading="lazy" decoding="async">
+    </picture>
+  </figure>
   <h3>二段階認証を必ずオンにする</h3>
-  <p>パスワードだけでは、流出したときに防げません。Discordの「マイアカウント」から二段階認証を設定しましょう。認証アプリを使う方法が基本です。</p>
+  <p>Discordの「マイアカウント」から二段階認証を設定しましょう。認証アプリを使う方法が基本です。</p>
   <h3>セキュリティキーやパスキーを使う</h3>
   <p>より強く守りたい場合は、セキュリティキー（物理的な鍵）やパスキーの登録がおすすめです。偽のログイン画面にだまされても、鍵がなければログインされにくくなります。</p>
   <h3>パスワードを使い回さない</h3>
@@ -106,22 +112,23 @@
   <p>Botを自分で作るときは、トークン（Botの鍵）の扱いに注意が必要です。安全な作り方は、<a href="../discord-bot/">Discord Botの作り方</a>で説明しています。</p>
 
   <h2 id="scam">3. よくある乗っ取りの手口</h2>
-  <ul>
-    <li><strong>QRコードでのログイン詐欺</strong>：「認証のためにスキャンして」とQRコードを読ませ、アカウントにログインする手口</li>
-    <li><strong>偽のプレゼント・Nitroのリンク</strong>：本物そっくりのログイン画面に誘導して、パスワードを盗む手口</li>
-    <li><strong>「誤って通報してしまった」詐欺</strong>：知り合いを装って連絡し、偽のサポート担当につないで情報を聞き出す手口</li>
-    <li><strong>ファイルやツールの実行</strong>：「ゲームを試して」などと言ってファイルを実行させ、ログイン情報を盗む手口</li>
-  </ul>
+  <p>QRコードでのログイン詐欺、偽のNitroのプレゼント、「誤って通報してしまった」詐欺、ファイルを実行させる手口がよくあります。</p>
+  <figure class="fig-img">
+    <picture>
+      <source media="(max-width: 640px)" srcset="../../images/column/security-2m.webp" width="1080" height="1350">
+      <img src="../../images/column/security-2w.webp" width="1600" height="900" alt="よくある乗っ取りの手口。「認証のために、このQRをスキャンして」はアカウントに入られる。「Nitroをプレゼント、ここからログイン」は偽の画面でパスワードを盗む。「まちがえて、あなたを通報しちゃった」は偽のサポートへつなぐ。「作ったゲームを試してほしいな」はファイルで情報を盗む。" loading="lazy" decoding="async">
+    </picture>
+  </figure>
   <p>知り合いからのメッセージでも、その人のアカウント自体が乗っ取られていることがあります。いつもと違う誘いには、別の方法で本人に確認しましょう。</p>
 
   <h2 id="hacked">4. 乗っ取られたときの対処</h2>
-  <ol>
-    <li>ログインできるうちに、すぐにパスワードを変更する（すべての端末からログアウトされます）</li>
-    <li>二段階認証を設定し直し、不審なアプリ連携を解除する</li>
-    <li>ほかの運営メンバーに連絡し、乗っ取られたアカウントのロールを外してもらう</li>
-    <li>監査ログで被害を確認し、メンバーへ注意を呼びかける</li>
-    <li>ログインできない場合は、Discordのサポートに連絡する</li>
-  </ol>
+  <p>ログインできるうちに、すぐパスワードを変えます。変えると、すべての端末からログアウトされます。そのあと二段階認証も設定し直しましょう。</p>
+  <figure class="fig-img">
+    <picture>
+      <source media="(max-width: 640px)" srcset="../../images/column/security-3m.webp" width="1080" height="1350">
+      <img src="../../images/column/security-3w.webp" width="1600" height="900" alt="乗っ取られたときの順番。1 すぐにパスワードを変更する。2 不審なアプリ連携を解除する。3 ほかの運営メンバーに知らせ、ロールを外してもらう。4 監査ログで被害を確認する。5 メンバーに注意を呼びかける。ログインできないときは、Discordのサポートへ連絡する。" loading="lazy" decoding="async">
+    </picture>
+  </figure>
   <p>いざというときに慌てないよう、運営メンバーの間で「乗っ取りが起きたら誰が何をするか」を決めておくと安心です。</p>
 
   <aside class="gdots-box" aria-label="GDots のご案内">
