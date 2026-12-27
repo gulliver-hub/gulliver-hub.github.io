@@ -13,7 +13,7 @@
 <script src="../../track.js?v=6" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Discord Bot（ディスコードボット）の作り方【2026年版】無料の5ステップとPythonコード｜ガリバー</title>
-<meta name="description" content="ディスコードのBot（ボット）の作り方を、初めての人向けに図とコードで解説。登録からサーバーへの入れ方、コピーして使えるPython・JavaScriptのコード、AIと話すBot、24時間動かす場所と費用まで。2026年12月の仕様に対応。">
+<meta name="description" content="ディスコードのBot（ボット）の作り方を、初めての人向けに図とコードで解説。登録からサーバーへの入れ方、コピーして使えるPython・JavaScriptのコード、AIと話すBot、VPS・API・AIなど作ったあとにかかるお金まで。2026年12月の仕様に対応。">
 <link rel="canonical" href="https://gulliver2021.com/column/discord-bot/">
 <meta property="og:title" content="Discord Bot（ディスコードボット）の作り方【2026年版】無料の5ステップとPythonコード">
 <meta property="og:type" content="article">
@@ -34,7 +34,7 @@
       "@type": "Article",
       "headline": "Discord Bot（ディスコードボット）の作り方【2026年版】無料の5ステップとPythonコード",
       "datePublished": "2026-12-15",
-      "dateModified": "2026-12-26",
+      "dateModified": "2026-12-27",
       "inLanguage": "ja",
       "image": "https://gulliver2021.com/images/ogp-2026.jpg",
       "mainEntityOfPage": "https://gulliver2021.com/column/discord-bot/",
@@ -99,9 +99,9 @@ code{font-family:Consolas,Menlo,"BIZ UDGothic",monospace}.article :is(p,li) code
 <main class="article">
   <p class="crumb"><a href="../../">ホーム</a> ＞ <a href="../">コラム</a> ＞ Discord Botの作り方</p>
   <h1>Discord Bot（ディスコードボット）の作り方【2026年版】</h1>
-  <p class="meta">2026年12月15日（12月26日更新） ／ 執筆：ガリバー（Discordコミュニティマネージャー）</p>
+  <p class="meta">2026年12月15日（12月27日更新） ／ 執筆：ガリバー（Discordコミュニティマネージャー）</p>
 
-  <p>ディスコードのBot（ボット）は、<strong>①アプリを登録する → ②トークンをもらう → ③サーバーに入れる → ④コードを置く → ⑤動かす</strong>の5ステップで作れます。自分のパソコンで動かすだけなら<strong>無料</strong>です。</p>
+  <p>ディスコードのBot（ボット）は、<strong>①アプリを登録する → ②トークンをもらう → ③サーバーに入れる → ④コードを置く → ⑤動かす</strong>の5ステップで作れます。自分のパソコンで動かすだけなら<strong>無料</strong>です。ただし、24時間動かすなら<a href="#cost">毎月のお金</a>がかかります。</p>
   <p>この記事には、コピーして使えるコードを<strong>Python・JavaScript・AIと話すBot</strong>の3種類のせました。はじめての人は、上から順に進めてください。</p>
 
   <figure class="fig-img">
@@ -113,11 +113,12 @@ code{font-family:Consolas,Menlo,"BIZ UDGothic",monospace}.article :is(p,li) code
 
   <ol class="toc">
     <li><a href="#need">どの作り方が合う？</a></li>
+    <li><a href="#cost">作ったあとにかかるお金</a></li>
     <li><a href="#steps">登録からサーバーに入れるまで</a></li>
     <li><a href="#code">コードを置いて動かす（Python・JavaScript）</a></li>
     <li><a href="#ai-bot">AIと話すBotの作り方</a></li>
     <li><a href="#ai">AIにコードを書いてもらうコツ</a></li>
-    <li><a href="#host">24時間動かす場所と費用</a></li>
+    <li><a href="#host">24時間動かす場所の選び方</a></li>
     <li><a href="#invite">できているBotの入れ方</a></li>
     <li><a href="#changes">古い記事と変わったところ</a></li>
     <li><a href="#trouble">動かないとき</a></li>
@@ -134,6 +135,50 @@ code{font-family:Consolas,Menlo,"BIZ UDGothic",monospace}.article :is(p,li) code
   </figure>
   <p>くわしくは、<a href="#invite">できているBotの入れ方</a>（<a href="../gdots/">GDotsの例</a>）・<a href="../make-automation/">Makeの使い方</a>・<a href="#ai">AIへの頼み方</a>へ。ウェブフックは、コードなしで使えるDiscordの標準機能です。</p>
   <p><b>PythonとJavaScript、どちらにする？</b>　迷ったらPythonで大丈夫です。作れるものはほぼ同じで、Discord専用の道具（discord.py と discord.js）がそれぞれにあります。</p>
+
+  <h2 id="cost">作るのは無料、動かし続けるのにお金がかかる</h2>
+  <p>「Botは無料で作れる」は本当です。ただ、<strong>みんなが毎日使えるように動かし続ける</strong>となると、話が変わります。作り始める前に、次の4つを知っておいてください。</p>
+  <figure class="fig-img">
+    <picture>
+      <source media="(max-width: 640px)" srcset="../../images/column/bot-7m.webp" width="1080" height="1350">
+      <img src="../../images/column/bot-7w.webp" width="1600" height="900" alt="Botにかかるお金。動かす場所：24時間動かすなら月900円ほどから。つなぐ先のAPI：XやAIは使った分だけ。AIに作ってもらう：AIの利用料が月20ドルほどから。世話をする時間：止まったときに直すのは自分。自分のパソコンで試すだけなら、0円で始められる。" loading="lazy" decoding="async">
+    </picture>
+  </figure>
+
+  <h3>① 動かす場所：サーバーを借りる</h3>
+  <p>Botは、プログラムが動いている間だけ返事をします。自分のパソコンで動かすと、<b>電源を切ったりスリープしたりした時点でBotも止まります</b>。24時間動かすなら、VPS（ネット上に借りる小さなコンピューター）などが必要で、小さなBotでも<b>月900円ほどから</b>かかります。くわしくは<a href="#host">動かす場所の選び方</a>へ。</p>
+
+  <h3>② つなぐ先のAPI：使った分だけ請求される</h3>
+  <p>API（エーピーアイ）は、ほかのサービスの機能をプログラムから使うための窓口です。DiscordのAPIは無料ですが、<b>つなぐ先によっては有料</b>です。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>つなぐ先</th><th>かかるお金</th></tr></thead>
+    <tbody>
+      <tr><td>X（旧Twitter）</td><td>ポストを1件読むごとに0.005ドル。1日100件なら<b>月15ドルほど</b>。投稿は1件0.015ドル、リンク付きは0.2ドル</td></tr>
+      <tr><td>AI（ClaudeのAPI）</td><td>読み書きした文字の量で決まる。1,000回答えると、<b>約0.5ドル（安いAI）〜19ドル（賢いAI）</b></td></tr>
+      <tr><td>YouTube・Twitch</td><td>お金より<b>回数の上限</b>に注意。YouTubeは、1日に使える量が決まっている</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fine">AIは、1回の質問が700トークン、答えが800トークン（文字の量の単位）として計算しました。安いAIは <code>claude-haiku-5-5</code>、賢いAIは <code>claude-opus-5-6</code> です。</p>
+  <p>こわいのは、<b>使われるほど増える</b>ことです。メンバーが増えたり、だれかが連打したりすると、請求も増えます。XもClaudeも、管理画面で上限の金額を決められます。公開する前に、必ず設定してください。</p>
+
+  <h3>③ AIに作ってもらうなら：AIの利用料</h3>
+  <p>コードを書けなくても、AIに頼めばBotは作れます。ただし、AIにも料金がかかります。たとえば<b>Claude Code</b>は無料プランでは使えず、いちばん安いProプランで<b>月20ドル</b>です。直しや機能の追加を頼むたびに使うので、作り終わっても続くことがあります。</p>
+  <p class="keep"><b>月額プランとAPIは、別の料金です。</b>月20ドルのプランに入っていても、Botが中で使うAI（②）の分は、別に請求されます。</p>
+
+  <h3>④ 見落としがちなのが、世話をする時間</h3>
+  <p>Discordの仕様が変わると、昨日まで動いていたBotが急に止まることがあります。夜中に止まっても、気づいて直すのは自分です。サーバーの更新、データの控え、不具合の直しも続きます。</p>
+
+  <h3>合わせると、月いくら？</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>やりたいこと</th><th>毎月の目安</th></tr></thead>
+    <tbody>
+      <tr><td>自分のパソコンで試す</td><td><b>0円</b>（電気代だけ）</td></tr>
+      <tr><td>案内やロールのBotを24時間動かす</td><td><b>900円ほど〜</b></td></tr>
+      <tr><td>それを、AIに作ってもらう</td><td><b>900円ほど＋20ドル〜</b></td></tr>
+      <tr><td>AIと話すBotを24時間動かす</td><td><b>900円ほど＋話した分</b></td></tr>
+    </tbody>
+  </table></div>
+  <p>ほしい機能が<a href="#invite">できているBot</a>にあるなら、そちらのほうが安く済むことが多いです。<strong>自分のサーバーだけの動きがほしいとき</strong>に、作るのを考えましょう。</p>
 
   <h2 id="steps">登録からサーバーに入れるまで（ステップ1〜3）</h2>
   <p>ここまでは、どの言語でも同じです。パソコンのブラウザで<a href="https://discord.com/developers/applications" target="_blank" rel="noopener">Discordの開発者ポータル</a>を開きます。</p>
@@ -404,24 +449,24 @@ py ai_bot.py</code></pre></div>
   </div>
   <p>権限の考え方は、<a href="../discord-permissions/">Discordの危ない権限設定7選</a>でくわしく説明しています。</p>
 
-  <h2 id="host">24時間動かす場所と費用</h2>
+  <h2 id="host">24時間動かす場所の選び方</h2>
   <p>自分のパソコンで動かしたBotは、電源を切ると止まります。動かし続けるには、置き場所が必要です。</p>
   <figure class="fig-img">
     <picture>
       <source media="(max-width: 640px)" srcset="../../images/column/bot-5m.webp" width="1080" height="1350">
-      <img src="../../images/column/bot-5w.webp" width="1600" height="900" alt="Botを24時間動かす場所。自分のパソコン：電気代だけで、電源を入れている間だけ動く。まず試したい人向け。国内のVPS：月2,000円前後で24時間動く。日本語で相談したい人向け。海外の預ける型：月2〜7ドルほどからで24時間動く。英語とドル払いで困らない人向け。" loading="lazy" decoding="async">
+      <img src="../../images/column/bot-5w.webp" width="1600" height="900" alt="Botを24時間動かす場所。自分のパソコン：電気代だけで、電源を入れている間だけ動く。まず試したい人向け。国内のVPS：月900〜2,000円ほどで24時間動く。日本語で相談したい人向け。海外の預ける型：月2〜7ドルほどからで24時間動く。英語とドル払いで困らない人向け。" loading="lazy" decoding="async">
     </picture>
   </figure>
   <ul>
-    <li><strong>国内のVPS</strong>：<a href="https://vps.xserver.ne.jp/" target="_blank" rel="noopener">XServer VPS</a>（2GB）は月1,980円（1か月契約）、月1,265円（3年契約・一括前払い）</li>
+    <li><strong>国内のVPS</strong>：<a href="https://vps.sakura.ad.jp/" target="_blank" rel="noopener">さくらのVPS</a>は、1GBで月880〜990円、2GBで月1,738〜1,958円（税込・サーバーの場所で変わる）。最低3か月の契約です</li>
     <li><strong>海外の預ける型</strong>：<a href="https://fly.io/docs/about/pricing/" target="_blank" rel="noopener">Fly.io</a>は月2ドルほど〜、<a href="https://render.com/pricing" target="_blank" rel="noopener">Render</a>は月7ドル〜</li>
   </ul>
-  <p class="fine">VPSは、ネット上に借りる自分専用の小さなコンピューターです。Renderの無料のWebサービスは、15分アクセスがないと眠るため、今回のBotには向きません。</p>
+  <p class="fine"><a href="https://vps.xserver.ne.jp/support/news_detail.php?view_id=20287" target="_blank" rel="noopener">XServer VPS</a>（2GB〜64GB）は、在庫不足のため2026年12月28日14時から新規の受付が止まります。再開は2027年3月1日の予定です。Renderの無料のWebサービスは、15分アクセスがないと眠るため、今回のBotには向きません。</p>
   <p>2026年は、サーバー会社への不正アクセスや大きな障害、新規受付の停止が続きました。<strong>申し込む前に次の4つ</strong>を見てください。</p>
   <ul class="tips-list">
     <li><b>お知らせと障害情報</b>直近3か月に、不正アクセスや長い停止がなかったか。あったなら、説明が十分か</li>
     <li><b>新規の受付</b>在庫不足などで、止まっているプランがないか</li>
-    <li><b>契約の期間</b>はじめは1か月契約に。長い契約は安くなりますが、乗り換えにくくなります</li>
+    <li><b>契約の期間</b>はじめは短い契約に。長い契約は安くなりますが、乗り換えにくくなります</li>
     <li><b>バックアップ</b>会社まかせにせず、プログラムとデータの控えを別の場所にも置く</li>
   </ul>
   <details class="codebox"><summary>VPSで、止まっても自動で立ち上がるようにする設定（Ubuntu・Python版）</summary>
@@ -480,14 +525,14 @@ sudo journalctl -u mybot -f</code></pre></div>
 
   <h2 id="faq">よくある質問</h2>
   <div class="faq">
-    <details><summary>Discord Botは無料で作れますか？</summary><p>はい。Discordへの登録も、discord.py や discord.js も無料です。お金がかかるのは、24時間動かす場所を借りるときと、AIのAPIなど有料のサービスにつなぐときです。</p></details>
+    <details><summary>Discord Botは無料で作れますか？</summary><p>はい。Discordへの登録も、discord.py や discord.js も無料です。お金がかかるのは、24時間動かす場所を借りるとき、XやAIなど有料のAPIにつなぐとき、AIにコードを書いてもらうときです。くわしくは<a href="#cost">作ったあとにかかるお金</a>へ。</p></details>
     <details><summary>スマホ（iPhone・Android）だけで作れますか？</summary><p>できなくはありませんが、おすすめしません。コードを書く場所と動かす場所を、どちらもネット上に用意する必要があり、エラーの原因も探しにくくなります。最初の1つはパソコンで作るのが近道です。できているBotを入れるだけなら、スマホでもできます。</p></details>
     <details><summary>プログラミングができなくても作れますか？</summary><p>かんたんなBotなら、AIにコードを書いてもらえば作れます。ただし、止まったときに直すのは自分です。まずは案内を出すだけの小さなBotから始めてください。</p></details>
     <details><summary>お知らせだけを自動で流したいときも、Botが必要ですか？</summary><p>いいえ。決まったチャンネルに流すだけなら、ウェブフックで足ります。チャンネルの設定の「連携サービス」から作れます。ウェブフックのURLは、トークンと同じように人に見せないでください。</p></details>
     <details><summary>作ったBotを、ほかの人のサーバーにも入れられますか？</summary><p>入れられます。ただし、この記事のコードは、.env に書いた1つのサーバーだけにコマンドを登録します。広く配るなら、コマンドの登録方法を変え、プライバシーポリシーと問い合わせ先も用意しましょう。</p></details>
   </div>
 
-  <p class="fine" style="margin-top:28px">2026年12月24日時点の情報です。コードは discord.py 2.7.1、discord.js 14.29.0、anthropic 2.25.0 で、コマンドの登録内容と返事の組み立てを確認しました。料金は変わることがあるので、各社のページで確かめてください。参考：<a href="https://docs.discord.com/developers/quick-start/getting-started" target="_blank" rel="noopener">Discord公式の始め方</a>／<a href="https://docs.discord.com/developers/change-log" target="_blank" rel="noopener">Discordの変更履歴</a>／<a href="https://discordpy.readthedocs.io/ja/latest/" target="_blank" rel="noopener">discord.pyの説明書</a>／<a href="https://discordjs.guide/" target="_blank" rel="noopener">discord.jsのガイド</a>／<a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Claude APIの料金</a></p>
+  <p class="fine" style="margin-top:28px">2026年12月24日時点の情報です。コードは discord.py 2.7.1、discord.js 14.29.0、anthropic 2.25.0 で、コマンドの登録内容と返事の組み立てを確認しました。料金は12月27日に各社のページで確かめたものです。変わることがあるので、各社のページで確かめてください。参考：<a href="https://docs.discord.com/developers/quick-start/getting-started" target="_blank" rel="noopener">Discord公式の始め方</a>／<a href="https://docs.discord.com/developers/change-log" target="_blank" rel="noopener">Discordの変更履歴</a>／<a href="https://discordpy.readthedocs.io/ja/latest/" target="_blank" rel="noopener">discord.pyの説明書</a>／<a href="https://discordjs.guide/" target="_blank" rel="noopener">discord.jsのガイド</a>／<a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Claude APIの料金</a>／<a href="https://claude.com/pricing" target="_blank" rel="noopener">Claudeの月額プラン</a>／<a href="https://docs.x.com/x-api/getting-started/pricing" target="_blank" rel="noopener">X APIの料金</a>／<a href="https://developers.google.com/youtube/v3/getting-started" target="_blank" rel="noopener">YouTube APIの上限</a></p>
 
   <div class="box">
     <h2>作るのも、動かし続けるのもお任せください</h2>
