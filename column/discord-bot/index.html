@@ -63,6 +63,7 @@
 .dc-eph{margin:12px 0 0 52px!important;padding:8px 12px;border-left:2px solid #5865f2;background:#393c48;border-radius:4px}.dc-eph small{display:block;color:#b5bac1}
 .tbl{overflow-x:auto;margin:14px 0}.tbl table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.65}
 .tbl th{background:var(--card2);text-align:left;font-size:14px}.tbl :is(th,td){border:1px solid var(--line);padding:10px 12px;vertical-align:top}.tbl td{word-break:auto-phrase;overflow-wrap:anywhere}
+.cost :is(th,td):nth-child(-n+2){white-space:nowrap}
 .code{position:relative;margin:10px 0 18px}.code pre{margin:0;background:#12161f;border:1px solid var(--line);border-radius:10px;padding:46px 16px 16px;overflow-x:auto;font-size:13.5px;line-height:1.7}
 code{font-family:Consolas,Menlo,"BIZ UDGothic",monospace}.article :is(p,li) code{background:var(--card2);border-radius:4px;padding:1px 5px;font-size:.92em;overflow-wrap:anywhere}
 .nb{white-space:nowrap}.wraptext pre{white-space:pre-wrap}.copy{position:absolute;top:8px;right:8px;border:1px solid #7f90ad;background:#2d384c;color:#fff;border-radius:6px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
@@ -101,7 +102,7 @@ code{font-family:Consolas,Menlo,"BIZ UDGothic",monospace}.article :is(p,li) code
   <h1>Discord Bot（ディスコードボット）の作り方【2026年版】</h1>
   <p class="meta">2026年12月15日（12月27日更新） ／ 執筆：ガリバー（Discordコミュニティマネージャー）</p>
 
-  <p>ディスコードのBot（ボット）は、<strong>①アプリを登録する → ②トークンをもらう → ③サーバーに入れる → ④コードを置く → ⑤動かす</strong>の5ステップで作れます。自分のパソコンで動かすだけなら<strong>無料</strong>です。ただし、24時間動かすなら<a href="#cost">毎月のお金</a>がかかります。</p>
+  <p>ディスコードのBot（ボット）は、<strong>①アプリを登録する → ②トークンをもらう → ③サーバーに入れる → ④コードを置く → ⑤動かす</strong>の5ステップで作れます。自分のパソコンで動かすだけなら<strong>無料</strong>です。ただし、24時間動かし続けると、<a href="#cost">1年で6万円ほど</a>かかることもあります。</p>
   <p>この記事には、コピーして使えるコードを<strong>Python・JavaScript・AIと話すBot</strong>の3種類のせました。はじめての人は、上から順に進めてください。</p>
 
   <figure class="fig-img">
@@ -113,7 +114,7 @@ code{font-family:Consolas,Menlo,"BIZ UDGothic",monospace}.article :is(p,li) code
 
   <ol class="toc">
     <li><a href="#need">どの作り方が合う？</a></li>
-    <li><a href="#cost">作ったあとにかかるお金</a></li>
+    <li><a href="#cost">自分で作ると、1年でいくら？</a></li>
     <li><a href="#steps">登録からサーバーに入れるまで</a></li>
     <li><a href="#code">コードを置いて動かす（Python・JavaScript）</a></li>
     <li><a href="#ai-bot">AIと話すBotの作り方</a></li>
@@ -136,49 +137,49 @@ code{font-family:Consolas,Menlo,"BIZ UDGothic",monospace}.article :is(p,li) code
   <p>くわしくは、<a href="#invite">できているBotの入れ方</a>（<a href="../gdots/">GDotsの例</a>）・<a href="../make-automation/">Makeの使い方</a>・<a href="#ai">AIへの頼み方</a>へ。ウェブフックは、コードなしで使えるDiscordの標準機能です。</p>
   <p><b>PythonとJavaScript、どちらにする？</b>　迷ったらPythonで大丈夫です。作れるものはほぼ同じで、Discord専用の道具（discord.py と discord.js）がそれぞれにあります。</p>
 
-  <h2 id="cost">作るのは無料、動かし続けるのにお金がかかる</h2>
-  <p>「Botは無料で作れる」は本当です。ただ、<strong>みんなが毎日使えるように動かし続ける</strong>となると、話が変わります。作り始める前に、次の4つを知っておいてください。</p>
+  <h2 id="cost">自分で作ると、1年でいくら？</h2>
+  <p>「Botは無料で作れる」は本当です。でも、<strong>24時間動かし続ける</strong>となると、思ったよりお金がかかります。SNSの通知やロール配りなど、いくつかの機能があるBotを、AIに手伝ってもらいながら作った場合で計算しました。</p>
   <figure class="fig-img">
     <picture>
       <source media="(max-width: 640px)" srcset="../../images/column/bot-7m.webp" width="1080" height="1350">
-      <img src="../../images/column/bot-7w.webp" width="1600" height="900" alt="Botにかかるお金。動かす場所：24時間動かすなら月900円ほどから。つなぐ先のAPI：XやAIは使った分だけ。AIに作ってもらう：AIの利用料が月20ドルほどから。世話をする時間：止まったときに直すのは自分。自分のパソコンで試すだけなら、0円で始められる。" loading="lazy" decoding="async">
+      <img src="../../images/column/bot-7w.webp" width="1600" height="900" alt="1年つづけたときの費用。自分で作ると約6万円：サーバー代が約2万1,000円、作る・直すためのAIが約3万9,000円、Xを読むAPIが約3,000円。GDotsなら、Freeプランは0円、Standardプランは1年で5,760円。止まったときも、こちらで直す。" loading="lazy" decoding="async">
     </picture>
   </figure>
-
-  <h3>① 動かす場所：サーバーを借りる</h3>
-  <p>Botは、プログラムが動いている間だけ返事をします。自分のパソコンで動かすと、<b>電源を切ったりスリープしたりした時点でBotも止まります</b>。24時間動かすなら、VPS（ネット上に借りる小さなコンピューター）などが必要で、小さなBotでも<b>月900円ほどから</b>かかります。くわしくは<a href="#host">動かす場所の選び方</a>へ。</p>
-
-  <h3>② つなぐ先のAPI：使った分だけ請求される</h3>
-  <p>API（エーピーアイ）は、ほかのサービスの機能をプログラムから使うための窓口です。DiscordのAPIは無料ですが、<b>つなぐ先によっては有料</b>です。</p>
-  <div class="tbl"><table>
-    <thead><tr><th>つなぐ先</th><th>かかるお金</th></tr></thead>
+  <div class="tbl cost"><table>
+    <thead><tr><th>毎月かかるもの</th><th>自分で作る</th><th>GDots</th></tr></thead>
     <tbody>
-      <tr><td>X（旧Twitter）</td><td>ポストを1件読むごとに0.005ドル。1日100件なら<b>月15ドルほど</b>。投稿は1件0.015ドル、リンク付きは0.2ドル</td></tr>
-      <tr><td>AI（ClaudeのAPI）</td><td>読み書きした文字の量で決まる。1,000回答えると、<b>約0.5ドル（安いAI）〜19ドル（賢いAI）</b></td></tr>
-      <tr><td>YouTube・Twitch</td><td>お金より<b>回数の上限</b>に注意。YouTubeは、1日に使える量が決まっている</td></tr>
+      <tr><td>サーバー代</td><td>1,738円〜</td><td>0円</td></tr>
+      <tr><td>作る・直すAI</td><td>約3,240円</td><td>0円</td></tr>
+      <tr><td>Xの通知</td><td>約240円</td><td>Standardに込み</td></tr>
+      <tr><td>止まったとき</td><td>自分で直す</td><td>こちらで直します</td></tr>
+      <tr><td><b>1か月</b></td><td><b>約5,200円</b></td><td><b>0円</b>（Standardは480円）</td></tr>
+      <tr><td><b>1年</b></td><td><b>約63,000円</b></td><td><b>0円</b>（Standardは5,760円）</td></tr>
     </tbody>
   </table></div>
-  <p class="fine">AIは、1回の質問が700トークン、答えが800トークン（文字の量の単位）として計算しました。安いAIは <code>claude-haiku-5-5</code>、賢いAIは <code>claude-opus-5-6</code> です。</p>
-  <p>こわいのは、<b>使われるほど増える</b>ことです。メンバーが増えたり、だれかが連打したりすると、請求も増えます。XもClaudeも、管理画面で上限の金額を決められます。公開する前に、必ず設定してください。</p>
+  <p class="fine">サーバーは国内のVPS（2GB）、AIはClaudeのProプラン（月20ドル）、Xの通知は1日10件、1ドル162円で計算しました。AIを解約して動かすだけにすれば、月2,000円ほどです。GDotsは、筆者が開発しているBotです。</p>
 
-  <h3>③ AIに作ってもらうなら：AIの利用料</h3>
-  <p>コードを書けなくても、AIに頼めばBotは作れます。ただし、AIにも料金がかかります。たとえば<b>Claude Code</b>は無料プランでは使えず、いちばん安いProプランで<b>月20ドル</b>です。直しや機能の追加を頼むたびに使うので、作り終わっても続くことがあります。</p>
-  <p class="keep"><b>月額プランとAPIは、別の料金です。</b>月20ドルのプランに入っていても、Botが中で使うAI（②）の分は、別に請求されます。</p>
+  <h3>サーバー代：借りた時点で、毎月かかる</h3>
+  <p>自分のパソコンで動かすと、電源を切ったときにBotも止まります。24時間動かすには、VPS（ネット上に借りるコンピューター）などが必要です。<b>国内のVPSは、小さい1GBでも月880円ほどから</b>。使う人が少ない月も、同じだけかかります。</p>
 
-  <h3>④ 見落としがちなのが、世話をする時間</h3>
-  <p>Discordの仕様が変わると、昨日まで動いていたBotが急に止まることがあります。夜中に止まっても、気づいて直すのは自分です。サーバーの更新、データの控え、不具合の直しも続きます。</p>
+  <h3>AIの利用料：作り終わっても続く</h3>
+  <p>コードを書いてくれる<b>Claude Code</b>は無料プランでは使えず、いちばん安いProプランで月20ドルです。使える量には上限があり、足りなければ<b>月100ドル（約16,000円）</b>のMaxプランになります。直しや追加のたびに使うので、すぐには解約しにくいお金です。</p>
+  <p class="keep"><b>Botの中でもAIを使うなら、さらに別料金です。</b>月20ドルのプランに入っていても、BotがAIに答えてもらう分（API）は別に請求されます。1,000回答えると、賢いAIで約19ドル（約3,000円）です。</p>
 
-  <h3>合わせると、月いくら？</h3>
-  <div class="tbl"><table>
-    <thead><tr><th>やりたいこと</th><th>毎月の目安</th></tr></thead>
-    <tbody>
-      <tr><td>自分のパソコンで試す</td><td><b>0円</b>（電気代だけ）</td></tr>
-      <tr><td>案内やロールのBotを24時間動かす</td><td><b>900円ほど〜</b></td></tr>
-      <tr><td>それを、AIに作ってもらう</td><td><b>900円ほど＋20ドル〜</b></td></tr>
-      <tr><td>AIと話すBotを24時間動かす</td><td><b>900円ほど＋話した分</b></td></tr>
-    </tbody>
-  </table></div>
-  <p>ほしい機能が<a href="#invite">できているBot</a>にあるなら、そちらのほうが安く済むことが多いです。<strong>自分のサーバーだけの動きがほしいとき</strong>に、作るのを考えましょう。</p>
+  <h3>APIの利用料：使われるほど増える</h3>
+  <p>API（エーピーアイ）は、ほかのサービスとつなぐための窓口です。Xは、ポストを1件読むごとに0.005ドルかかります。1日10件なら月240円ほどですが、<b>1日100件なら月2,400円ほど</b>。人気が出るほど、請求も増えます。</p>
+
+  <h3>いちばん重いのは、自分の時間</h3>
+  <p>40時間かけて作ると、時給1,200円で数えて<b>48,000円ぶん</b>です。しかも、作って終わりではありません。Discordの仕様が変われば、昨日まで動いていたBotが急に止まります。夜中に止まっても、気づいて直すのは自分です。</p>
+  <p>私がGDotsを作り始めてから約1か月半で、直したり足したりした記録は<b>950回</b>を超えました。毎日使ってもらうBotには、それだけ手がかかります。</p>
+
+  <aside class="gdots-box" aria-label="GDots のご案内">
+    <p class="gdots-kicker">GDots｜Discordでやりたいことを、Botひとつで</p>
+    <p class="gdots-head">その機能、もうできています</p>
+    <p>ロールパネル・ウェルカム・レベル・抽選・フォーム・YouTubeやTwitchの通知・荒らし対策。40以上の機能を、サーバーもコードも用意せずに、今日から使えます。</p>
+    <ul class="gdots-points"><li>0円から</li><li>お支払い情報の登録なし</li><li>止まったときも、こちらで直します</li></ul>
+    <a class="btn primary" href="https://gdots.jp/?ref=col-discord-bot&amp;utm_source=gulliver2021&amp;utm_medium=referral&amp;utm_campaign=col-discord-bot" target="_blank" rel="noopener">GDots を無料で始める →</a>
+  </aside>
+  <p>それでも、<strong>自分のサーバーだけの特別な動き</strong>がほしいときや、作ること自体を楽しみたいときは、自作の出番です。ここから、作り方を順番に説明します。</p>
 
   <h2 id="steps">登録からサーバーに入れるまで（ステップ1〜3）</h2>
   <p>ここまでは、どの言語でも同じです。パソコンのブラウザで<a href="https://discord.com/developers/applications" target="_blank" rel="noopener">Discordの開発者ポータル</a>を開きます。</p>
@@ -525,7 +526,7 @@ sudo journalctl -u mybot -f</code></pre></div>
 
   <h2 id="faq">よくある質問</h2>
   <div class="faq">
-    <details><summary>Discord Botは無料で作れますか？</summary><p>はい。Discordへの登録も、discord.py や discord.js も無料です。お金がかかるのは、24時間動かす場所を借りるとき、XやAIなど有料のAPIにつなぐとき、AIにコードを書いてもらうときです。くわしくは<a href="#cost">作ったあとにかかるお金</a>へ。</p></details>
+    <details><summary>Discord Botは無料で作れますか？</summary><p>はい。Discordへの登録も、discord.py や discord.js も無料です。お金がかかるのは、24時間動かす場所を借りるとき、XやAIなど有料のAPIにつなぐとき、AIにコードを書いてもらうときです。24時間動かすと<a href="#cost">1年で6万円ほど</a>になることもあります。</p></details>
     <details><summary>スマホ（iPhone・Android）だけで作れますか？</summary><p>できなくはありませんが、おすすめしません。コードを書く場所と動かす場所を、どちらもネット上に用意する必要があり、エラーの原因も探しにくくなります。最初の1つはパソコンで作るのが近道です。できているBotを入れるだけなら、スマホでもできます。</p></details>
     <details><summary>プログラミングができなくても作れますか？</summary><p>かんたんなBotなら、AIにコードを書いてもらえば作れます。ただし、止まったときに直すのは自分です。まずは案内を出すだけの小さなBotから始めてください。</p></details>
     <details><summary>お知らせだけを自動で流したいときも、Botが必要ですか？</summary><p>いいえ。決まったチャンネルに流すだけなら、ウェブフックで足ります。チャンネルの設定の「連携サービス」から作れます。ウェブフックのURLは、トークンと同じように人に見せないでください。</p></details>
