@@ -12,10 +12,10 @@
 </script>
 <script src="../../track.js?v=6" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Discordサーバーの乗っ取り対策｜管理者がやるべき設定と習慣｜ガリバー</title>
-<meta name="description" content="Discordの管理者アカウントが乗っ取られると、サーバーが壊されてしまいます。二段階認証・セキュリティキー・権限の見直し・よくある詐欺の手口・乗っ取られたときの対処まで、Discordコミュニティマネージャーのガリバーが解説します。">
+<title>Discordの乗っ取り対策と対処法｜乗っ取られたときの手順と、サーバーを守る設定｜ガリバー</title>
+<meta name="description" content="Discordが乗っ取られたときの手順を、ログインできるとき・メールアドレスを変えられたとき・戻せないときに分けて説明します。取り戻せるのは48時間以内。管理者のアカウントとサーバーを守る設定も。">
 <link rel="canonical" href="https://gulliver2021.com/column/discord-security/">
-<meta property="og:title" content="Discordサーバーの乗っ取り対策｜管理者がやるべき設定と習慣">
+<meta property="og:title" content="Discordの乗っ取り対策と対処法｜乗っ取られたときの手順と、サーバーを守る設定">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://gulliver2021.com/column/discord-security/">
 <meta property="og:image" content="https://gulliver2021.com/images/ogp-2026.jpg">
@@ -32,7 +32,7 @@
   "@graph": [
     {
       "@type": "Article",
-      "headline": "Discordサーバーの乗っ取り対策｜管理者がやるべき設定と習慣",
+      "headline": "Discordの乗っ取り対策と対処法｜乗っ取られたときの手順と、サーバーを守る設定",
       "datePublished": "2026-11-07",
       "dateModified": "2026-12-31",
       "inLanguage": "ja",
@@ -46,13 +46,14 @@
       "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gulliver2021.com/"},
         {"@type": "ListItem", "position": 2, "name": "コラム", "item": "https://gulliver2021.com/column/"},
-        {"@type": "ListItem", "position": 3, "name": "Discordサーバーの乗っ取り対策", "item": "https://gulliver2021.com/column/discord-security/"}
+        {"@type": "ListItem", "position": 3, "name": "Discordの乗っ取り対策と対処法", "item": "https://gulliver2021.com/column/discord-security/"}
       ]
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "Discordが乗っ取られたら、最初に何をすればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "ログインできるなら、パスワードを変えて、二段階認証を設定し、「ユーザー設定」の「認証済みアプリ」から見覚えのないアプリを外します。ログインできないときは、まずメールを確かめてください。メールアドレスが変えられたという知らせが届いていれば、中のリンクから元に戻せることがあります。戻せなければ、Discordのサポートに連絡します。"}},
+        {"@type": "Question", "name": "Discordが乗っ取られたら、最初に何をすればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "ログインできるなら、パスワードを変えて、二段階認証を設定し、「ユーザー設定」の「認証済みアプリ」から見覚えのないアプリを外します。ログインできないときは、メールを確かめてください。メールアドレスが変えられたという知らせのボタンから、48時間以内なら元に戻せます。"}},
+        {"@type": "Question", "name": "メールアドレスまで変えられました。取り戻せますか？", "acceptedAnswer": {"@type": "Answer", "text": "変えられてから48時間以内なら、もとのメールアドレスに届いた知らせのボタンから取り戻せます。48時間を過ぎるとボタンは使えず、新しく送ってもらうこともできません。Discordのサポートに連絡してください。"}},
         {"@type": "Question", "name": "二段階認証は、どの方法がいちばん安全ですか？", "acceptedAnswer": {"@type": "Answer", "text": "パスキー（セキュリティキー）です。Discordもこの方法をすすめています。偽のログイン画面にだまされにくく、指紋や顔だけでログインできます。認証アプリ、SMSの順に検討しましょう。"}},
         {"@type": "Question", "name": "二段階認証のスマホをなくしたら、ログインできなくなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "バックアップコードがあればログインできます。設定したときに、必ず保存してください。Discordのサポートに頼んでも、二段階認証は外してもらえません。"}},
         {"@type": "Question", "name": "知らないQRコードを読み取ってしまいました。大丈夫ですか？", "acceptedAnswer": {"@type": "Answer", "text": "読み取っただけなら、スマホの確認画面で「ログイン」を押さなければ防げます。押してしまったときは、すぐにパスワードを変えてください。"}},
@@ -82,21 +83,54 @@
 
 
 <main class="article">
-  <p class="crumb"><a href="../../">ホーム</a> ＞ <a href="../">コラム</a> ＞ Discordサーバーの乗っ取り対策</p>
-  <h1>Discordサーバーの乗っ取り対策｜管理者がやるべき設定と習慣</h1>
+  <p class="crumb"><a href="../../">ホーム</a> ＞ <a href="../">コラム</a> ＞ Discordの乗っ取り対策と対処法</p>
+  <h1>Discordの乗っ取り対策と対処法｜乗っ取られたときの手順と、サーバーを守る設定</h1>
   <p class="meta">2026年11月7日（12月31日更新） ／ 執筆：ガリバー（Discordコミュニティマネージャー）</p>
 
-  <p><strong>Discordサーバーの乗っ取り対策</strong>は、運営のアカウントを守ることから始まります。1人が乗っ取られるだけで、チャンネルの削除や詐欺リンクの一斉送信が起きるからです。</p>
-  <p>管理者が今日からできる設定と、乗っ取られたときの対処をまとめました。</p>
+  <p><strong>Discordが乗っ取られたら</strong>、すぐにパスワードを変えてください。メールアドレスまで変えられていたら、<strong>48時間以内</strong>に取り戻す操作をします。</p>
+  <p>運営のアカウントが1人乗っ取られるだけで、チャンネルの削除や詐欺リンクの一斉送信が起きます。取り戻し方と、次に防ぐための対策をまとめました。</p>
 
   <ol class="toc">
+    <li><a href="#hacked">乗っ取られたときの対処</a></li>
     <li><a href="#account">自分のアカウントを守る</a></li>
     <li><a href="#server">サーバーの設定を見直す</a></li>
     <li><a href="#scam">よくある乗っ取りの手口</a></li>
-    <li><a href="#hacked">乗っ取られたときの対処</a></li>
   </ol>
 
-  <h2 id="account">1. 自分のアカウントを守る</h2>
+  <h2 id="hacked">1. 乗っ取られたときの対処</h2>
+  <h3>ログインできるとき</h3>
+
+  <ol>
+    <li>パスワードを変えます。すべての端末からログアウトされます。</li>
+    <li>二段階認証を設定し直します。</li>
+    <li>「ユーザー設定」の「認証済みアプリ」で、見覚えのないアプリを外します。</li>
+    <li>パソコンをウイルス対策ソフトで調べます。</li>
+  </ol>
+
+  <h3>メールアドレスを変えられたとき</h3>
+  <p>もとのメールアドレスに、変更を知らせるメールが届いています。その中のボタンから、メールアドレスを戻してパスワードを変えられます。</p>
+  <ul>
+    <li>使えるのは<strong>48時間以内</strong>です。過ぎると、サポートに頼んでも送り直してもらえません。</li>
+    <li>本物のリンクは <strong>https://discord.com/wasntme/</strong> で始まります。ほかは偽物です。</li>
+    <li>戻すと電話番号と二段階認証が外れるので、もう一度設定してください。</li>
+  </ul>
+
+  <h3>どうしても戻せないとき</h3>
+  <p>Discordの専用の窓口（<a href="https://dis.gd/hackedaccount" target="_blank" rel="noopener">dis.gd/hackedaccount</a>）から連絡します。お金を使われていたら、そのことも書いてください。カード会社へ先に取り消しを頼むと、調べる間、アカウントが止められることがあります。</p>
+
+  <h3>サーバーの運営がやること</h3>
+  <p>乗っ取られたのが運営の人なら、ほかの運営が<strong>先にその人のロールを外します</strong>。本人が取り戻すのを待つ間にも、被害が広がるからです。</p>
+
+  <figure class="fig-img">
+    <picture>
+      <source media="(max-width: 640px)" srcset="../../images/column/security-3m.webp" width="1080" height="1350">
+      <img src="../../images/column/security-3w.webp" width="1600" height="900" alt="乗っ取られたときの順番。1 すぐにパスワードを変更する。2 不審なアプリ連携を解除する。3 ほかの運営メンバーに知らせ、ロールを外してもらう。4 監査ログで被害を確認する。5 メンバーに注意を呼びかける。ログインできないときは、Discordのサポートへ連絡する。" loading="lazy" decoding="async">
+    </picture>
+  </figure>
+
+  <p>いざというときに慌てないよう、「乗っ取りが起きたら誰が何をするか」を決めておくと安心です。メンバーのアカウントが乗っ取られたときの止め方は、<a href="https://gdots.jp/guides/hacked-account" target="_blank" rel="noopener">乗っ取られたときの対処法（GDots）</a>でも説明しています。</p>
+
+  <h2 id="account">2. 自分のアカウントを守る</h2>
   <figure class="fig-img">
     <picture>
       <source media="(max-width: 640px)" srcset="../../images/column/security-1m.webp" width="1080" height="1350">
@@ -110,7 +144,7 @@
   <h3>パスワードを使い回さない</h3>
   <p>ほかのサービスと同じパスワードを使っていると、そちらから流出したときに一緒に乗っ取られます。Discord専用の、長く推測されにくいパスワードにしましょう。</p>
 
-  <h2 id="server">2. サーバーの設定を見直す</h2>
+  <h2 id="server">3. サーバーの設定を見直す</h2>
   <figure class="fig-img">
     <picture>
       <source media="(max-width: 640px)" srcset="../../images/column/security-4m.webp" width="1080" height="1350">
@@ -120,7 +154,7 @@
   <p>二段階認証の必須化・認証レベル・AutoModは、「サーバー設定」の<strong>「安全設定」</strong>から変えられます。モデレーターには「管理者」ではなく、メッセージの管理やタイムアウトなど、必要な権限だけを付けましょう。</p>
   <p>Botを自分で作るときは、トークン（Botの鍵）の扱いに注意が必要です。安全な作り方は、<a href="../discord-bot/">Discord Botの作り方</a>で説明しています。</p>
 
-  <h2 id="scam">3. よくある乗っ取りの手口</h2>
+  <h2 id="scam">4. よくある乗っ取りの手口</h2>
   <p>QRコードでのログイン詐欺、偽のNitroのプレゼント、「誤って通報してしまった」詐欺、ファイルを実行させる手口がよくあります。</p>
   <figure class="fig-img">
     <picture>
@@ -129,16 +163,6 @@
     </picture>
   </figure>
   <p>知り合いからのメッセージでも、その人のアカウント自体が乗っ取られていることがあります。いつもと違う誘いには、別の方法で本人に確認しましょう。</p>
-
-  <h2 id="hacked">4. 乗っ取られたときの対処</h2>
-  <p>ログインできるうちに、すぐパスワードを変えます。変えると、すべての端末からログアウトされます。そのあと二段階認証も設定し直しましょう。</p>
-  <figure class="fig-img">
-    <picture>
-      <source media="(max-width: 640px)" srcset="../../images/column/security-3m.webp" width="1080" height="1350">
-      <img src="../../images/column/security-3w.webp" width="1600" height="900" alt="乗っ取られたときの順番。1 すぐにパスワードを変更する。2 不審なアプリ連携を解除する。3 ほかの運営メンバーに知らせ、ロールを外してもらう。4 監査ログで被害を確認する。5 メンバーに注意を呼びかける。ログインできないときは、Discordのサポートへ連絡する。" loading="lazy" decoding="async">
-    </picture>
-  </figure>
-  <p>いざというときに慌てないよう、運営メンバーの間で「乗っ取りが起きたら誰が何をするか」を決めておくと安心です。</p>
 
   <aside class="gdots-box" aria-label="GDots のご案内">
     <p class="gdots-kicker">GDots｜Discord 権限チェックツール</p>
@@ -150,21 +174,23 @@
 
   <h2 id="faq">よくある質問</h2>
   <div class="faq">
-    <details><summary>Discordが乗っ取られたら、最初に何をすればいいですか？</summary><p>ログインできるなら、パスワードを変えて、二段階認証を設定し、「ユーザー設定」の「認証済みアプリ」から見覚えのないアプリを外します。ログインできないときは、まずメールを確かめてください。メールアドレスが変えられたという知らせが届いていれば、中のリンクから元に戻せることがあります。戻せなければ、Discordのサポートに連絡します。</p></details>
+    <details><summary>Discordが乗っ取られたら、最初に何をすればいいですか？</summary><p>ログインできるなら、パスワードを変えて、二段階認証を設定し、「ユーザー設定」の「認証済みアプリ」から見覚えのないアプリを外します。ログインできないときは、メールを確かめてください。メールアドレスが変えられたという知らせのボタンから、48時間以内なら元に戻せます。</p></details>
+    <details><summary>メールアドレスまで変えられました。取り戻せますか？</summary><p>変えられてから48時間以内なら、もとのメールアドレスに届いた知らせのボタンから取り戻せます。48時間を過ぎるとボタンは使えず、新しく送ってもらうこともできません。Discordのサポートに連絡してください。</p></details>
     <details><summary>二段階認証は、どの方法がいちばん安全ですか？</summary><p>パスキー（セキュリティキー）です。Discordもこの方法をすすめています。偽のログイン画面にだまされにくく、指紋や顔だけでログインできます。認証アプリ、SMSの順に検討しましょう。</p></details>
     <details><summary>二段階認証のスマホをなくしたら、ログインできなくなりますか？</summary><p>バックアップコードがあればログインできます。設定したときに、必ず保存してください。Discordのサポートに頼んでも、二段階認証は外してもらえません。</p></details>
     <details><summary>知らないQRコードを読み取ってしまいました。大丈夫ですか？</summary><p>読み取っただけなら、スマホの確認画面で「ログイン」を押さなければ防げます。押してしまったときは、すぐにパスワードを変えてください。</p></details>
     <details><summary>Discordの運営を名乗る人からDMが来ました。本物ですか？</summary><p>サポートのことで、Discordのスタッフがアプリの中で直接連絡してくることはありません。個人情報や支払いを求められたら、返事をせずに通報してください。</p></details>
   </div>
 
-  <p class="fine" style="font-size:13px;color:var(--muted);margin-top:20px">2026年12月31日に、Discordヘルプ（英語）で確認しました。出典：<a href="https://support.discord.com/hc/en-us/articles/24160905919511-My-Discord-Account-was-Hacked-or-Compromised" target="_blank" rel="noopener">乗っ取られたとき</a>／<a href="https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Multi-Factor-Authentication" target="_blank" rel="noopener">二段階認証の設定</a>／<a href="https://support.discord.com/hc/en-us/articles/360039213771-QR-Code-Login-FAQ" target="_blank" rel="noopener">QRコードでのログイン</a></p>
+  <p class="fine" style="font-size:13px;color:var(--muted);margin-top:20px">2026年12月31日に、Discordヘルプ（英語）で確認しました。出典：<a href="https://support.discord.com/hc/en-us/articles/27299669812375-My-Discord-Email-was-Changed-and-I-Want-to-Undo-It" target="_blank" rel="noopener">メールアドレスを変えられたとき</a>／<a href="https://support.discord.com/hc/en-us/articles/24160905919511-My-Discord-Account-was-Hacked-or-Compromised" target="_blank" rel="noopener">乗っ取られたとき</a>／<a href="https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Multi-Factor-Authentication" target="_blank" rel="noopener">二段階認証の設定</a>／<a href="https://support.discord.com/hc/en-us/articles/360039213771-QR-Code-Login-FAQ" target="_blank" rel="noopener">QRコードでのログイン</a></p>
 
   <div class="box">
     <h2>Discordサーバーのセキュリティ診断・対策もご相談ください</h2>
     <p>ガリバーは、管理者アカウントをSecurity Keyで守るなど、セキュリティを重視してDiscordコミュニティを運営しています。既存サーバーの権限設計の見直しや、運営体制づくりもお手伝いします。</p>
     <a class="btn primary" href="../../#contact">無料で相談する</a>
   </div>
-  <p style="margin-top:28px">関連記事：<a href="../discord-permissions/">Discordの危ない権限設定7選</a>／<a href="../discord-community/">Discordコミュニティの作り方と運営のコツ</a></p>
+
+  <p style="margin-top:28px">関連記事：<a href="../discord-permissions/">Discordの危ない権限設定7選</a>／<a href="../discord-leak/">Discordで情報が流出したら？最初にやること</a>／<a href="../discord-community/">Discordコミュニティの作り方と運営のコツ</a></p>
 </main>
 
 <footer>
