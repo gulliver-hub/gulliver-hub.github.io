@@ -34,7 +34,7 @@
       "@type": "Article",
       "headline": "Discordサーバーの乗っ取り対策｜管理者がやるべき設定と習慣",
       "datePublished": "2026-11-07",
-      "dateModified": "2026-12-26",
+      "dateModified": "2026-12-31",
       "inLanguage": "ja",
       "image": "https://gulliver2021.com/images/ogp-2026.jpg",
       "mainEntityOfPage": "https://gulliver2021.com/column/discord-security/",
@@ -47,6 +47,16 @@
         {"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gulliver2021.com/"},
         {"@type": "ListItem", "position": 2, "name": "コラム", "item": "https://gulliver2021.com/column/"},
         {"@type": "ListItem", "position": 3, "name": "Discordサーバーの乗っ取り対策", "item": "https://gulliver2021.com/column/discord-security/"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Discordが乗っ取られたら、最初に何をすればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "ログインできるなら、パスワードを変えて、二段階認証を設定し、「ユーザー設定」の「認証済みアプリ」から見覚えのないアプリを外します。ログインできないときは、まずメールを確かめてください。メールアドレスが変えられたという知らせが届いていれば、中のリンクから元に戻せることがあります。戻せなければ、Discordのサポートに連絡します。"}},
+        {"@type": "Question", "name": "二段階認証は、どの方法がいちばん安全ですか？", "acceptedAnswer": {"@type": "Answer", "text": "パスキー（セキュリティキー）です。Discordもこの方法をすすめています。偽のログイン画面にだまされにくく、指紋や顔だけでログインできます。認証アプリ、SMSの順に検討しましょう。"}},
+        {"@type": "Question", "name": "二段階認証のスマホをなくしたら、ログインできなくなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "バックアップコードがあればログインできます。設定したときに、必ず保存してください。Discordのサポートに頼んでも、二段階認証は外してもらえません。"}},
+        {"@type": "Question", "name": "知らないQRコードを読み取ってしまいました。大丈夫ですか？", "acceptedAnswer": {"@type": "Answer", "text": "読み取っただけなら、スマホの確認画面で「ログイン」を押さなければ防げます。押してしまったときは、すぐにパスワードを変えてください。"}},
+        {"@type": "Question", "name": "Discordの運営を名乗る人からDMが来ました。本物ですか？", "acceptedAnswer": {"@type": "Answer", "text": "サポートのことで、Discordのスタッフがアプリの中で直接連絡してくることはありません。個人情報や支払いを求められたら、返事をせずに通報してください。"}}
       ]
     }
   ]
@@ -74,7 +84,7 @@
 <main class="article">
   <p class="crumb"><a href="../../">ホーム</a> ＞ <a href="../">コラム</a> ＞ Discordサーバーの乗っ取り対策</p>
   <h1>Discordサーバーの乗っ取り対策｜管理者がやるべき設定と習慣</h1>
-  <p class="meta">2026年11月7日（12月26日更新） ／ 執筆：ガリバー（Discordコミュニティマネージャー）</p>
+  <p class="meta">2026年11月7日（12月31日更新） ／ 執筆：ガリバー（Discordコミュニティマネージャー）</p>
 
   <p><strong>Discordサーバーの乗っ取り対策</strong>は、運営のアカウントを守ることから始まります。1人が乗っ取られるだけで、チャンネルの削除や詐欺リンクの一斉送信が起きるからです。</p>
   <p>管理者が今日からできる設定と、乗っ取られたときの対処をまとめました。</p>
@@ -107,7 +117,7 @@
       <img src="../../images/column/security-4w.webp" width="1600" height="900" alt="サーバーの設定で見直す4つのこと。管理者をたくさん配っているなら、必要な権限だけを渡す。運営が二段階認証なしなら、運営の操作に必須にする。だれでもすぐ書き込めるなら、認証レベルとAutoModを使う。使わないBotが残っているなら、Botとウェブフックを整理する。" loading="lazy" decoding="async">
     </picture>
   </figure>
-  <p>二段階認証の必須化・認証レベル・AutoModは、「サーバー設定」の<strong>「安全設定」</strong>から変えられます。モデレーターには「管理者」ではなく、メッセージの管理やタイムアウトなど、必要な権限だけを付けましょう。Botを自分で作るときの安全な進め方は、<a href="../discord-bot/">Discord Botの作り方</a>にあります。</p>
+  <p>二段階認証の必須化・認証レベル・AutoModは、「サーバー設定」の<strong>「安全設定」</strong>から変えられます。モデレーターには「管理者」ではなく、メッセージの管理やタイムアウトなど、必要な権限だけを付けましょう。</p>
   <p>Botを自分で作るときは、トークン（Botの鍵）の扱いに注意が必要です。安全な作り方は、<a href="../discord-bot/">Discord Botの作り方</a>で説明しています。</p>
 
   <h2 id="scam">3. よくある乗っ取りの手口</h2>
@@ -137,6 +147,17 @@
     <ul class="gdots-points"><li>守る機能は永久無料</li><li>お支払い情報の登録なし</li><li>便利な機能は月480円（税込）から</li></ul>
     <a class="btn primary" href="https://gdots.jp/?utm_source=gulliver2021&amp;utm_medium=referral&amp;utm_campaign=col-security" target="_blank" rel="noopener">GDots で無料チェック →</a>
   </aside>
+
+  <h2 id="faq">よくある質問</h2>
+  <div class="faq">
+    <details><summary>Discordが乗っ取られたら、最初に何をすればいいですか？</summary><p>ログインできるなら、パスワードを変えて、二段階認証を設定し、「ユーザー設定」の「認証済みアプリ」から見覚えのないアプリを外します。ログインできないときは、まずメールを確かめてください。メールアドレスが変えられたという知らせが届いていれば、中のリンクから元に戻せることがあります。戻せなければ、Discordのサポートに連絡します。</p></details>
+    <details><summary>二段階認証は、どの方法がいちばん安全ですか？</summary><p>パスキー（セキュリティキー）です。Discordもこの方法をすすめています。偽のログイン画面にだまされにくく、指紋や顔だけでログインできます。認証アプリ、SMSの順に検討しましょう。</p></details>
+    <details><summary>二段階認証のスマホをなくしたら、ログインできなくなりますか？</summary><p>バックアップコードがあればログインできます。設定したときに、必ず保存してください。Discordのサポートに頼んでも、二段階認証は外してもらえません。</p></details>
+    <details><summary>知らないQRコードを読み取ってしまいました。大丈夫ですか？</summary><p>読み取っただけなら、スマホの確認画面で「ログイン」を押さなければ防げます。押してしまったときは、すぐにパスワードを変えてください。</p></details>
+    <details><summary>Discordの運営を名乗る人からDMが来ました。本物ですか？</summary><p>サポートのことで、Discordのスタッフがアプリの中で直接連絡してくることはありません。個人情報や支払いを求められたら、返事をせずに通報してください。</p></details>
+  </div>
+
+  <p class="fine" style="font-size:13px;color:var(--muted);margin-top:20px">2026年12月31日に、Discordヘルプ（英語）で確認しました。出典：<a href="https://support.discord.com/hc/en-us/articles/24160905919511-My-Discord-Account-was-Hacked-or-Compromised" target="_blank" rel="noopener">乗っ取られたとき</a>／<a href="https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Multi-Factor-Authentication" target="_blank" rel="noopener">二段階認証の設定</a>／<a href="https://support.discord.com/hc/en-us/articles/360039213771-QR-Code-Login-FAQ" target="_blank" rel="noopener">QRコードでのログイン</a></p>
 
   <div class="box">
     <h2>Discordサーバーのセキュリティ診断・対策もご相談ください</h2>
