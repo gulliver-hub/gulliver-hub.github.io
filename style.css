@@ -623,6 +623,7 @@ html { scroll-padding-top: 76px; }
 @media (max-width: 760px) {
   .wrap { padding: 0 20px; }
   .topbar .wrap { gap: 16px; }
+  .menu-dd { height: auto; }
   .topbar.open .menu { top: 60px; }
   .topbar.open .menu .cta-small { height: auto; justify-content: center; }
 }
